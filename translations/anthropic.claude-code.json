@@ -1,0 +1,230 @@
+{
+  "id": "anthropic.claude-code",
+  "displayName": "Claude Code for VS Code",
+  "testedVersion": "2.1.358",
+  "notes": "只汉化扩展宿主侧 extension.js 的运行期文案（通知、对话框、QuickPick、输入框提示）。package.json 与 webview/index.js 已由“[非官方] Claude Code for VS Code 简体中文汉化包”覆盖，本规则包不碰这两个文件，两者可同时使用。",
+  "files": {
+    "extension.js": {
+      "edits": [
+        {
+          "find": "\"Only https links open from Claude Code here.\"",
+          "replace": "\"Claude Code 在这里只能打开 https 链接。\""
+        },
+        {
+          "find": "`Open ${new URL(e).host} in your browser? Claude may have chosen this address.`",
+          "replace": "`在浏览器中打开 ${new URL(e).host}？该地址可能是 Claude 选择的。`"
+        },
+        {
+          "find": "\"Reload the window to change the look of Claude Code. This interrupts Claude, stops background tasks, and clears unsent messages.\"",
+          "replace": "\"需要重新加载窗口才能更改 Claude Code 的外观。这会中断 Claude、停止后台任务并清除未发送的消息。\""
+        },
+        {
+          "find": "`Couldn\\u2019t turn on the new look. ${e}`",
+          "replace": "`无法开启新外观。${e}`"
+        },
+        {
+          "find": "\"Only one session can run here at a time, and another is using this project. Ending it stops any work it is doing.\"",
+          "replace": "\"这里同一时间只能运行一个会话，而另一个会话正在使用此项目。结束它会停止其正在进行的工作。\""
+        },
+        {
+          "find": "\"Couldn\\u2019t open the changes. Try again.\"",
+          "replace": "\"无法打开更改。请重试。\""
+        },
+        {
+          "find": "\"No changes to show for this session.\"",
+          "replace": "\"此会话没有可显示的更改。\""
+        },
+        {
+          "find": "\"This tab is out of date. Close it and review the changes again.\"",
+          "replace": "\"此标签页已过期。请关闭它并重新查看更改。\""
+        },
+        {
+          "find": "\"Allow voice requests while this computer is locked?\"",
+          "replace": "\"允许在这台电脑锁定时接受语音请求？\""
+        },
+        {
+          "find": "\"Start a new Claude Code session to use your Python environment.\"",
+          "replace": "\"请新建一个 Claude Code 会话以使用你的 Python 环境。\""
+        },
+        {
+          "find": "'Keep working from anywhere: check progress or reply to this session from the mobile app, desktop app, or claude.ai. To keep sessions in this IDE only, turn off \"Enable Remote Control for all sessions\" in Claude settings.'",
+          "replace": "'随时随地继续工作：在移动应用、桌面应用或 claude.ai 中查看进度或回复此会话。若只想让会话留在此 IDE 中，请在 Claude 设置中关闭“为所有会话启用远程控制”。'"
+        },
+        {
+          "find": "`Couldn\\u2019t sign out: ${e instanceof Error?e.message:String(e)}`",
+          "replace": "`无法退出登录：${e instanceof Error?e.message:String(e)}`"
+        },
+        {
+          "find": "\"Claude in Chrome: Install the browser extension to control Chrome from Claude Code\"",
+          "replace": "\"Claude in Chrome：安装浏览器扩展，即可通过 Claude Code 控制 Chrome\""
+        },
+        {
+          "find": "\"This session tab is still connecting \\u2014 try again in a moment.\"",
+          "replace": "\"此会话标签页仍在连接中，请稍后重试。\""
+        },
+        {
+          "find": "`This version of ${be.env.appName} can\\u2019t show Claude in the Secondary Side Bar, so it opens in the Activity Bar.`",
+          "replace": "`此版本的 ${be.env.appName} 无法在辅助侧边栏中显示 Claude，因此改为在活动栏中打开。`"
+        },
+        {
+          "find": "`Failed to run Claude Code: ${l}`",
+          "replace": "`运行 Claude Code 失败：${l}`"
+        },
+        {
+          "find": "`Failed to start MCP server: ${l}`",
+          "replace": "`MCP 服务器启动失败：${l}`"
+        },
+        {
+          "find": "`Failed to start MCP server: ${o}`",
+          "replace": "`MCP 服务器启动失败：${o}`"
+        },
+        {
+          "find": "`Failed to start MCP server: ${u}`",
+          "replace": "`MCP 服务器启动失败：${u}`"
+        },
+        {
+          "find": "`Failed to activate Claude Code extension: ${c}`",
+          "replace": "`激活 Claude Code 扩展失败：${c}`"
+        },
+        {
+          "find": "\"Finish or close the open merge editor first. Choose Don't Save to keep the conflict markers that Claude needs.\"",
+          "replace": "\"请先完成或关闭已打开的合并编辑器。若要保留 Claude 需要的冲突标记，请选择“不保存”。\""
+        },
+        {
+          "find": "`${o===1?\"1 file was\":`${o} files were`} not added to the message box. Some paths can\\u2019t be @-mentioned, such as one with #, a double quote, or an invisible character in it.`",
+          "replace": "`${o===1?\"有 1 个文件\":`有 ${o} 个文件`}未添加到输入框。某些路径不能被 @-提及，例如包含 #、双引号或不可见字符的路径。`"
+        },
+        {
+          "find": "`${u===1?\"1 selected path was\":`${u} selected paths were`} not added to the message box. Some paths can\\u2019t be @-mentioned, such as one with # or a double quote in it. Describe the file or folder in your message instead.`",
+          "replace": "`${u===1?\"有 1 个选中路径\":`有 ${u} 个选中路径`}未添加到输入框。某些路径不能被 @-提及，例如包含 # 或双引号的路径。请在消息中直接描述该文件或文件夹。`"
+        },
+        {
+          "find": "\"No active Claude Code session tab to mark as unread.\"",
+          "replace": "\"没有可标记为未读的活动 Claude Code 会话标签页。\""
+        },
+        {
+          "find": "\"No active Claude Code session tab to rename.\"",
+          "replace": "\"没有可重命名的活动 Claude Code 会话标签页。\""
+        },
+        {
+          "find": "\"No active Claude Code session tab to add to a group.\"",
+          "replace": "\"没有可添加到分组的活动 Claude Code 会话标签页。\""
+        },
+        {
+          "find": "\"Invalid plugin installation URL. The plugin parameter is required.\"",
+          "replace": "\"无效的插件安装 URL。必须提供 plugin 参数。\""
+        },
+        {
+          "find": "\"No open Claude Code session to review. Open one first.\"",
+          "replace": "\"没有可查看的已打开 Claude Code 会话。请先打开一个。\""
+        },
+        {
+          "find": "\"No open Claude Code session. Open one first.\"",
+          "replace": "\"没有已打开的 Claude Code 会话。请先打开一个。\""
+        },
+        {
+          "find": "\"No open Claude Code session to focus.\"",
+          "replace": "\"没有可聚焦的已打开 Claude Code 会话。\""
+        },
+        {
+          "find": "\"The command to accept is no longer available. Try again to see it.\"",
+          "replace": "\"要接受的命令已不可用。请重试以查看它。\""
+        },
+        {
+          "find": "\"Open\"",
+          "replace": "\"打开\"",
+          "count": 2
+        },
+        {
+          "find": "\"Reload window\"",
+          "replace": "\"重新加载窗口\""
+        },
+        {
+          "find": "\"Open settings.json\"",
+          "replace": "\"打开 settings.json\""
+        },
+        {
+          "find": "\"End the other session\"",
+          "replace": "\"结束另一个会话\"",
+          "count": 2
+        },
+        {
+          "find": "\"Allow\"",
+          "replace": "\"允许\"",
+          "count": 2
+        },
+        {
+          "find": "\"Install Extension\"",
+          "replace": "\"安装扩展\"",
+          "count": 2
+        },
+        {
+          "find": "\"Don't Show Again\"",
+          "replace": "\"不再显示\"",
+          "count": 2
+        },
+        {
+          "find": "{label:\"Execute\",description:\"Run the code in the notebook\"}",
+          "replace": "{label:\"执行\",description:\"在笔记本中运行这段代码\"}"
+        },
+        {
+          "find": "{label:\"Cancel\",description:\"Do not execute the code\"}",
+          "replace": "{label:\"取消\",description:\"不运行这段代码\"}"
+        },
+        {
+          "find": "?.label===\"Execute\"",
+          "replace": "?.label===\"执行\""
+        },
+        {
+          "find": "{title:\"Claude Code Execution\",placeHolder:\"Choose whether to execute the code\"",
+          "replace": "{title:\"Claude Code 执行\",placeHolder:\"选择是否运行这段代码\""
+        },
+        {
+          "find": "[\"End call\",r,\"Show session\"]",
+          "replace": "[\"结束通话\",r,\"显示会话\"]"
+        },
+        {
+          "find": "[\"Stop Claude Code\",\"Show session\"]",
+          "replace": "[\"停止 Claude Code\",\"显示会话\"]"
+        },
+        {
+          "find": "[\"Show session\"],{title:\"Voice call with Claude\"}",
+          "replace": "[\"显示会话\"],{title:\"与 Claude 语音通话\"}"
+        },
+        {
+          "find": "o===\"End call\"",
+          "replace": "o===\"结束通话\""
+        },
+        {
+          "find": "o===\"Stop Claude Code\"",
+          "replace": "o===\"停止 Claude Code\""
+        },
+        {
+          "find": "{placeHolder:\"Add this session tab to a group\"}",
+          "replace": "{placeHolder:\"将此会话标签页添加到分组\"}"
+        },
+        {
+          "find": "{label:\"New group\\u2026\",group:{create:!0}}],{placeHolder:\"Move to group\"}",
+          "replace": "{label:\"新建分组…\",group:{create:!0}}],{placeHolder:\"移动到分组\"}"
+        },
+        {
+          "find": "{prompt:\"Rename session tab\",",
+          "replace": "{prompt:\"重命名会话标签页\","
+        },
+        {
+          "find": ":\"Enter a session name\"}",
+          "replace": ":\"请输入会话名称\"}"
+        },
+        {
+          "find": "{prompt:\"New group name\",value:\"New group\"}",
+          "replace": "{prompt:\"新建分组名称\",value:\"新建分组\"}",
+          "count": 2
+        },
+        {
+          "find": "||\"New group\";return{groups:",
+          "replace": "||\"新建分组\";return{groups:"
+        }
+      ]
+    }
+  }
+}

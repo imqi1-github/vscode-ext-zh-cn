@@ -1,0 +1,10 @@
+{
+  "Could not get kernel from Jupyter extension. This likely means that the Data Wrangler extension is not compatible with the Jupyter extension. Please file an issue on the Data Wrangler GitHub repository.": "无法从 Jupyter 扩展获取内核。这很可能意味着 Data Wrangler 扩展与 Jupyter 扩展不兼容。请在 Data Wrangler 的 GitHub 仓库中提交问题。",
+  "Data viewer": "数据查看器",
+  "Enter a datetime string/A date time value, or DateTime value, represents a point in time, and it includes both a date and a time.": "输入日期时间字符串/日期时间值（DateTime 值）表示一个时间点，同时包含日期和时间。",
+  "Error details": "错误详情",
+  "More items": "更多项",
+  "No kernel session": "没有内核会话",
+  "Open time picker": "打开时间选择器",
+  "Reload VS Code": "重新加载 VS Code"
+}

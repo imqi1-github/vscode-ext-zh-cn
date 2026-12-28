@@ -1,0 +1,30 @@
+'use strict';
+
+// Docker DX 清单显示字段译文，顺序与 en.json 对齐。
+module.exports = [
+    '更智能地编辑，借助增强的 Docker 开发体验更快地交付',
+    '使用 Bake 构建',
+    '使用 Docker Scout 扫描 CVE 漏洞',
+    'Dockerfile 相对于工作目录的路径，或 Dockerfile 的绝对路径。默认为 Dockerfile。',
+    'Dockerfile 相对于工作目录的路径，或 Dockerfile 的绝对路径。默认为 `Dockerfile`。',
+    '上下文路径。默认为工作区文件夹。',
+    '启动调试器的工作目录的绝对路径。默认为工作区文件夹。',
+    '要构建的目标构建阶段。',
+    '在第一条指令处停止 Docker 构建。',
+    '要使用的构建器。',
+    '传递给构建的参数。',
+    'Docker：构建',
+    '用于调试用户所选 Dockerfile 的新配置。',
+    'Docker DX',
+    '启用 Docker DX 扩展的 Compose 编辑功能。请注意，更改此值后需要重启 Visual Studio Code 才能生效。',
+    '启用 Docker DX 扩展的 Compose 编辑功能。请注意，更改此值后需要**重启** Visual Studio Code 才能生效。',
+    'Docker 引擎不可用时收到通知。',
+    '在 Dockerfile 的每个构建阶段之间渲染一条分隔线。',
+    '决定 Docker 收集哪些遥测数据。如果 vscode.env.isTelemetryEnabled 为 false，则无论此配置项设置为何值，都不会收集遥测数据。',
+    '输入语言服务器所在的 localhost 端口，用于调试。',
+    '启用 Dockerfile 的镜像分析功能（实验性）',
+    '决定是否显示 `critical_high_vulnerabilities` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。',
+    '决定是否显示 `not_pinned_digest` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。',
+    '决定是否显示 `recommended_tag` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。',
+    '决定是否显示 `vulnerabilities` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。',
+];

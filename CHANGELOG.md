@@ -1,5 +1,14 @@
 # Changelog
 
+## 未发布
+
+- 新增 5 个扩展的汉化规则包（共 40 个）：
+  - Data Wrangler、vscode-pets、Markdown All in One：补齐官方中文的缺口；
+  - Docker DX；
+  - Claude Code for VS Code（仅扩展宿主侧的通知与对话框，可与“[非官方] Claude Code 汉化包”同时使用）。
+- 修复：规则包涉及的文件若本身不产生改动，状态会被误判为“部分汉化”；
+- 修复：规则包同时包含清单译文和 `package.json` 片段规则时，清单译文会丢失且不报错。
+
 ## 0.1.0
 
 首个版本。

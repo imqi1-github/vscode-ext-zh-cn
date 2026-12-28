@@ -1,0 +1,2070 @@
+{
+  "TransformationCodeCommentPrefix": {
+    "raw": "Transform based on the following examples",
+    "countPerFile": 1
+  },
+  "Output": {
+    "raw": "Output",
+    "countPerFile": 1
+  },
+  "CreateFromVariableHistoryItemDescription": {
+    "raw": "Loaded variable '{0}' from kernel state",
+    "countPerFile": 1
+  },
+  "CreateFromFileUriHistoryItemDescription": {
+    "raw": "Loaded variable '{0}' from URI: {1}",
+    "countPerFile": 1
+  },
+  "OperationCategoryFormulas": {
+    "raw": "Formulas",
+    "countPerFile": 1
+  },
+  "OperationCategorySchema": {
+    "raw": "Schema",
+    "countPerFile": 1
+  },
+  "OperationCategoryFindAndReplace": {
+    "raw": "Find and replace",
+    "countPerFile": 1
+  },
+  "OperationCategoryFormat": {
+    "raw": "Format",
+    "countPerFile": 1
+  },
+  "OperationCategorySortAndFilter": {
+    "raw": "Sort and filter",
+    "countPerFile": 1
+  },
+  "OperationCategoryNumeric": {
+    "raw": "Numeric",
+    "countPerFile": 1
+  },
+  "OperationChangeType": {
+    "raw": "Change column type",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeHelpText": {
+    "raw": "Change the data type of the targeted columns.",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeDescription": {
+    "raw": "Change column type to {1} for column: {0}",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeDescriptionPlural": {
+    "raw": "Change column type to {1} for columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeArgsTargetType": {
+    "raw": "New type",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeArgsReplacementForMissingValues": {
+    "raw": "Replacement for missing values",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeWarningNoEquivalentType": {
+    "raw": "Equivalent translation for type '{0}' does not exist",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeWarningMissingUnsignedType": {
+    "raw": "Could not convert to unsigned type, instead converted to a signed type",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeWarningMissingBitsForType": {
+    "raw": "Could not convert to the specified bits for type",
+    "countPerFile": 1
+  },
+  "OperationChangeTypeWarningDateFormat": {
+    "raw": "Timestamp format may not be supported. Please check the results and modify if needed.",
+    "countPerFile": 1
+  },
+  "OperationClone": {
+    "raw": "Clone column",
+    "countPerFile": 1
+  },
+  "OperationCloneHelpText": {
+    "raw": "Creates a copy of a column.",
+    "countPerFile": 1
+  },
+  "OperationCloneDescription": {
+    "raw": "Clone column {0} as {1}",
+    "countPerFile": 1
+  },
+  "OperationCloneArgsNewColumnName": {
+    "raw": "Name for new column",
+    "countPerFile": 1
+  },
+  "OperationDataViewerPreview": {
+    "raw": "Data viewer preview",
+    "countPerFile": 1
+  },
+  "OperationStringTransformByExample": {
+    "raw": "String transform by example",
+    "countPerFile": 1
+  },
+  "OperationStringTransformByExampleHelpText": {
+    "raw": "Automatically perform string transformations when a pattern is detected from the examples you provide. Powered by Microsoft Flash Fill.",
+    "countPerFile": 1
+  },
+  "OperationDateTimeFormattingByExample": {
+    "raw": "DateTime formatting by example",
+    "countPerFile": 1
+  },
+  "OperationDateTimeFormattingByExampleHelpText": {
+    "raw": "Automatically perform DateTime formatting when a pattern is detected from the examples you provide. Powered by Microsoft Flash Fill.",
+    "countPerFile": 1
+  },
+  "OperationArithmeticByExample": {
+    "raw": "Arithmetic by example",
+    "countPerFile": 1
+  },
+  "OperationArithmeticByExampleHelpText": {
+    "raw": "Automatically perform arithmetic when a pattern is detected from the examples you provide. Powered by Microsoft Flash Fill.",
+    "countPerFile": 1
+  },
+  "OperationNewColumnByExample": {
+    "raw": "New column by example",
+    "countPerFile": 1
+  },
+  "OperationNewColumnByExampleHelpText": {
+    "raw": "Automatically create a column when a pattern is detected from the examples you provide. Powered by Microsoft Flash Fill.",
+    "countPerFile": 1
+  },
+  "OperationFlashFillDescription": {
+    "raw": "Derive column {1} from column: {0}",
+    "countPerFile": 1
+  },
+  "OperationFlashFillDescriptionPlural": {
+    "raw": "Derive column {1} from columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationFlashFillArgsDerivedColumnName": {
+    "raw": "Derived column name",
+    "countPerFile": 1
+  },
+  "OperationFlashFillArgsTargetColumns": {
+    "raw": "Columns to derive from",
+    "countPerFile": 1
+  },
+  "OperationReadCsv": {
+    "raw": "Load data from CSV",
+    "countPerFile": 1
+  },
+  "OperationReadCsvHelpText": {
+    "raw": "Loads data from a CSV or other delimited file.",
+    "countPerFile": 1
+  },
+  "OperationReadCsvArgsFileUri": {
+    "raw": "File path",
+    "countPerFile": 1
+  },
+  "OperationReadCsvArgsDelimiter": {
+    "raw": "Delimiter",
+    "countPerFile": 1
+  },
+  "OperationReadExcel": {
+    "raw": "Load data from Excel",
+    "countPerFile": 1
+  },
+  "OperationReadExcelHelpText": {
+    "raw": "Loads data from an Excel (XLS, XLSX) file.",
+    "countPerFile": 1
+  },
+  "OperationReadExcelArgsFileUri": {
+    "raw": "File path",
+    "countPerFile": 1
+  },
+  "OperationReadExcelArgsPageNumber": {
+    "raw": "Sheet number",
+    "countPerFile": 1
+  },
+  "OperationReadJsonl": {
+    "raw": "Load data from JSON Lines",
+    "countPerFile": 1
+  },
+  "OperationReadJsonlHelpText": {
+    "raw": "Loads data from a JSON Lines file.",
+    "countPerFile": 1
+  },
+  "OperationReadJsonlArgsFileUri": {
+    "raw": "File path",
+    "countPerFile": 1
+  },
+  "OperationReadParquet": {
+    "raw": "Load data from Parquet",
+    "countPerFile": 1
+  },
+  "OperationReadParquetHelpText": {
+    "raw": "Loads data from a Parquet file.",
+    "countPerFile": 1
+  },
+  "OperationReadParquetArgsFileUri": {
+    "raw": "File path",
+    "countPerFile": 1
+  },
+  "OperationVariable": {
+    "raw": "Load data from variable",
+    "countPerFile": 1
+  },
+  "OperationVariableHelpText": {
+    "raw": "Load an existing variable into Data Wrangler.",
+    "countPerFile": 1
+  },
+  "OperationDrop": {
+    "raw": "Drop columns",
+    "countPerFile": 1
+  },
+  "OperationDropHelpText": {
+    "raw": "Removes the targeted columns from the data frame.",
+    "countPerFile": 1
+  },
+  "OperationDropDescription": {
+    "raw": "Drop column: {0}",
+    "countPerFile": 1
+  },
+  "OperationDropDescriptionPlural": {
+    "raw": "Drop columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationDropDuplicates": {
+    "raw": "Drop duplicate rows",
+    "countPerFile": 1
+  },
+  "OperationDropDuplicatesHelpText": {
+    "raw": "Drops duplicate rows. Duplicate rows are identified using the selected columns only.",
+    "countPerFile": 1
+  },
+  "OperationDropDuplicatesDescription": {
+    "raw": "Drop duplicate rows in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationDropDuplicatesDescriptionPlural": {
+    "raw": "Drop duplicate rows in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationDropDuplicatesAllColumnsDescription": {
+    "raw": "Drop duplicate rows across all columns",
+    "countPerFile": 1
+  },
+  "OperationCustomOperation": {
+    "raw": "Custom operation",
+    "countPerFile": 1
+  },
+  "OperationCustomOperationDefaultDescription": {
+    "raw": "Custom operation",
+    "countPerFile": 1
+  },
+  "OperationCustomOperationHelpText": {
+    "raw": "Use custom code to modify the dataframe. Note that `{0}` will be the variable for both the input and output of your code. You may modify the data frame directly or use `{0} = ...`",
+    "countPerFile": 1
+  },
+  "OperationDropNa": {
+    "raw": "Drop missing values",
+    "countPerFile": 1
+  },
+  "OperationDropNaHelpText": {
+    "raw": "Drop rows with missing values in the targeted columns.",
+    "countPerFile": 1
+  },
+  "OperationDropNaDescription": {
+    "raw": "Drop rows with missing data in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationDropNaDescriptionPlural": {
+    "raw": "Drop rows with missing data in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationDropNaAllColumnsDescription": {
+    "raw": "Drop rows with missing data across all columns",
+    "countPerFile": 1
+  },
+  "OperationDropNaArgsDropCondition": {
+    "raw": "Drop condition",
+    "countPerFile": 1
+  },
+  "OperationDropNaArgsConditionAny": {
+    "raw": "Any values are missing",
+    "countPerFile": 1
+  },
+  "OperationDropNaArgsConditionAll": {
+    "raw": "All values are missing",
+    "countPerFile": 1
+  },
+  "OperationDropNaArgsConditionThreshold": {
+    "raw": "Minimum number of required values",
+    "countPerFile": 1
+  },
+  "OperationDropNaArgsThresholdValue": {
+    "raw": "Number of non-missing values required to keep each row",
+    "countPerFile": 1
+  },
+  "OperationFillNa": {
+    "raw": "Fill missing values",
+    "countPerFile": 1
+  },
+  "OperationFillNaHelpText": {
+    "raw": "Fill missing values in the targeted columns.",
+    "countPerFile": 1
+  },
+  "OperationFillNaDescription": {
+    "raw": "Replace missing values with {1} in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaDescriptionPlural": {
+    "raw": "Replace missing values with {1} in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaDescriptionMean": {
+    "raw": "Replace missing values with the mean of each column in: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaDescriptionMedian": {
+    "raw": "Replace missing values with the median of each column in: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaDescriptionMode": {
+    "raw": "Replace missing values with the mode of each column in: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaDescriptionModeNonNumeric": {
+    "raw": "Replace missing values with the most common value of each column in: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaMethodDescriptionBfill": {
+    "raw": "Replace gaps back from the next valid value in: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaMethodDescriptionFfill": {
+    "raw": "Replace gaps forward from the previous valid value in: {0}",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsFillMethod": {
+    "raw": "Fill method",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsMethodMean": {
+    "raw": "Mean",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsMethodMedian": {
+    "raw": "Median",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsMethodMode": {
+    "raw": "Mode",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsMethodModeNonNumeric": {
+    "raw": "Most common value",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsMethodBfill": {
+    "raw": "Propagate backward",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsMethodFfill": {
+    "raw": "Propagate forward",
+    "countPerFile": 1
+  },
+  "OperationFillNaArgsCustom": {
+    "raw": "Custom value",
+    "countPerFile": 1
+  },
+  "OperationFillNaWarningPySparkMedian": {
+    "raw": "The median in PySpark is approximated for performance reasons.",
+    "countPerFile": 1
+  },
+  "OperationFillNaTrue": {
+    "raw": "True",
+    "countPerFile": 1
+  },
+  "OperationFillNaFalse": {
+    "raw": "False",
+    "countPerFile": 1
+  },
+  "OperationFilter": {
+    "raw": "Filter",
+    "countPerFile": 1
+  },
+  "OperationFilterHelpText": {
+    "raw": "Filters rows based on one or more conditions.",
+    "countPerFile": 1
+  },
+  "OperationFilterDescription": {
+    "raw": "Filter rows based on column: {0}",
+    "countPerFile": 1
+  },
+  "OperationFilterDescriptionPlural": {
+    "raw": "Filter rows based on columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsSelectCondition": {
+    "raw": "Select a condition",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsAddCondition": {
+    "raw": "Add condition",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsMatchCase": {
+    "raw": "Match case",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionEqualTo": {
+    "raw": "Equal to",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionNotEqualTo": {
+    "raw": "Not equal to",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionGreaterThan": {
+    "raw": "Greater than",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionGreaterThanOrEqualTo": {
+    "raw": "Greater than or equal to",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionLessThan": {
+    "raw": "Less than",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionLessThanOrEqualTo": {
+    "raw": "Less than or equal to",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionIsMissing": {
+    "raw": "Is missing",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionIsNotMissing": {
+    "raw": "Is not missing",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionIsTrue": {
+    "raw": "Is true",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionIsFalse": {
+    "raw": "Is false",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionStartsWith": {
+    "raw": "Starts with",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionEndsWith": {
+    "raw": "Ends with",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionContains": {
+    "raw": "Contains",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionNotContains": {
+    "raw": "Does not contain",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionStringContains": {
+    "raw": "String contains",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionJoinAnd": {
+    "raw": "And",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsKeepMatchingRows": {
+    "raw": "Keep matching rows",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsConditionAriaLabel": {
+    "raw": "Condition",
+    "countPerFile": 1
+  },
+  "OperationFilterArgsValueLabel": {
+    "raw": "Value",
+    "countPerFile": 1
+  },
+  "OperationFilterGroupCountSingular": {
+    "raw": "1 filter",
+    "countPerFile": 1
+  },
+  "OperationFilterGroupCountSingularWithSubGroups": {
+    "raw": "1 filter with {1} conditions",
+    "countPerFile": 1
+  },
+  "OperationFilterGroupCountPlural": {
+    "raw": "{0} filters",
+    "countPerFile": 1
+  },
+  "OperationFilterGroupCountPluralWithSubGroups": {
+    "raw": "{0} filters with {1} conditions",
+    "countPerFile": 1
+  },
+  "OperationFilterGroupCountZero": {
+    "raw": "No filters",
+    "countPerFile": 1
+  },
+  "OperationFilterAddGroup": {
+    "raw": "Add filter",
+    "countPerFile": 1
+  },
+  "OperationFilterAddSubGroup": {
+    "raw": "Add condition",
+    "countPerFile": 1
+  },
+  "OperationFilterDeleteGroup": {
+    "raw": "Delete filter group",
+    "countPerFile": 1
+  },
+  "OperationFilterDeleteSubGroup": {
+    "raw": "Delete condition",
+    "countPerFile": 1
+  },
+  "OperationFilterCaseSensitive": {
+    "raw": "Case sensitive",
+    "countPerFile": 1
+  },
+  "OperationFilterCaseInsensitive": {
+    "raw": "Case insensitive",
+    "countPerFile": 1
+  },
+  "OperationOneHotEncode": {
+    "raw": "One-hot encode",
+    "countPerFile": 1
+  },
+  "OperationOneHotEncodeHelpText": {
+    "raw": "Split categorical data into a new column for each category, where each new column contains a 1 in rows that match that category, and 0 otherwise.",
+    "countPerFile": 1
+  },
+  "OperationOneHotEncodeDescription": {
+    "raw": "One-hot encode column: {0}",
+    "countPerFile": 1
+  },
+  "OperationOneHotEncodeDescriptionPlural": {
+    "raw": "One-hot encode columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationOneHotEncodeArgsEncodeMissingValues": {
+    "raw": "Encode missing values",
+    "countPerFile": 1
+  },
+  "OperationMultiLabelTextBinarizer": {
+    "raw": "Multi-label binarizer",
+    "countPerFile": 1
+  },
+  "OperationMultiLabelTextBinarizerHelpText": {
+    "raw": "Split categorical data into a new column for each category using a text split delimiter, where each new column contains a 1 in rows that match that category, and 0 otherwise.",
+    "countPerFile": 1
+  },
+  "OperationMultiLabelTextBinarizerDescription": {
+    "raw": "Multi-label encode column {0} using delimiter {1}",
+    "countPerFile": 1
+  },
+  "OperationMultiLabelTextBinarizerDescriptionPlural": {
+    "raw": "Multi-label encode columns {0} using delimiter {1}",
+    "countPerFile": 1
+  },
+  "OperationMultiLabelTextBinarizerArgsDelimiter": {
+    "raw": "Delimiter",
+    "countPerFile": 1
+  },
+  "OperationMultiLabelTextBinarizerArgsPrefix": {
+    "raw": "Column name prefix",
+    "countPerFile": 1
+  },
+  "OperationScale": {
+    "raw": "Scale by min/max values",
+    "countPerFile": 1
+  },
+  "OperationScaleHelpText": {
+    "raw": "Scales all numerical values in the targeted columns between a new minimum and maximum value.",
+    "countPerFile": 1
+  },
+  "OperationScaleDescription": {
+    "raw": "Scale column {0} between {1} and {2}",
+    "countPerFile": 1
+  },
+  "OperationScaleDescriptionPlural": {
+    "raw": "Scale columns {0} between {1} and {2}",
+    "countPerFile": 1
+  },
+  "OperationScaleArgsNewMinimum": {
+    "raw": "New minimum",
+    "countPerFile": 1
+  },
+  "OperationScaleArgsNewMaximum": {
+    "raw": "New maximum",
+    "countPerFile": 1
+  },
+  "OperationSort": {
+    "raw": "Sort",
+    "countPerFile": 1
+  },
+  "OperationSortHelpText": {
+    "raw": "Sort the data according to one or more columns.",
+    "countPerFile": 1
+  },
+  "OperationSortDescription": {
+    "raw": "Sort by column: {0}",
+    "countPerFile": 1
+  },
+  "OperationSortDescriptionPlural": {
+    "raw": "Sort by columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationSortDescriptionAscendingLabel": {
+    "raw": "{0} (ascending)",
+    "countPerFile": 1
+  },
+  "OperationSortDescriptionDescendingLabel": {
+    "raw": "{0} (descending)",
+    "countPerFile": 1
+  },
+  "OperationSortOrderAscending": {
+    "raw": "Ascending",
+    "countPerFile": 1
+  },
+  "OperationSortOrderDescending": {
+    "raw": "Descending",
+    "countPerFile": 1
+  },
+  "OperationSortArgsAddColumn": {
+    "raw": "Add column",
+    "countPerFile": 1
+  },
+  "OperationSortArgsMissingValuesFirst": {
+    "raw": "Missing values first",
+    "countPerFile": 1
+  },
+  "OperationSortArgsAdditionalColumns": {
+    "raw": "Additional columns",
+    "countPerFile": 1
+  },
+  "OperationSortArgsColumnName": {
+    "raw": "Column name",
+    "countPerFile": 1
+  },
+  "OperationSortArgsSortOrder": {
+    "raw": "Sort order",
+    "countPerFile": 1
+  },
+  "OperationSortAscending": {
+    "raw": "Sort ascending",
+    "countPerFile": 1
+  },
+  "OperationSortDescending": {
+    "raw": "Sort descending",
+    "countPerFile": 1
+  },
+  "OperationSortGroupCountSingular": {
+    "raw": "1 sort",
+    "countPerFile": 1
+  },
+  "OperationSortGroupCountPlural": {
+    "raw": "{0} sorts",
+    "countPerFile": 1
+  },
+  "OperationSortGroupCountZero": {
+    "raw": "No sorts",
+    "countPerFile": 1
+  },
+  "OperationSortAddGroup": {
+    "raw": "Add sort",
+    "countPerFile": 1
+  },
+  "OperationSortDeleteGroup": {
+    "raw": "Delete",
+    "countPerFile": 1
+  },
+  "OperationRename": {
+    "raw": "Rename column",
+    "countPerFile": 1
+  },
+  "OperationRenameHelpText": {
+    "raw": "Change the name of the target column.",
+    "countPerFile": 1
+  },
+  "OperationRenameDescription": {
+    "raw": "Rename column {0} to {1}",
+    "countPerFile": 1
+  },
+  "OperationRenameDescriptionWithIndex": {
+    "raw": "Rename index column to {0}",
+    "countPerFile": 1
+  },
+  "OperationRenameArgsNewColumnName": {
+    "raw": "New column name",
+    "countPerFile": 1
+  },
+  "OperationReplaceAll": {
+    "raw": "Find and replace",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllHelpText": {
+    "raw": "Replaces all occurrences of an old value with a new value.",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllDescription": {
+    "raw": "Replace all instances of {1} with {2} in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllDescriptionPlural": {
+    "raw": "Replace all instances of {1} with {2} in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllArgsOldValue": {
+    "raw": "Old value",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllArgsNewValue": {
+    "raw": "New value",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllMatchFullString": {
+    "raw": "Match full string",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllMatchCase": {
+    "raw": "Match case",
+    "countPerFile": 1
+  },
+  "OperationReplaceAllUseRegEx": {
+    "raw": "Use regular expression",
+    "countPerFile": 1
+  },
+  "OperationRoundDecimals": {
+    "raw": "Round",
+    "countPerFile": 1
+  },
+  "OperationRoundDecimalsHelpText": {
+    "raw": "Rounds numbers to the specified number of decimal places.",
+    "countPerFile": 1
+  },
+  "OperationRoundDecimalsDescription": {
+    "raw": "Round column {0} (Number of decimals: {1})",
+    "countPerFile": 1
+  },
+  "OperationRoundDecimalsDescriptionPlural": {
+    "raw": "Round columns {0} (Number of decimals: {1})",
+    "countPerFile": 1
+  },
+  "OperationRoundDecimalsArgsDecimals": {
+    "raw": "Number of decimals",
+    "countPerFile": 1
+  },
+  "OperationRoundDown": {
+    "raw": "Round down (floor)",
+    "countPerFile": 1
+  },
+  "OperationRoundDownHelpText": {
+    "raw": "Rounds numbers down to the nearest integer.",
+    "countPerFile": 1
+  },
+  "OperationRoundDownDescription": {
+    "raw": "Round down column {0}",
+    "countPerFile": 1
+  },
+  "OperationRoundDownDescriptionPlural": {
+    "raw": "Round down columns {0}",
+    "countPerFile": 1
+  },
+  "OperationRoundUp": {
+    "raw": "Round up (ceiling)",
+    "countPerFile": 1
+  },
+  "OperationRoundUpHelpText": {
+    "raw": "Rounds numbers up to the nearest integer.",
+    "countPerFile": 1
+  },
+  "OperationRoundUpDescription": {
+    "raw": "Round up column {0}",
+    "countPerFile": 1
+  },
+  "OperationRoundUpDescriptionPlural": {
+    "raw": "Round up columns {0}",
+    "countPerFile": 1
+  },
+  "OperationSplitText": {
+    "raw": "Split text",
+    "countPerFile": 1
+  },
+  "OperationSplitTextHelpText": {
+    "raw": "Splits a text column into several columns based on the input value.",
+    "countPerFile": 1
+  },
+  "OperationSplitTextDescriptionString": {
+    "raw": "Split text using string '{0}' in column: {1}",
+    "countPerFile": 1
+  },
+  "OperationSplitTextDescriptionStringPlural": {
+    "raw": "Split text using string '{0}' in columns: {1}",
+    "countPerFile": 1
+  },
+  "OperationSplitTextDescriptionRegex": {
+    "raw": "Split text using regex '{0}' in column: {1}",
+    "countPerFile": 1
+  },
+  "OperationSplitTextDescriptionRegexPlural": {
+    "raw": "Split text using regex '{0}' in columns: {1}",
+    "countPerFile": 1
+  },
+  "OperationSplitTextArgsDelimiter": {
+    "raw": "Delimiter",
+    "countPerFile": 1
+  },
+  "OperationSplitTextArgsMaxSplits": {
+    "raw": "Maximum number of splits (use 0 for no limit)",
+    "countPerFile": 1
+  },
+  "OperationSplitTextArgsRegularExpression": {
+    "raw": "Use regular expression",
+    "countPerFile": 1
+  },
+  "OperationStripText": {
+    "raw": "Strip whitespace",
+    "countPerFile": 1
+  },
+  "OperationStripTextHelpText": {
+    "raw": "Removes leading and trailing whitespace in a text column.",
+    "countPerFile": 1
+  },
+  "OperationStripTextDescription": {
+    "raw": "Remove leading and trailing whitespace in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationStripTextDescriptionPlural": {
+    "raw": "Remove leading and trailing whitespace in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationStripTextDescriptionLeft": {
+    "raw": "Remove leading whitespace in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationStripTextDescriptionLeftPlural": {
+    "raw": "Remove leading whitespace in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationStripTextDescriptionRight": {
+    "raw": "Remove trailing whitespace in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationStripTextDescriptionRightPlural": {
+    "raw": "Remove trailing whitespace in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationStripTextArgsRemoveLeadingSpaces": {
+    "raw": "Remove leading whitespace",
+    "countPerFile": 1
+  },
+  "OperationStripTextArgsRemoveTrailingSpaces": {
+    "raw": "Remove trailing whitespace",
+    "countPerFile": 1
+  },
+  "OperationConvertToLowercase": {
+    "raw": "Convert text to lowercase",
+    "countPerFile": 1
+  },
+  "OperationConvertToLowercaseHelpText": {
+    "raw": "Convert text to lowercase in a text column.",
+    "countPerFile": 1
+  },
+  "OperationConvertToLowercaseDescription": {
+    "raw": "Convert text to lowercase in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationConvertToLowercaseDescriptionPlural": {
+    "raw": "Convert text to lowercase in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationConvertToUppercase": {
+    "raw": "Convert text to uppercase",
+    "countPerFile": 1
+  },
+  "OperationConvertToUppercaseHelpText": {
+    "raw": "Convert text to uppercase in a text column.",
+    "countPerFile": 1
+  },
+  "OperationConvertToUppercaseDescription": {
+    "raw": "Convert text to uppercase in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationConvertToUppercaseDescriptionPlural": {
+    "raw": "Convert text to uppercase in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationCalculateTextLength": {
+    "raw": "Calculate text length",
+    "countPerFile": 1
+  },
+  "OperationCalculateTextLengthHelpText": {
+    "raw": "Create new column with values equal to the length of each string value in a text column.",
+    "countPerFile": 1
+  },
+  "OperationCalculateTextLengthDescription": {
+    "raw": "Calculated text length from column: {0}",
+    "countPerFile": 1
+  },
+  "OperationCalculateTextLengthArgsNewColumnName": {
+    "raw": "New column name",
+    "countPerFile": 1
+  },
+  "OperationConvertToCapitalCase": {
+    "raw": "Capitalize first character",
+    "countPerFile": 1
+  },
+  "OperationConvertToCapitalCaseHelpText": {
+    "raw": "Converts the first character to uppercase and the remaining to lowercase.",
+    "countPerFile": 1
+  },
+  "OperationConvertToCapitalCaseDescription": {
+    "raw": "Capitalize the first character in column: {0}",
+    "countPerFile": 1
+  },
+  "OperationConvertToCapitalCaseDescriptionPlural": {
+    "raw": "Capitalize the first character in columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationConvertToCapitalCaseArgsCapitalizeWords": {
+    "raw": "Capitalize all words",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregate": {
+    "raw": "Group by and aggregate",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgTarget": {
+    "raw": "Columns to group by",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateHelpText": {
+    "raw": "Group the target columns to perform aggregation operations.",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateDescription": {
+    "raw": "Performed {0} grouped on column: {1}",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateDescriptionPlural": {
+    "raw": "Performed {0} grouped on columns: {1}",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateZeroAggregationsDescription": {
+    "raw": "Grouped on column: {0}",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateZeroAggregationsDescriptionPlural": {
+    "raw": "Grouped on columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateDescriptionAggregation": {
+    "raw": "1 aggregation",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateDescriptionAggregationPlural": {
+    "raw": "{0} aggregations",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregations": {
+    "raw": "Aggregations",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationsAddAggregation": {
+    "raw": "Add aggregation",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTarget": {
+    "raw": "Column to aggregate",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationType": {
+    "raw": "Aggregation type",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeCount": {
+    "raw": "Count",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeFirstValue": {
+    "raw": "First value",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeLastValue": {
+    "raw": "Last value",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeNumberOfUniqueValues": {
+    "raw": "Number of distinct values",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeMode": {
+    "raw": "Mode",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeBooleanAll": {
+    "raw": "All values are true",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeBooleanAny": {
+    "raw": "Any value is true",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeMinimum": {
+    "raw": "Minimum",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeMaximum": {
+    "raw": "Maximum",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeIndexOfMaximum": {
+    "raw": "Index of max value",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeIndexOfMinimum": {
+    "raw": "Index of min value",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeSum": {
+    "raw": "Sum",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeMean": {
+    "raw": "Mean",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeStandardDeviation": {
+    "raw": "Standard deviation",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeVariance": {
+    "raw": "Variance",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeStandardErrorOfTheMean": {
+    "raw": "Standard error of the mean",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeSkew": {
+    "raw": "Skew",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateArgsAggregationTypeProductOfAllValues": {
+    "raw": "Product of all values",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateWarningPySparkSkewBiased": {
+    "raw": "Skewness is biased in PySpark and may yield slightly different results.",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateGroupCountSingular": {
+    "raw": "1 aggregation",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateGroupCountPlural": {
+    "raw": "{0} aggregations",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateGroupCountZero": {
+    "raw": "No aggregations",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateAddGroup": {
+    "raw": "Add aggregation",
+    "countPerFile": 1
+  },
+  "OperationGroupByAndAggregateDeleteGroup": {
+    "raw": "Delete",
+    "countPerFile": 1
+  },
+  "OperationSelect": {
+    "raw": "Select columns",
+    "countPerFile": 1
+  },
+  "OperationSelectHelpText": {
+    "raw": "Selects the targeted columns from the data frame and drops all others.",
+    "countPerFile": 1
+  },
+  "OperationSelectDescription": {
+    "raw": "Select column: {0}",
+    "countPerFile": 1
+  },
+  "OperationSelectDescriptionPlural": {
+    "raw": "Select columns: {0}",
+    "countPerFile": 1
+  },
+  "OperationCreateColumnFromFormula": {
+    "raw": "Create column from formula",
+    "countPerFile": 1
+  },
+  "OperationCreateColumnFromFormulaHelpText": {
+    "raw": "Creates a column using a custom Python formula. This can include any expression using other columns and custom lambdas.",
+    "countPerFile": 1
+  },
+  "OperationCreateColumnFromFormulaDescription": {
+    "raw": "Created column {0} from formula",
+    "countPerFile": 1
+  },
+  "OperationCreateColumnFromFormulaModifyDescription": {
+    "raw": "Modified column {0} using formula",
+    "countPerFile": 1
+  },
+  "OperationCreateColumnFromFormulaArgsColumnName": {
+    "raw": "Column name",
+    "countPerFile": 1
+  },
+  "OperationCreateColumnFromFormulaArgsFormula": {
+    "raw": "Column formula",
+    "countPerFile": 1
+  },
+  "OperationArgTarget": {
+    "raw": "Target column",
+    "countPerFile": 1
+  },
+  "OperationArgTargetMultiselect": {
+    "raw": "Target columns",
+    "countPerFile": 1
+  },
+  "ExtensibilityOperationListAdd": {
+    "raw": "Add",
+    "countPerFile": 1
+  },
+  "ExtensibilityOperationListDelete": {
+    "raw": "Delete",
+    "countPerFile": 1
+  },
+  "SuggestionFillNa": {
+    "raw": "Fill missing values with {0}",
+    "countPerFile": 1
+  },
+  "SuggestionSplitText": {
+    "raw": "Split on '{0}'",
+    "countPerFile": 1
+  },
+  "SuggestionSplitTextRegex": {
+    "raw": "Split on regex '{0}'",
+    "countPerFile": 1
+  },
+  "SuggestionChangeType": {
+    "raw": "Convert to {0}",
+    "countPerFile": 1
+  },
+  "SuggestionDropColumn": {
+    "raw": "Drop column",
+    "countPerFile": 1
+  },
+  "SuggestionOneHotEncode": {
+    "raw": "One-hot encode",
+    "countPerFile": 1
+  },
+  "SuggestionMultiLabelBinarize": {
+    "raw": "Multi-label binarize",
+    "countPerFile": 1
+  },
+  "SuggestionDropDuplicates": {
+    "raw": "Drop duplicate rows",
+    "countPerFile": 1
+  },
+  "SuggestionDropNa": {
+    "raw": "Drop missing values",
+    "countPerFile": 1
+  },
+  "SuggestionDropOutliers": {
+    "raw": "Drop outliers",
+    "countPerFile": 1
+  },
+  "SuggestionReasonConstantColumn": {
+    "raw": "Suggested because the column has a high fraction of constant values.",
+    "countPerFile": 1
+  },
+  "SuggestionReasonDuplicateColumn": {
+    "raw": "Suggested because the column is a duplicate.",
+    "countPerFile": 1
+  },
+  "SuggestionReasonEmptyColumn": {
+    "raw": "Suggested because the column has a high fraction of missing values.",
+    "countPerFile": 1
+  },
+  "SuggestionReasonIndexColumn": {
+    "raw": "Suggested because the column is a simple index.",
+    "countPerFile": 1
+  },
+  "SuggestionsFailureMessage": {
+    "raw": "Failed to get suggestions.",
+    "countPerFile": 1
+  },
+  "UnknownError": {
+    "raw": "An unknown error occurred.",
+    "countPerFile": 1
+  },
+  "ScaleColumnMinMaxError": {
+    "raw": "Minimum value must be smaller than maximum value.",
+    "countPerFile": 1
+  },
+  "FlashFillTimedOutError": {
+    "raw": "Timed out while trying to derive a program.",
+    "countPerFile": 1
+  },
+  "FlashFillNoProgramLearnedError": {
+    "raw": "Failed to derive a program for the given examples.",
+    "countPerFile": 1
+  },
+  "FlashFillTranslationFailedError": {
+    "raw": "Failed to translate the derived program to the target language.",
+    "countPerFile": 1
+  },
+  "FlashFillUnsupportedEngineError": {
+    "raw": "{0} is not a supported engine for derived columns.",
+    "countPerFile": 1
+  },
+  "FlashFillCommunicationError": {
+    "raw": "No pattern detected from inputs.",
+    "countPerFile": 1
+  },
+  "ColumnExistsError": {
+    "raw": "Column {0} already exists. Please choose a different name.",
+    "countPerFile": 1
+  },
+  "NotADataFrameError": {
+    "raw": "Expected {0} to be a DataFrame, but got: {1}",
+    "countPerFile": 1
+  },
+  "StripTextNothingRemovedError": {
+    "raw": "At least one option must be selected.",
+    "countPerFile": 1
+  },
+  "InvalidOptionForColumnError": {
+    "raw": "Option is invalid for the selected column.",
+    "countPerFile": 1
+  },
+  "MultipleColumnsFormat": {
+    "raw": "{0}, {1} and {2} other columns",
+    "countPerFile": 1
+  },
+  "OldValueEmptyError": {
+    "raw": "Old value must be non-empty.",
+    "countPerFile": 1
+  },
+  "RoundColumnDigitsIntError": {
+    "raw": "Number of digits must be a whole number.",
+    "countPerFile": 1
+  },
+  "OperationCompatibilityPoorPerformanceWarning": {
+    "raw": "This was generated to match the original {0} logic but may have performance issues.",
+    "countPerFile": 1
+  },
+  "OperationNoTranslationAvailableWarning": {
+    "raw": "No translation available.",
+    "countPerFile": 1
+  },
+  "OperationUncaughtTranslationError": {
+    "raw": "Uncaught error",
+    "countPerFile": 1
+  },
+  "OperationIndexColumnsIgnoredWarning": {
+    "raw": "Ignored index columns",
+    "countPerFile": 1
+  },
+  "ReloadStart": {
+    "raw": "Preparing",
+    "countPerFile": 1
+  },
+  "ReloadProgress": {
+    "raw": "Step {0} of {1}",
+    "countPerFile": 1
+  },
+  "CodeExportNoEngine": {
+    "raw": "No engine available for translation",
+    "countPerFile": 1
+  },
+  "CodeExportNoExporter": {
+    "raw": "No code exporter found",
+    "countPerFile": 1
+  },
+  "DataExportNoActiveEngine": {
+    "raw": "No active engine",
+    "countPerFile": 1
+  },
+  "DataExportNoExporter": {
+    "raw": "No data exporter found",
+    "countPerFile": 1
+  },
+  "DelimitedFilesFilterLabel": {
+    "raw": "Delimited text files",
+    "countPerFile": 1
+  },
+  "ExcelFilesFilterLabel": {
+    "raw": "Excel files",
+    "countPerFile": 1
+  },
+  "ParquetFilesFilterLabel": {
+    "raw": "Apache Parquet files",
+    "countPerFile": 1
+  },
+  "JsonlFilesFilterLabel": {
+    "raw": "JSON Lines files",
+    "countPerFile": 1
+  },
+  "AllFilesFilterLabel": {
+    "raw": "All files",
+    "countPerFile": 1
+  },
+  "OperationDisabledForDependencies": {
+    "raw": "Missing required dependencies: {0}",
+    "countPerFile": 1
+  },
+  "HeaderButtonAcceptPreview": {
+    "raw": "Accept preview",
+    "countPerFile": 1
+  },
+  "HeaderButtonContextMenuMoreOptions": {
+    "raw": "More options...",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortAscending": {
+    "raw": "Sort ascending",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortDescending": {
+    "raw": "Sort descending",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilter": {
+    "raw": "Add filter",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMultiple": {
+    "raw": "Perform advanced filter",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuFilterOrderDescription": {
+    "raw": "Filter order: {0} of {1}",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuFilterOrderDescriptionComplex": {
+    "raw": "'{0}' used in {1} filters",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenu": {
+    "raw": "View filter settings",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuManageAllFilters": {
+    "raw": "Manage all filters",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuClearColumnFiltersSingle": {
+    "raw": "Remove filter",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuClearColumnFilters": {
+    "raw": "Clear all filters for column",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuShowAdvancedFilterOptions": {
+    "raw": "Show advanced filter options",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuHideAdvancedFilterOptions": {
+    "raw": "Hide advanced filter options",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuHideAdvancedFilterOptionsResetToBasic": {
+    "raw": "Reset to basic filter",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuToggleAdvancedFilterOptionsDisabledComplex": {
+    "raw": "Filter options cannot be toggled when there is more than one active filter on the column.",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuRemoveMatchingRows": {
+    "raw": "Removing matching rows",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationFilterMenuBasicFilterPlaceholder": {
+    "raw": "Search value",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationHideColumnInsights": {
+    "raw": "Hide column insights",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationShowColumnInsights": {
+    "raw": "Show column insights",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortMenu": {
+    "raw": "View sort settings",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortMenuSortOrderDescription": {
+    "raw": "Sort order: {0} of {1}",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortMenuRemoveSort": {
+    "raw": "Remove sort",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortMenuMissingValuesFirst": {
+    "raw": "Missing values first",
+    "countPerFile": 1
+  },
+  "HeaderContextMenuGridOperationSortMenuManageAllSorts": {
+    "raw": "Manage all sorts",
+    "countPerFile": 1
+  },
+  "CellContextMenuGridOperationCopy": {
+    "raw": "Copy cell",
+    "countPerFile": 1
+  },
+  "CellContextMenuGridOperationCopyRow": {
+    "raw": "Copy row",
+    "countPerFile": 1
+  },
+  "CellContextMenuGridOperationCopyRows": {
+    "raw": "Copy rows",
+    "countPerFile": 1
+  },
+  "CellEditPlaceholder": {
+    "raw": "Enter an example",
+    "countPerFile": 1
+  },
+  "CellMissingValue": {
+    "raw": "Missing value",
+    "countPerFile": 1
+  },
+  "QuickInsightsLoading": {
+    "raw": "Loading...",
+    "countPerFile": 1
+  },
+  "QuickInsightsPaused": {
+    "raw": "Paused.",
+    "countPerFile": 1
+  },
+  "QuickInsightsMissingLabel": {
+    "raw": "Missing",
+    "countPerFile": 1
+  },
+  "QuickInsightsUniqueLabel": {
+    "raw": "Distinct",
+    "countPerFile": 1
+  },
+  "QuickInsightsTrueLabel": {
+    "raw": "True",
+    "countPerFile": 1
+  },
+  "QuickInsightsFalseLabel": {
+    "raw": "False",
+    "countPerFile": 1
+  },
+  "QuickInsightsOtherCategoryLabel": {
+    "raw": "Other",
+    "countPerFile": 1
+  },
+  "QuickInsightsMinLabel": {
+    "raw": "Min",
+    "countPerFile": 1
+  },
+  "QuickInsightsMaxLabel": {
+    "raw": "Max",
+    "countPerFile": 1
+  },
+  "QuickInsightsUniqueValuesLabel": {
+    "raw": "Distinct values",
+    "countPerFile": 1
+  },
+  "QuickInsightsNoVisualizationAvailableLabel": {
+    "raw": "No visualization available",
+    "countPerFile": 1
+  },
+  "TargetDisabledPreviewColumn": {
+    "raw": "Preview columns cannot be targeted",
+    "countPerFile": 1
+  },
+  "TargetDisabledSingleColumnOnly": {
+    "raw": "This operation does not support multiple columns",
+    "countPerFile": 1
+  },
+  "TargetDisabledMixedColumn": {
+    "raw": "Mixed columns are not allowed for this operation",
+    "countPerFile": 2
+  },
+  "TargetDisabledIndexColumn": {
+    "raw": "Index columns are not allowed for this operation",
+    "countPerFile": 2
+  },
+  "TargetDisabledUnknownType": {
+    "raw": "Type '{0}' is currently an unsupported type",
+    "countPerFile": 2
+  },
+  "TargetDisabledTypeMismatch": {
+    "raw": "Type '{0}' is not allowed for this operation",
+    "countPerFile": 2
+  },
+  "TargetDisabledTypesNotSame": {
+    "raw": "All column types must be the same type for this operation",
+    "countPerFile": 2
+  },
+  "TargetDisabledFirstOperation": {
+    "raw": "This operation cannot be performed on the first step",
+    "countPerFile": 1
+  },
+  "TargetDisabledNonEditableStep": {
+    "raw": "This operation cannot be performed on a non-editable step",
+    "countPerFile": 1
+  },
+  "CellIconEditSuccess": {
+    "raw": "Edit was successful",
+    "countPerFile": 1
+  },
+  "CellIconEditFailed": {
+    "raw": "Edit failed",
+    "countPerFile": 1
+  },
+  "CellIconEditSuggested": {
+    "raw": "Providing an edit for this cell can improve results",
+    "countPerFile": 1
+  },
+  "SearchForOperationsPlaceholder": {
+    "raw": "Search for operations...",
+    "countPerFile": 1
+  },
+  "SearchForOperationsNoResultsFound": {
+    "raw": "No operations found.",
+    "countPerFile": 1
+  },
+  "BackToResultsButtonText": {
+    "raw": "Back to results",
+    "countPerFile": 1
+  },
+  "BackToAllOperationsButtonText": {
+    "raw": "Back to all operations",
+    "countPerFile": 1
+  },
+  "BackToCurrentOperation": {
+    "raw": "Back to current operation",
+    "countPerFile": 1
+  },
+  "AcceptCodeButtonText": {
+    "raw": "Apply",
+    "countPerFile": 1
+  },
+  "ClearPreviewButtonText": {
+    "raw": "Discard",
+    "countPerFile": 1
+  },
+  "UpdateButtonText": {
+    "raw": "Update",
+    "countPerFile": 2
+  },
+  "CancelEditButtonText": {
+    "raw": "Cancel",
+    "countPerFile": 2
+  },
+  "CannotSelectTargetReason": {
+    "raw": "Cannot select target '{0}'. {1}.",
+    "countPerFile": 1
+  },
+  "FormulaExamplesText": {
+    "raw": "Examples",
+    "countPerFile": 1
+  },
+  "FormulaErrorMessage": {
+    "raw": "Error: See code panel for details.",
+    "countPerFile": 1
+  },
+  "EditingNotEnabledNotLatest": {
+    "raw": "Only the most recent operation can be edited.",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultGroupNameSingular": {
+    "raw": "1 group",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultGroupNameSingularWithSubGroup": {
+    "raw": "1 group with {0} sub-groups",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultGroupNamePlural": {
+    "raw": "{0} groups",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultGroupNamePluralWithSubGroup": {
+    "raw": "{0} groups with {1} sub-groups",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultGroupNameZero": {
+    "raw": "No groups",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultAddGroup": {
+    "raw": "Add group",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDefaultAddSubGroup": {
+    "raw": "Add sub-group",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldCompactAddSubGroup": {
+    "raw": "Add",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldCompactDeleteSubGroup": {
+    "raw": "Delete",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDeleteGroup": {
+    "raw": "Delete",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldMoveGroupUp": {
+    "raw": "Move up in order",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldMoveGroupUpDisabled": {
+    "raw": "Cannot move first item up",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldMoveGroupDown": {
+    "raw": "Move down in order",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldMoveGroupDownDisabled": {
+    "raw": "Cannot move last item down",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldDisabled": {
+    "raw": "The operation field is disabled.",
+    "countPerFile": 1
+  },
+  "ArgGroupFieldMoreOptions": {
+    "raw": "More options...",
+    "countPerFile": 1
+  },
+  "DragAndDropOnDragStart": {
+    "raw": "Picked up draggable item from index {0}.",
+    "countPerFile": 1
+  },
+  "DragAndDropOnDragOver": {
+    "raw": "Draggable item is no longer over a droppable area.",
+    "countPerFile": 1
+  },
+  "DragAndDropOnDragOverDroppableArea": {
+    "raw": "Dragged item over droppable area at index {0}.",
+    "countPerFile": 1
+  },
+  "DragAndDropOnDragEnd": {
+    "raw": "Draggable item from index {0} was dropped.",
+    "countPerFile": 1
+  },
+  "DragAndDropOnDragEndOverDroppableArea": {
+    "raw": "Moved draggable item from index {0} to {1}.",
+    "countPerFile": 1
+  },
+  "DragAndDropOnDragCancel": {
+    "raw": "Dragging was cancelled. Draggable item from index {0} was dropped.",
+    "countPerFile": 1
+  },
+  "DragAndDropHandleLabel": {
+    "raw": "Reorder item",
+    "countPerFile": 1
+  },
+  "LLMAskCopilotQuery": {
+    "raw": "Ask {0}: {1}",
+    "countPerFile": 1
+  },
+  "LLMDescribeOperationWithCopilot": {
+    "raw": "Describe operation with {0}",
+    "countPerFile": 1
+  },
+  "SuggestionsGroupLabel": {
+    "raw": "Suggestions",
+    "countPerFile": 1
+  },
+  "DiscardSuggestion": {
+    "raw": "Discard suggestion",
+    "countPerFile": 1
+  },
+  "SuggestionDefaultReason": {
+    "raw": "Suggested automatically based on the data.",
+    "countPerFile": 1
+  },
+  "SuggestionsNoResultsLabel": {
+    "raw": "No suggestions.",
+    "countPerFile": 1
+  },
+  "SuggestionsLoadingLabel": {
+    "raw": "Loading...",
+    "countPerFile": 1
+  },
+  "DeleteCleaningStepTooltip": {
+    "raw": "Delete",
+    "countPerFile": 1
+  },
+  "NewOperationPlaceholder": {
+    "raw": "New operation",
+    "countPerFile": 2
+  },
+  "TargetedColumnsCountLabel": {
+    "raw": "{0} columns",
+    "countPerFile": 1
+  },
+  "PreviewCodeForAllSteps": {
+    "raw": "Preview code for all steps",
+    "countPerFile": 1
+  },
+  "ApplyPreviewButtonText": {
+    "raw": "Apply",
+    "countPerFile": 1
+  },
+  "DiscardPreviewButtonText": {
+    "raw": "Discard",
+    "countPerFile": 1
+  },
+  "RunCodeButtonText": {
+    "raw": "Run code",
+    "countPerFile": 1
+  },
+  "ReadOnlyStatusBarSuffix": {
+    "raw": "- read only",
+    "countPerFile": 1
+  },
+  "PreviewingStatusLabel": {
+    "raw": "Previewing",
+    "countPerFile": 1
+  },
+  "PreviewUnchangedStatusLabel": {
+    "raw": "Data is unchanged",
+    "countPerFile": 1
+  },
+  "PreviewUnchangedCustomOperationStatusLabel": {
+    "raw": "Data is unchanged. Did you forget to modify the {0} variable?",
+    "countPerFile": 1
+  },
+  "CodeGenFailedStatusLabel": {
+    "raw": "Code generation failed",
+    "countPerFile": 1
+  },
+  "CodeExecutionFailedStatusLabel": {
+    "raw": "Code execution failed",
+    "countPerFile": 1
+  },
+  "NoOperationStatusLabel": {
+    "raw": "Choose an operation to generate preview",
+    "countPerFile": 1
+  },
+  "PreviewPausedStatusLabel": {
+    "raw": "Preview paused",
+    "countPerFile": 1
+  },
+  "MissingArgumentsStatusLabel": {
+    "raw": "Missing required parameters",
+    "countPerFile": 1
+  },
+  "CodeGeneratedWaitingForExecStatusLabel": {
+    "raw": "Code generated - manual preview required",
+    "countPerFile": 1
+  },
+  "PreviewingCodeForAllSteps": {
+    "raw": "Previewing all code steps",
+    "countPerFile": 1
+  },
+  "ShowingCode": {
+    "raw": "Showing code",
+    "countPerFile": 1
+  },
+  "ReturnToCurrentStepButtonText": {
+    "raw": "Return to current step",
+    "countPerFile": 1
+  },
+  "ShowErrorDetailsButtonText": {
+    "raw": "Show more details",
+    "countPerFile": 1
+  },
+  "DependencyInstallButtonText": {
+    "raw": "Install {0}",
+    "countPerFile": 1
+  },
+  "DependencyDescriptionLabel": {
+    "raw": "Description",
+    "countPerFile": 1
+  },
+  "DependencyAuthorLabel": {
+    "raw": "Author",
+    "countPerFile": 1
+  },
+  "DependencySourceLabel": {
+    "raw": "Source",
+    "countPerFile": 1
+  },
+  "DependencyMoreDetailsButtonText": {
+    "raw": "More details",
+    "countPerFile": 1
+  },
+  "DependencyNotFoundTooltipHeader": {
+    "raw": "Warning",
+    "countPerFile": 1
+  },
+  "DependencyNotFoundTooltipBody": {
+    "raw": "No information for this package was found. Ensure the package name is correct before installing.",
+    "countPerFile": 1
+  },
+  "ShowNL2CodePromptWidget": {
+    "raw": "Show {0} prompt widget",
+    "countPerFile": 1
+  },
+  "HideNL2CodePromptWidget": {
+    "raw": "Hide {0} prompt widget",
+    "countPerFile": 1
+  },
+  "LLMFixWithCopilot": {
+    "raw": "Fix with {0}",
+    "countPerFile": 1
+  },
+  "DataFrameShape": {
+    "raw": "Data shape",
+    "countPerFile": 1
+  },
+  "DataFrameShapeRow": {
+    "raw": "{0} row",
+    "countPerFile": 1
+  },
+  "DataFrameShapeRowPlural": {
+    "raw": "{0} rows",
+    "countPerFile": 1
+  },
+  "DataFrameShapeColumn": {
+    "raw": "{0} column",
+    "countPerFile": 1
+  },
+  "DataFrameShapeColumnPlural": {
+    "raw": "{0} columns",
+    "countPerFile": 1
+  },
+  "DataFrameNumColumns": {
+    "raw": "Columns",
+    "countPerFile": 1
+  },
+  "DataFrameNumRowsHeading": {
+    "raw": "Rows",
+    "countPerFile": 1
+  },
+  "DataFrameNumRowsMissingValue": {
+    "raw": "Rows with missing values",
+    "countPerFile": 1
+  },
+  "DataFrameNumDuplicateRows": {
+    "raw": "Duplicate rows",
+    "countPerFile": 1
+  },
+  "DataFrameMissingValuesHeading": {
+    "raw": "Missing values (by column)",
+    "countPerFile": 1
+  },
+  "DataFrameNoMissingValue": {
+    "raw": "No missing values",
+    "countPerFile": 1
+  },
+  "Loading": {
+    "raw": "Loading...",
+    "countPerFile": 1
+  },
+  "MissingValues": {
+    "raw": "Missing values",
+    "countPerFile": 1
+  },
+  "DuplicateRows": {
+    "raw": "Duplicate rows",
+    "countPerFile": 1
+  },
+  "DataType": {
+    "raw": "Data type",
+    "countPerFile": 1
+  },
+  "DataTypeMixed": {
+    "raw": "{0} (mixed)",
+    "countPerFile": 1
+  },
+  "UniqueValues": {
+    "raw": "Distinct values",
+    "countPerFile": 1
+  },
+  "StatisticsHeading": {
+    "raw": "Statistics",
+    "countPerFile": 1
+  },
+  "StatisticsAverage": {
+    "raw": "Mean",
+    "countPerFile": 1
+  },
+  "StatisticsMedian": {
+    "raw": "Median",
+    "countPerFile": 1
+  },
+  "StatisticsMin": {
+    "raw": "Minimum",
+    "countPerFile": 1
+  },
+  "StatisticsMax": {
+    "raw": "Maximum",
+    "countPerFile": 1
+  },
+  "StatisticsLowerQuartile": {
+    "raw": "25th percentile",
+    "countPerFile": 1
+  },
+  "StatisticsUpperQuartile": {
+    "raw": "75th percentile",
+    "countPerFile": 1
+  },
+  "StatisticsSum": {
+    "raw": "Sum",
+    "countPerFile": 1
+  },
+  "StatisticsStandardDeviation": {
+    "raw": "Standard deviation",
+    "countPerFile": 1
+  },
+  "StatisticsKurtosis": {
+    "raw": "Kurtosis",
+    "countPerFile": 1
+  },
+  "StatisticsSkew": {
+    "raw": "Skew",
+    "countPerFile": 1
+  },
+  "MostFrequentValue": {
+    "raw": "Most frequent value",
+    "countPerFile": 1
+  },
+  "MostFrequentValueFrequency": {
+    "raw": "Frequency",
+    "countPerFile": 1
+  },
+  "DataTypeUnsupportedWarning": {
+    "raw": "This data type is not fully supported and will have limited statistics and operations. Please consider changing the column type.",
+    "countPerFile": 1
+  },
+  "DataFrameTruncatedStatisticsWarning": {
+    "raw": "Data was loaded with truncation enabled. Statistics may not reflect the full data.",
+    "countPerFile": 1
+  },
+  "TrueCategoryLabel": {
+    "raw": "True",
+    "countPerFile": 1
+  },
+  "FalseCategoryLabel": {
+    "raw": "False",
+    "countPerFile": 1
+  },
+  "CountLabel": {
+    "raw": "Count",
+    "countPerFile": 1
+  },
+  "HighchartsNumericVisAriaLabel": {
+    "raw": "Value histogram",
+    "countPerFile": 1
+  },
+  "HighchartsNumericXAxisAriaLabel": {
+    "raw": "Bin ranges",
+    "countPerFile": 1
+  },
+  "HighchartsNumericYAxisAriaLabel": {
+    "raw": "Bin frequencies",
+    "countPerFile": 1
+  },
+  "HighchartsBooleanVisAriaLabel": {
+    "raw": "Value counts",
+    "countPerFile": 1
+  },
+  "HighchartsBooleanXAxisAriaLabel": {
+    "raw": "Boolean values",
+    "countPerFile": 1
+  },
+  "HighchartsBooleanYAxisAriaLabel": {
+    "raw": "Value counts",
+    "countPerFile": 1
+  },
+  "HighchartsXAxisAriaDescription": {
+    "raw": "The chart has 1 X axis displaying {0}. {1}",
+    "countPerFile": 1
+  },
+  "HighchartsYAxisAriaDescription": {
+    "raw": "The chart has 1 Y axis displaying {0}. {1}",
+    "countPerFile": 1
+  },
+  "HighchartsDataRangeFromToAriaLabel": {
+    "raw": "Data ranges from {0} to {1}.",
+    "countPerFile": 1
+  },
+  "HighchartsContainerWithTitleAriaLabel": {
+    "raw": "{0}. Interactive chart.",
+    "countPerFile": 1
+  },
+  "HighchartsContainerAriaLabel": {
+    "raw": "Interactive chart.",
+    "countPerFile": 1
+  },
+  "HighchartsSingleColumnSingularAriaLabel": {
+    "raw": "Bar chart with 1 bar.",
+    "countPerFile": 1
+  },
+  "HighchartsSingleColumnPluralAriaLabel": {
+    "raw": "Bar chart with {0} bars.",
+    "countPerFile": 1
+  },
+  "HighchartsMultipleBarPluralAriaLabel": {
+    "raw": "Bar chart with {0} data series.",
+    "countPerFile": 1
+  },
+  "HighchartsEndAriaLabel": {
+    "raw": "End of interactive chart.",
+    "countPerFile": 1
+  },
+  "HighchartsBarSeriesSummarySingularAriaLabel": {
+    "raw": "{0}, bar series {1} of {2} with 1 bar.",
+    "countPerFile": 1
+  },
+  "HighchartsBarSeriesSummaryPluralAriaLabel": {
+    "raw": "{0}, bar series {1} of {2} with {3} bars.",
+    "countPerFile": 1
+  },
+  "ViewStateTagConditionLabelSingular": {
+    "raw": "1 condition",
+    "countPerFile": 1
+  },
+  "ViewStateTagConditionLabelPlural": {
+    "raw": "{0} conditions",
+    "countPerFile": 1
+  },
+  "ViewStateTagAscending": {
+    "raw": "Ascending",
+    "countPerFile": 1
+  },
+  "ViewStateTagDescending": {
+    "raw": "Descending",
+    "countPerFile": 1
+  },
+  "ViewStateTagContainerMenuItemManageClearAll": {
+    "raw": "Clear all",
+    "countPerFile": 1
+  },
+  "ViewStateTagContainerMenuItemManageFilters": {
+    "raw": "Manage filters",
+    "countPerFile": 1
+  },
+  "ViewStateTagContainerMenuItemManageSorts": {
+    "raw": "Manage sorts",
+    "countPerFile": 1
+  },
+  "ViewStateTagContainerMenuItemKeepMatchingRows": {
+    "raw": "Keep matching rows",
+    "countPerFile": 1
+  },
+  "ViewStateTagContainerMenuItemMissingValuesFirst": {
+    "raw": "Missing values first",
+    "countPerFile": 1
+  }
+}

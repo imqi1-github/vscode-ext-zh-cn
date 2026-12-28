@@ -1,0 +1,8 @@
+{
+  "command.editing.toggleBold": "切换粗体",
+  "command.editing.toggleItalic": "切换斜体",
+  "command.editing.toggleStrikethrough": "切换删除线",
+  "command.checkTaskList": "切换任务列表",
+  "config.print.pureHtml.description": "将当前文档打印为纯 HTML（不包含任何样式表）。",
+  "config.showActionButtons.description": "在编辑器工具栏上显示按钮（例如切换粗体、斜体）。"
+}

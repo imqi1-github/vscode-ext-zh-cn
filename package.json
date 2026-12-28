@@ -109,6 +109,11 @@
     "gen:ruff": "node scripts/gen-ruff-pack.js",
     "gen:prisma": "node scripts/gen-prisma-pack.js",
     "gen:rust-analyzer": "node scripts/gen-rust-analyzer-pack.js",
-    "gen:ab": "node scripts/gen-ab-pack.js"
+    "gen:ab": "node scripts/gen-ab-pack.js",
+    "gen:datawrangler": "node scripts/gen-datawrangler-pack.js",
+    "gen:vscode-pets": "node scripts/gen-vscode-pets-pack.js",
+    "gen:markdown-all-in-one": "node scripts/gen-markdown-all-in-one-pack.js",
+    "gen:docker-dx": "node scripts/gen-docker-dx-pack.js",
+    "gen:claude-code": "node scripts/gen-claude-code-pack.js"
   }
 }

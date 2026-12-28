@@ -1,6 +1,6 @@
 # VS Code 扩展汉化器
 
-把已安装的英文 VS Code 扩展界面变成中文的扩展：内置 35 个常见扩展的汉化规则包，一键应用、一键还原。
+把已安装的英文 VS Code 扩展界面变成中文的扩展：内置 40 个常见扩展的汉化规则包，一键应用、一键还原。
 
 ## 支持的扩展
 
@@ -30,6 +30,9 @@
 | Image preview / filesize / TODO Highlight | 预览 / 文件大小 / TODO 高亮 |
 | Multi Formatter / Trailing Spaces / EditorConfig | 格式化 / 行尾空格 / EditorConfig |
 | GitHub Actions | GitHub Actions |
+| Data Wrangler / vscode-pets / Markdown All in One | 补齐官方中文的缺口 |
+| Docker DX | Docker 开发 |
+| Claude Code for VS Code | 扩展宿主侧通知与对话框（不含对话面板，可与“[非官方] Claude Code 汉化包”同时使用） |
 
 ## 安装
 
@@ -69,6 +72,8 @@
 - 界面需为简体中文（`zh-cn`）时，采用官方 l10n 机制的扩展才会加载中文资源；
 - 部分由扩展内置语言服务器/原生程序输出的文本（诊断、补全、悬停等）不在汉化范围内；
 - 远程开发（Remote / WSL）场景下，规则包需要在远端环境中应用。
+- Data Wrangler、vscode-pets、Markdown All in One 自带官方中文，本扩展只补其缺口；扩展更新后若官方补全了翻译，多余的规则会被跳过。
+- Claude Code for VS Code 的规则包只处理扩展宿主侧的通知与对话框；对话面板的界面文案请配合“[非官方] Claude Code for VS Code 简体中文汉化包”使用，两者修改的文件不重叠。
 
 ## 许可
 

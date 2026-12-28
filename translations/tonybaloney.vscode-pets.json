@@ -1,0 +1,29 @@
+{
+  "id": "tonybaloney.vscode-pets",
+  "displayName": "vscode-pets",
+  "testedVersion": "1.37.0",
+  "notes": "官方已自带 package.nls.zh-cn.json，但缺 20 条（新增的猫咪毛色、Monkey 类型、Library 主题），规则包只补这些缺口，并修正一处官方错译（petType.cat “小猫座”→“猫”）。运行期文案走官方 l10n，l10n/bundle.l10n.zh-cn.json 另有 19 个键（与上述毛色/类型同名的小写 ID）没有中文，但扩展的 JS 中没有对应的 l10n.t 调用，注入后不会被使用，因此不处理。",
+  "packageNlsZhCn": {
+    "vscode-pets.petColor.whiteface": "白脸",
+    "vscode-pets.petColor.piedpearl": "派德珍珠",
+    "vscode-pets.petColor.solid_white": "纯白色",
+    "vscode-pets.petColor.chocolate": "巧克力色",
+    "vscode-pets.petColor.cream": "奶油色",
+    "vscode-pets.petColor.brown_tabby": "棕色虎斑",
+    "vscode-pets.petColor.silver_tabby": "银色虎斑",
+    "vscode-pets.petColor.ginger_tabby": "姜黄色虎斑",
+    "vscode-pets.petColor.cream_tabby": "奶油色虎斑",
+    "vscode-pets.petColor.gray_white": "灰白相间",
+    "vscode-pets.petColor.ginger_white": "姜黄白相间",
+    "vscode-pets.petColor.tabby_white": "棕色虎斑白相间",
+    "vscode-pets.petColor.tortoiseshell": "玳瑁色",
+    "vscode-pets.petColor.dilute_tortie": "浅玳瑁色",
+    "vscode-pets.petColor.calico": "三花色",
+    "vscode-pets.petColor.dilute_calico": "浅三花色",
+    "vscode-pets.petColor.seal_point": "海豹重点色",
+    "vscode-pets.petColor.blue_point": "蓝色重点色",
+    "vscode-pets.petType.monkey": "猴子",
+    "vscode-pets.petType.cat": "猫",
+    "vscode-pets.theme.library": "图书馆"
+  }
+}

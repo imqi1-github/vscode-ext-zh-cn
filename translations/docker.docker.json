@@ -1,0 +1,91 @@
+{
+  "id": "docker.docker",
+  "displayName": "Docker DX",
+  "testedVersion": "0.19.2",
+  "notes": "无 package.nls / l10n。清单 25 条显示字段用 manifestTexts；运行期只翻译 Docker 未运行时的 3 条通知及 3 个按钮（按钮文字参与比较，同步替换）和输出通道名称。语言服务器的日志与错误类型标识、vscode-languageclient 内部错误不翻译。",
+  "manifestTexts": {
+    "Edit smarter, ship faster with an enhanced Docker-development experience": "更智能地编辑，借助增强的 Docker 开发体验更快地交付",
+    "Build with Bake": "使用 Bake 构建",
+    "Scan for CVEs with Docker Scout": "使用 Docker Scout 扫描 CVE 漏洞",
+    "Relative path to the Dockerfile from the working directory or an absolute path to the Dockerfile. Defaults to Dockerfile.": "Dockerfile 相对于工作目录的路径，或 Dockerfile 的绝对路径。默认为 Dockerfile。",
+    "Relative path to the Dockerfile from the working directory or an absolute path to the Dockerfile. Defaults to `Dockerfile`.": "Dockerfile 相对于工作目录的路径，或 Dockerfile 的绝对路径。默认为 `Dockerfile`。",
+    "Path to the context. Defaults to the workspace folder.": "上下文路径。默认为工作区文件夹。",
+    "Absolute path to the working directory to start the debugger from. Defaults to the workspace folder.": "启动调试器的工作目录的绝对路径。默认为工作区文件夹。",
+    "Target build stage to build.": "要构建的目标构建阶段。",
+    "Stop the docker build on the first instruction.": "在第一条指令处停止 Docker 构建。",
+    "Builder to use.": "要使用的构建器。",
+    "Arguments to pass to the build.": "传递给构建的参数。",
+    "Docker: Build": "Docker：构建",
+    "A new configuration for debugging a user selected Dockerfile.": "用于调试用户所选 Dockerfile 的新配置。",
+    "Docker DX": "Docker DX",
+    "Enable Compose editing features from the Docker DX extension. Note that changing this value requires a restart of Visual Studio Code to take effect.": "启用 Docker DX 扩展的 Compose 编辑功能。请注意，更改此值后需要重启 Visual Studio Code 才能生效。",
+    "Enable Compose editing features from the Docker DX extension. Note that changing this value requires a **restart** of Visual Studio Code to take effect.": "启用 Docker DX 扩展的 Compose 编辑功能。请注意，更改此值后需要**重启** Visual Studio Code 才能生效。",
+    "Be notified when Docker Engine is not available.": "Docker 引擎不可用时收到通知。",
+    "Render a divider line between each build stage of a Dockerfile.": "在 Dockerfile 的每个构建阶段之间渲染一条分隔线。",
+    "Determines what telemetry is collected by Docker. If vscode.env.isTelemetryEnabled is false, then telemetry collection is disabled regardless of what has been set for this configuration value.": "决定 Docker 收集哪些遥测数据。如果 vscode.env.isTelemetryEnabled 为 false，则无论此配置项设置为何值，都不会收集遥测数据。",
+    "Enter the port on localhost where the language server is running, used for debugging.": "输入语言服务器所在的 localhost 端口，用于调试。",
+    "Enable image analysis of Dockerfiles (Experimental)": "启用 Dockerfile 的镜像分析功能（实验性）",
+    "Determines if `critical_high_vulnerabilities` diagnostics should be shown. If `docker.lsp.experimental.vulnerabilityScanning` is false then this setting will be ignored.": "决定是否显示 `critical_high_vulnerabilities` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。",
+    "Determines if `not_pinned_digest` diagnostics should be shown. If `docker.lsp.experimental.vulnerabilityScanning` is false then this setting will be ignored.": "决定是否显示 `not_pinned_digest` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。",
+    "Determines if `recommended_tag` diagnostics should be shown. If `docker.lsp.experimental.vulnerabilityScanning` is false then this setting will be ignored.": "决定是否显示 `recommended_tag` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。",
+    "Determines if `vulnerabilities` diagnostics should be shown. If `docker.lsp.experimental.vulnerabilityScanning` is false then this setting will be ignored.": "决定是否显示 `vulnerabilities` 诊断。如果 `docker.lsp.experimental.vulnerabilityScanning` 为 false，则此设置将被忽略。"
+  },
+  "files": {
+    "package.json": {
+      "edits": [
+        {
+          "find": "\"label\": \"Docker: Build\"",
+          "replace": "\"label\": \"Docker: 构建\"",
+          "count": 2
+        }
+      ]
+    },
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "\"Docker is not running. To get help with your Dockerfile, sign in to Docker Desktop.\"",
+          "replace": "\"Docker 未运行。如需 Dockerfile 相关帮助，请登录 Docker Desktop。\""
+        },
+        {
+          "find": "\"Docker is not running. To get help with your Dockerfile, start Docker.\"",
+          "replace": "\"Docker 未运行。如需 Dockerfile 相关帮助，请启动 Docker。\""
+        },
+        {
+          "find": "\"Docker is not running. To get help with your Dockerfile, install Docker.\"",
+          "replace": "\"Docker 未运行。如需 Dockerfile 相关帮助，请安装 Docker。\""
+        },
+        {
+          "find": "\"Don't show again\"",
+          "replace": "\"不再提示\"",
+          "count": 6
+        },
+        {
+          "find": "\"Open Docker Desktop\"",
+          "replace": "\"打开 Docker Desktop\"",
+          "count": 2
+        },
+        {
+          "find": "\"Install Docker Desktop\"",
+          "replace": "\"安装 Docker Desktop\"",
+          "count": 2
+        },
+        {
+          "find": "`Failed to open Docker Desktop: open ${e}`",
+          "replace": "`打开 Docker Desktop 失败：open ${e}`"
+        },
+        {
+          "find": "`Failed to open Docker Desktop: ${e}`",
+          "replace": "`打开 Docker Desktop 失败：${e}`"
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。详情请查看输出。\""
+        },
+        {
+          "find": "createOutputChannel(\"Docker Language Server\")",
+          "replace": "createOutputChannel(\"Docker 语言服务器\")"
+        }
+      ]
+    }
+  }
+}

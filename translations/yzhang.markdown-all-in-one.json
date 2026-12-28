@@ -1,0 +1,48 @@
+{
+  "id": "yzhang.markdown-all-in-one",
+  "displayName": "Markdown All in One",
+  "testedVersion": "3.6.3",
+  "notes": "官方已自带 package.nls.zh-cn.json，但缺 6 条（粗体/斜体/删除线/任务列表命令和两个新设置项），规则包只补这些缺口；扩展没有 l10n，另有 7 条运行期提示为硬编码英文，用精确片段替换。",
+  "packageNlsZhCn": {
+    "command.editing.toggleBold": "切换粗体",
+    "command.editing.toggleItalic": "切换斜体",
+    "command.editing.toggleStrikethrough": "切换删除线",
+    "command.checkTaskList": "切换任务列表",
+    "config.print.pureHtml.description": "将当前文档打印为纯 HTML（不包含任何样式表）。",
+    "config.showActionButtons.description": "在编辑器工具栏上显示按钮（例如切换粗体、斜体）。"
+  },
+  "files": {
+    "dist/node/main.js": {
+      "edits": [
+        {
+          "find": "`The setting 'markdown.extension.${t}' has been deprecated.`",
+          "replace": "`设置“markdown.extension.${t}”已弃用。`"
+        },
+        {
+          "find": "\"Cannot use a path outside the current folder\"",
+          "replace": "\"不能使用当前文件夹之外的路径\""
+        },
+        {
+          "find": "'`omittedFromToc` must be an object (e.g. `{\"README.md\": [\"# Introduction\"]}`)'",
+          "replace": "'`omittedFromToc` 必须是对象（例如 `{\"README.md\": [\"# Introduction\"]}`）'"
+        },
+        {
+          "find": "\"Each property value of `omittedFromToc` setting must be a string array.\"",
+          "replace": "\"`omittedFromToc` 设置的每个属性值都必须是字符串数组。\""
+        },
+        {
+          "find": "`Invalid entry \"${e}\" in \\`omittedFromToc\\``",
+          "replace": "`omittedFromToc 中存在无效条目“${e}”`"
+        },
+        {
+          "find": "\"Importing Zola Slug... Please try again.\"",
+          "replace": "\"正在导入 Zola Slug… 请重试。\""
+        },
+        {
+          "find": "prompt:\"Please specify an output folder\"",
+          "replace": "prompt:\"请指定输出文件夹\""
+        }
+      ]
+    }
+  }
+}
