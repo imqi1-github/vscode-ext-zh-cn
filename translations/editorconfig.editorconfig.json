@@ -1,0 +1,32 @@
+{
+  "id": "editorconfig.editorconfig",
+  "displayName": "EditorConfig",
+  "testedVersion": "0.18.2",
+  "notes": "EditorConfig 无 l10n / package.nls；清单显示字段用 manifestTexts，out/commands/generateEditorConfig.js 的错误提示用精确片段替换。",
+  "manifestTexts": {
+    "EditorConfig Support for Visual Studio Code": "Visual Studio Code 的 EditorConfig 支持",
+    "Generate .editorconfig": "生成 .editorconfig",
+    "EditorConfig": "EditorConfig",
+    "Automatically generates an .editorconfig file according to your current editor settings.": "根据当前编辑器设置自动生成 .editorconfig 文件。",
+    "If generateAuto is false, this template path will be used for each newly-generated .editorconfig file.": "如果 generateAuto 为 false，则为每个新生成的 .editorconfig 文件使用此模板路径。",
+    "Show the 'Generate .editorconfig' entry in the context menu of the Explorer view.": "在资源管理器视图的上下文菜单中显示“生成 .editorconfig”项。"
+  },
+  "files": {
+    "out/commands/generateEditorConfig.js": {
+      "edits": [
+        {
+          "find": "\"Workspace doesn't contain any folders.\"",
+          "replace": "\"工作区不包含任何文件夹。\""
+        },
+        {
+          "find": "'An .editorconfig file already exists in this workspace.'",
+          "replace": "'此工作区中已存在 .editorconfig 文件。'"
+        },
+        {
+          "find": "`Could not read EditorConfig template file at ${template}`",
+          "replace": "`无法读取 EditorConfig 模板文件：${template}`"
+        }
+      ]
+    }
+  }
+}

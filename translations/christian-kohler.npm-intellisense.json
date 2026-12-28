@@ -1,0 +1,29 @@
+{
+  "id": "christian-kohler.npm-intellisense",
+  "displayName": "npm Intellisense",
+  "testedVersion": "1.4.5",
+  "notes": "npm Intellisense 无 l10n / package.nls；清单显示字段用 manifestTexts，QuickPick 的 \"npm module\" 描述用精确片段替换 out/src/command-import.js。",
+  "manifestTexts": {
+    "Visual Studio Code plugin that autocompletes npm modules in import statements": "在 import 语句中自动补全 npm 模块的 Visual Studio Code 插件",
+    "npm-intellisense": "npm-intellisense",
+    "Scans devDependencies as well": "同时扫描 devDependencies",
+    "Look for package.json inside nearest directory instead of workspace root": "在最近的目录中查找 package.json，而不是工作区根目录",
+    "(experimental) Enables path intellisense in subfolders of modules": "（实验性）在模块的子文件夹中启用路径智能提示",
+    "shows build in node modules like 'path' of 'fs'": "显示 node 内置模块，如 path 或 fs",
+    "For import command. Use import statements instead of require()": "用于导入命令。使用 import 语句而不是 require()",
+    "For import command. The type of quotes to use in the snippet": "用于导入命令。代码片段中使用的引号类型",
+    "For import command. The linebreak used after the snippet": "用于导入命令。代码片段后使用的换行符",
+    "For import command. The declaration type used for require()": "用于导入命令。require() 使用的声明类型",
+    "NPM Intellisense: Import module": "NPM Intellisense：导入模块"
+  },
+  "files": {
+    "out/src/command-import.js": {
+      "edits": [
+        {
+          "find": "description: 'npm module'",
+          "replace": "description: 'npm 模块'"
+        }
+      ]
+    }
+  }
+}

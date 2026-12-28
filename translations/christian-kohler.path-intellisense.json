@@ -1,0 +1,19 @@
+{
+  "id": "christian-kohler.path-intellisense",
+  "displayName": "Path Intellisense",
+  "testedVersion": "2.10.0",
+  "notes": "Path Intellisense 无 l10n / package.nls，采用 manifestTexts 翻译清单显示字段。",
+  "manifestTexts": {
+    "Visual Studio Code plugin that autocompletes filenames": "在 import 语句中自动补全文件名的 Visual Studio Code 插件",
+    "path-intellisense": "path-intellisense",
+    "Adds the file extension to a import statements": "在 import 语句中自动添加文件扩展名",
+    "Mappings for paths.  The values should be interpreted as absolute paths (and can use '${workspaceFolder}')": "路径映射。值应解释为绝对路径（可以使用 ${workspaceFolder}）",
+    "Show hidden files": "显示隐藏文件",
+    "Automatically adds slash after directory": "在目录后自动添加斜杠",
+    "Sets an absolute path to the current workspace": "设置当前工作区的绝对路径",
+    "If defined, unmapped absolute path imports are based on this location.  Takes priority over 'absolutePathToWorkspace' if both are defined": "如果设置了此项，未映射的绝对路径导入将基于此位置。若同时定义，优先于 absolutePathToWorkspace",
+    "Shows suggestions when the import starts with a forward slash ('/')": "当导入以正斜杠（/）开头时显示建议",
+    "Ignores tsconfig file for mappings": "忽略 tsconfig 文件中的映射",
+    "Automatically triggers next suggestion after previous suggestion": "在上一个建议之后自动触发下一个建议"
+  }
+}

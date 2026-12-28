@@ -1,0 +1,74 @@
+{
+  "id": "mkxml.vscode-filesize",
+  "displayName": "filesize",
+  "testedVersion": "3.3.0",
+  "notes": "filesize 无 l10n / package.nls；清单显示字段用 manifestTexts，状态栏 tooltip、详情输出面板标题与模板用精确片段替换 dist/extension.js。",
+  "manifestTexts": {
+    "Show the current file size in the status bar": "在状态栏中显示当前文件大小",
+    "Toggle filesize detailed information": "切换文件大小详细信息",
+    "filesize configuration": "文件大小配置",
+    "Defaults to false, using IEC's representation. Set to true to get SI representation.": "默认为 false，使用 IEC 表示法。设为 true 使用 SI 表示法。",
+    "Defaults to true, using 24-hour format. Set to false to get 12-hour format.": "默认为 true，使用 24 小时制。设为 false 使用 12 小时制。",
+    "Defaults to true, whether to show gzip size in detailed view or not.": "默认为 true，是否在详细视图中显示 gzip 大小。",
+    "Defaults to false, whether to show brotli size in the detailed view.": "默认为 false，是否在详细视图中显示 brotli 大小。",
+    "Defaults to false, whether to show raw size in bytes in the detailed view.": "默认为 false，是否在详细视图中显示原始字节大小。",
+    "Defaults to false, whether to show gzip size in the status bar.": "默认为 false，是否在状态栏中显示 gzip 大小。",
+    "Defaults to false, whether to show brotli size in the status bar.": "默认为 false，是否在状态栏中显示 brotli 大小。",
+    "Defaults to false, whether to show the filesize info on the right side of the status bar.": "默认为 false，是否在状态栏右侧显示文件大小信息。"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "\"Current file size - Click to toggle more info\"",
+          "replace": "\"当前文件大小 - 点击切换更多信息\"",
+          "count": 2
+        },
+        {
+          "find": "`Raw: ${o.prettySize}`",
+          "replace": "`原始：${o.prettySize}`"
+        },
+        {
+          "find": "` | Gz: ${o.gzipSize}`",
+          "replace": "` | Gz：${o.gzipSize}`"
+        },
+        {
+          "find": "` | Br: ${o.brotliSize}`",
+          "replace": "` | Br：${o.brotliSize}`"
+        },
+        {
+          "find": "header:\"Size\"",
+          "replace": "header:\"大小\""
+        },
+        {
+          "find": "header:\"Raw size\"",
+          "replace": "header:\"原始大小\""
+        },
+        {
+          "find": "\"Gzipped\"",
+          "replace": "\"Gzip 后\""
+        },
+        {
+          "find": "\"Brotli\"",
+          "replace": "\"Brotli 后\""
+        },
+        {
+          "find": "\"Mime type\"",
+          "replace": "\"MIME 类型\""
+        },
+        {
+          "find": "\"Created\"",
+          "replace": "\"创建时间\""
+        },
+        {
+          "find": "\"Changed\"",
+          "replace": "\"修改时间\""
+        },
+        {
+          "find": "\"No file information available for this context!\"",
+          "replace": "\"此上下文没有可用的文件信息！\""
+        }
+      ]
+    }
+  }
+}

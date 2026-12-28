@@ -1,0 +1,367 @@
+{
+  "id": "emanuelebartolesi.taskdeck",
+  "displayName": "TaskDeck",
+  "testedVersion": "0.17.0",
+  "notes": "TaskDeck 无 l10n/package.nls，且用分组标签字面量做逻辑分支；规则含辅助函数注入与逻辑耦合项同步替换。详见 docs/taskdesk.md。",
+  "manifestTexts": {
+    "A control center to manage and launch VS Code tasks.": "管理和启动 VS Code 任务的控制中心。",
+    "Tasks": "任务",
+    "TaskDeck: Refresh Tasks": "TaskDeck: 刷新任务",
+    "TaskDeck: Run Task": "TaskDeck: 运行任务",
+    "TaskDeck: Toggle Favorite": "TaskDeck: 切换收藏",
+    "TaskDeck: Set Filter": "TaskDeck: 设置筛选",
+    "TaskDeck: Run Task…": "TaskDeck: 运行任务…",
+    "TaskDeck: Send to Taskbar": "TaskDeck: 固定到状态栏",
+    "TaskDeck: Move Favorite Up": "TaskDeck: 收藏项上移",
+    "TaskDeck: Move Favorite Down": "TaskDeck: 收藏项下移",
+    "TaskDeck: View as Tree": "TaskDeck: 以树状视图查看",
+    "TaskDeck: View as List": "TaskDeck: 以列表视图查看",
+    "TaskDeck: Create Task Sequence": "TaskDeck: 创建任务序列",
+    "TaskDeck: Run Task Sequence": "TaskDeck: 运行任务序列",
+    "TaskDeck: Delete Task Sequence": "TaskDeck: 删除任务序列",
+    "TaskDeck: Clear Filter": "TaskDeck: 清除筛选",
+    "TaskDeck: Stop Running Task": "TaskDeck: 停止正在运行的任务",
+    "TaskDeck: Run Selected Tasks": "TaskDeck: 运行选中的任务",
+    "TaskDeck: Stop Selected Tasks": "TaskDeck: 停止选中的任务",
+    "TaskDeck: Restart Running Task": "TaskDeck: 重启正在运行的任务",
+    "TaskDeck: Focus Task Terminal": "TaskDeck: 聚焦任务终端",
+    "TaskDeck: Open Task Definition": "TaskDeck: 打开任务定义",
+    "List of task source types to hide from the task list (e.g. \"extension\", \"shell\", \"Workspace\"). Use this to hide tasks automatically created by other extensions.": "要从任务列表中隐藏的任务来源类型列表（例如 \"extension\"、\"shell\"、\"Workspace\"）。用于隐藏其他扩展自动创建的任务。"
+  },
+  "files": {
+    "out/extension.js": {
+      "edits": [
+        {
+          "find": "const NO_REPOSITORY_KEY = 'global';",
+          "replace": "const NO_REPOSITORY_KEY = 'global';\nconst TASKDECK_SOURCE_LABELS = Object.freeze({\n    'npm': 'npm',\n    'npm script': 'npm 脚本',\n    'gulp': 'Gulp',\n    'grunt': 'Grunt',\n    'jake': 'Jake',\n    'Workspace': '工作区',\n    'shell': 'Shell',\n    'process': '进程',\n    'extension': '扩展',\n    'ant': 'Ant',\n    'other': '其他'\n});\nfunction taskdeckSourceLabel(source) {\n    if (Object.prototype.hasOwnProperty.call(TASKDECK_SOURCE_LABELS, source)) {\n        return TASKDECK_SOURCE_LABELS[source];\n    }\n    return typeof source === 'string' && source ? source.charAt(0).toUpperCase() + source.slice(1) : '';\n}\nfunction taskdeckSourceFromLabel(displayName) {\n    for (const [source, label] of Object.entries(TASKDECK_SOURCE_LABELS)) {\n        if (label === displayName) {\n            return source;\n        }\n    }\n    return typeof displayName === 'string' ? displayName.toLowerCase() : displayName;\n}\nfunction taskdeckStatusText(status) {\n    switch (status) {\n        case 'succeeded': return '成功';\n        case 'failed': return '失败';\n        case 'terminated': return '已停止';\n        case 'running': return '正在运行';\n        case 'interrupted': return '已中断';\n        case 'completed': return '已完成';\n        default: return status ?? '已完成';\n    }\n}",
+          "count": 1
+        },
+        {
+          "find": "            this.tooltip = `${taskModel.label} (${taskModel.source})${taskModel.folderName ? ` - ${taskModel.folderName}` : ''}`;\n            this.description = taskModel.source + (taskModel.folderName ? ` - ${taskModel.folderName}` : '');",
+          "replace": "            this.tooltip = `${taskModel.label} (${taskdeckSourceLabel(taskModel.source)})${taskModel.folderName ? ` - ${taskModel.folderName}` : ''}`;\n            this.description = taskdeckSourceLabel(taskModel.source) + (taskModel.folderName ? ` - ${taskModel.folderName}` : '');",
+          "count": 1
+        },
+        {
+          "find": "            this.description = `${options.taskSequence.taskIds.length} tasks`;\n            this.tooltip = `Runs tasks in order:\\n${options.taskSequence.name}`;",
+          "replace": "            this.description = `${options.taskSequence.taskIds.length} 个任务`;\n            this.tooltip = `按顺序运行任务：\\n${options.taskSequence.name}`;",
+          "count": 1
+        },
+        {
+          "find": "        item.description = [task.source === 'npm script' ? task.packageManager ?? 'npm' : task.source, packagePath]",
+          "replace": "        item.description = [task.source === 'npm script' ? task.packageManager ?? 'npm' : taskdeckSourceLabel(task.source), packagePath]",
+          "count": 1
+        },
+        {
+          "find": "                    item.description = `Started ${new Date(runningTask.startedAt).toLocaleTimeString()}`;\n                    item.tooltip = `${runningTask.task.label}\\nRunning since ${new Date(runningTask.startedAt).toLocaleString()}`;",
+          "replace": "                    item.description = `开始于 ${new Date(runningTask.startedAt).toLocaleTimeString()}`;\n                    item.tooltip = `${runningTask.task.label}\\n自 ${new Date(runningTask.startedAt).toLocaleString()} 起运行`;",
+          "count": 1
+        },
+        {
+          "find": "                    item.description = `${task.source}${task.folderName ? ` - ${task.folderName}` : ''} - ${this.formatHistoryEntry(historyEntry)}`;",
+          "replace": "                    item.description = `${taskdeckSourceLabel(task.source)}${task.folderName ? ` - ${task.folderName}` : ''} - ${this.formatHistoryEntry(historyEntry)}`;",
+          "count": 1
+        },
+        {
+          "find": "                    const tooltipParts = [\n                        `${task.label}`,\n                        `Source: ${task.source}`,\n                    ];\n                    if (task.folderName) {\n                        tooltipParts.push(`Folder: ${task.folderName}`);\n                    }\n                    if (task.workspacePath) {\n                        tooltipParts.push(`Workspace: ${task.workspacePath}`);\n                    }\n                    item.tooltip = tooltipParts.join('\\n');\n                    // Enhanced description\n                    const descriptionParts = [task.source];",
+          "replace": "                    const tooltipParts = [\n                        `${task.label}`,\n                        `来源：${taskdeckSourceLabel(task.source)}`,\n                    ];\n                    if (task.folderName) {\n                        tooltipParts.push(`文件夹：${task.folderName}`);\n                    }\n                    if (task.workspacePath) {\n                        tooltipParts.push(`工作区：${task.workspacePath}`);\n                    }\n                    item.tooltip = tooltipParts.join('\\n');\n                    // Enhanced description\n                    const descriptionParts = [taskdeckSourceLabel(task.source)];",
+          "count": 1
+        },
+        {
+          "find": "            const label = folder?.name ?? (workspacePath ? path.basename(workspacePath) : 'Workspace');",
+          "replace": "            const label = folder?.name ?? (workspacePath ? path.basename(workspacePath) : '工作区');",
+          "count": 1
+        },
+        {
+          "find": "            const label = packagePath === '.' ? 'Root package' : packagePath;",
+          "replace": "            const label = packagePath === '.' ? '根包' : packagePath;",
+          "count": 1
+        },
+        {
+          "find": "        item.tooltip = `${this.getTaskTooltip(task)}\\nPackage manager: ${task.packageManager ?? 'npm'}`;",
+          "replace": "        item.tooltip = `${this.getTaskTooltip(task)}\\n包管理器：${task.packageManager ?? 'npm'}`;",
+          "count": 1
+        },
+        {
+          "find": "    getTaskTooltip(task) {\n        const parts = [task.label, `Source: ${task.source}`];\n        if (task.folderName) {\n            parts.push(`Folder: ${task.folderName}`);\n        }\n        if (task.workspacePath) {\n            parts.push(`Workspace: ${task.workspacePath}`);\n        }\n        return parts.join('\\n');\n    }",
+          "replace": "    getTaskTooltip(task) {\n        const parts = [task.label, `来源：${taskdeckSourceLabel(task.source)}`];\n        if (task.folderName) {\n            parts.push(`文件夹：${task.folderName}`);\n        }\n        if (task.workspacePath) {\n            parts.push(`工作区：${task.workspacePath}`);\n        }\n        return parts.join('\\n');\n    }",
+          "count": 1
+        },
+        {
+          "find": "    getSourceDisplayName(source) {\n        const displayNames = {\n            'npm': 'npm',\n            'gulp': 'Gulp',\n            'grunt': 'Grunt',\n            'jake': 'Jake',\n            'Workspace': 'Workspace',\n            'shell': 'Shell',\n            'process': 'Process',\n            'extension': 'Extension',\n            'ant': 'Ant',\n            'other': 'Other'\n        };\n        return displayNames[source] || source.charAt(0).toUpperCase() + source.slice(1);\n    }\n    getSourceFromDisplayName(displayName) {\n        const sourceMap = {\n            'npm': 'npm',\n            'Gulp': 'gulp',\n            'Grunt': 'grunt',\n            'Jake': 'jake',\n            'Workspace': 'Workspace',\n            'Shell': 'shell',\n            'Process': 'process',\n            'Extension': 'extension',\n            'Ant': 'ant',\n            'Other': 'other'\n        };\n        return sourceMap[displayName] || displayName.toLowerCase();\n    }",
+          "replace": "    getSourceDisplayName(source) {\n        return taskdeckSourceLabel(source);\n    }\n    getSourceFromDisplayName(displayName) {\n        return taskdeckSourceFromLabel(displayName);\n    }",
+          "count": 1
+        },
+        {
+          "find": "        const statusLabel = status === 'succeeded' ? 'Succeeded'\n            : status === 'failed' ? `Failed (exit ${entry.exitCode})`\n                : status === 'terminated' ? 'Stopped'\n                    : status === 'running' ? 'Running'\n                        : status === 'interrupted' ? 'Interrupted'\n                            : 'Completed';",
+          "replace": "        const statusLabel = status === 'succeeded' ? '成功'\n            : status === 'failed' ? `失败（退出码 ${entry.exitCode}）`\n                : status === 'terminated' ? '已停止'\n                    : status === 'running' ? '运行中'\n                        : status === 'interrupted' ? '已中断'\n                            : '已完成';",
+          "count": 1
+        },
+        {
+          "find": "        return minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;",
+          "replace": "        return minutes > 0 ? `${minutes} 分 ${seconds} 秒` : `${seconds} 秒`;",
+          "count": 1
+        },
+        {
+          "find": "'Running'",
+          "replace": "'运行中'",
+          "count": 1
+        },
+        {
+          "find": "'Task Sequences'",
+          "replace": "'任务序列'",
+          "count": 1
+        },
+        {
+          "find": "'Favorites'",
+          "replace": "'收藏'",
+          "count": 3
+        },
+        {
+          "find": "'Pinned'",
+          "replace": "'已固定'",
+          "count": 3
+        },
+        {
+          "find": "'Recent'",
+          "replace": "'最近'",
+          "count": 3
+        },
+        {
+          "find": "'npm scripts'",
+          "replace": "'npm 脚本'",
+          "count": 3
+        },
+        {
+          "find": "'Ant targets'",
+          "replace": "'Ant 目标'",
+          "count": 3
+        },
+        {
+          "find": "'All Tasks'",
+          "replace": "'所有任务'",
+          "count": 1
+        },
+        {
+          "find": "'Global'",
+          "replace": "'全局'",
+          "count": 1
+        },
+        {
+          "find": "            item.tooltip = `Run: ${task.label}\\nSource: ${task.source}${task.folderName ? `\\nFolder: ${task.folderName}` : ''}\\nRight-click to unpin`;",
+          "replace": "            item.tooltip = `运行：${task.label}\\n来源：${taskdeckSourceLabel(task.source)}${task.folderName ? `\\n文件夹：${task.folderName}` : ''}\\n右键单击取消固定`;",
+          "count": 1
+        },
+        {
+          "find": "                : `$(terminal) ${runningTasks.length} tasks running`;",
+          "replace": "                : `$(terminal) ${runningTasks.length} 个任务正在运行`;",
+          "count": 1
+        },
+        {
+          "find": "            statusBarItem.tooltip = `Running:\\n${runningTasks.map(task => task.task.label).join('\\n')}`;",
+          "replace": "            statusBarItem.tooltip = `正在运行：\\n${runningTasks.map(task => task.task.label).join('\\n')}`;",
+          "count": 1
+        },
+        {
+          "find": "            statusBarItem.tooltip = `${completedEntry.status ?? 'completed'}${completedEntry.exitCode === undefined ? '' : ` (exit code ${completedEntry.exitCode})`}`;",
+          "replace": "            statusBarItem.tooltip = `${taskdeckStatusText(completedEntry.status ?? 'completed')}${completedEntry.exitCode === undefined ? '' : `（退出码 ${completedEntry.exitCode}）`}`;",
+          "count": 1
+        },
+        {
+          "find": "                description: `Terminal ${index + 1}`,\n                terminal\n            })), { placeHolder: `Select a terminal for ${runningTask.task.label}` });",
+          "replace": "                description: `终端 ${index + 1}`,\n                terminal\n            })), { placeHolder: `为 ${runningTask.task.label} 选择终端` });",
+          "count": 1
+        },
+        {
+          "find": "        treeView.description = filterText ? `Filter: ${filterText}` : undefined;",
+          "replace": "        treeView.description = filterText ? `筛选：${filterText}` : undefined;",
+          "count": 1
+        },
+        {
+          "find": "'Select one or more tasks to run.'",
+          "replace": "'请选择一个或多个要运行的任务。'",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to run ${failedTasks.length} task(s): ${failedTasks.join(', ')}`);",
+          "replace": "            vscode.window.showErrorMessage(`运行 ${failedTasks.length} 个任务失败：${failedTasks.join('、')}`);",
+          "count": 1
+        },
+        {
+          "find": "'No task sequences have been created.'",
+          "replace": "'尚未创建任务序列。'",
+          "count": 1
+        },
+        {
+          "find": "            const selected = await vscode.window.showQuickPick(sequences.map(item => ({ label: item.name, description: `${item.taskIds.length} tasks`, item })), { placeHolder: 'Select a task sequence to run' });",
+          "replace": "            const selected = await vscode.window.showQuickPick(sequences.map(item => ({ label: item.name, description: `${item.taskIds.length} 个任务`, item })), { placeHolder: '选择要运行的任务序列' });",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Cannot run \"${sequence.name}\": ${missingTaskIds.length} task(s) are no longer available.`);",
+          "replace": "            vscode.window.showErrorMessage(`无法运行“${sequence.name}”：${missingTaskIds.length} 个任务已不可用。`);",
+          "count": 1
+        },
+        {
+          "find": "                    throw new Error(`Task \"${task.label}\" ended with exit code ${exitCode ?? 'unknown'}.`);",
+          "replace": "                    throw new Error(`任务“${task.label}”已结束，退出码：${exitCode ?? '未知'}。`);",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Task sequence \"${sequence.name}\" stopped: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`任务序列“${sequence.name}”已停止：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "'Select one or more running tasks to stop.'",
+          "replace": "'请选择一个或多个正在运行的任务以停止。'",
+          "count": 1
+        },
+        {
+          "find": "'At least two tasks are required to create a sequence.'",
+          "replace": "'创建任务序列至少需要两个任务。'",
+          "count": 1
+        },
+        {
+          "find": "                description: [task.source, task.folderName].filter(Boolean).join(' - '),",
+          "replace": "                description: [taskdeckSourceLabel(task.source), task.folderName].filter(Boolean).join(' - '),",
+          "count": 1
+        },
+        {
+          "find": "'$(check) Finish sequence'",
+          "replace": "'$(check) 完成序列'",
+          "count": 1
+        },
+        {
+          "find": "                placeHolder: taskIds.length === 0\n                    ? 'Choose the first task in the sequence'\n                    : `Choose task ${taskIds.length + 1} or finish the sequence`",
+          "replace": "                placeHolder: taskIds.length === 0\n                    ? '选择序列中的第一个任务'\n                    : `选择第 ${taskIds.length + 1} 个任务，或完成序列`",
+          "count": 1
+        },
+        {
+          "find": "'A task sequence must contain at least two tasks.'",
+          "replace": "'任务序列必须至少包含两个任务。'",
+          "count": 1
+        },
+        {
+          "find": "        const enteredName = await vscode.window.showInputBox({\n            prompt: 'Name this task sequence',\n            placeHolder: 'Build and package'\n        });",
+          "replace": "        const enteredName = await vscode.window.showInputBox({\n            prompt: '为此任务序列命名',\n            placeHolder: '构建并打包'\n        });",
+          "count": 1
+        },
+        {
+          "find": "'Enter a name for the task sequence.'",
+          "replace": "'请输入任务序列的名称。'",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to save task sequence: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`保存任务序列失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "'No task sequence selected.'",
+          "replace": "'未选择任务序列。'",
+          "count": 1
+        },
+        {
+          "find": "        const confirmation = await vscode.window.showWarningMessage(`Delete task sequence \"${sequence.name}\"?`, { modal: true }, 'Delete');",
+          "replace": "        const confirmation = await vscode.window.showWarningMessage(`删除任务序列“${sequence.name}”？`, { modal: true }, 'Delete');",
+          "count": 1
+        },
+        {
+          "find": "'Delete'",
+          "replace": "'删除'",
+          "count": 2
+        },
+        {
+          "find": "                vscode.window.showErrorMessage(`Failed to delete task sequence: ${error}`);",
+          "replace": "                vscode.window.showErrorMessage(`删除任务序列失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "'No task selected'",
+          "replace": "'未选择任务'",
+          "count": 2
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to run task: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`运行任务失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "            prompt: 'Enter filter text (searches task name, source, package, and workspace)',\n            placeHolder: 'Filter tasks...',",
+          "replace": "            prompt: '输入筛选文本（搜索任务名称、来源、包和工作区）',\n            placeHolder: '筛选任务...',",
+          "count": 1
+        },
+        {
+          "find": "'No task definition file is available for this task.'",
+          "replace": "'此任务没有可用的任务定义文件。'",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to open task definition: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`打开任务定义失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "'No running task selected.'",
+          "replace": "'未选择正在运行的任务。'",
+          "count": 2
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to restart task: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`重启任务失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "'Task not found'",
+          "replace": "'未找到任务'",
+          "count": 1
+        },
+        {
+          "find": "'No tasks match the current filter'",
+          "replace": "'没有任务符合当前筛选条件'",
+          "count": 1
+        },
+        {
+          "find": "'No tasks found'",
+          "replace": "'没有找到任务'",
+          "count": 1
+        },
+        {
+          "find": "                const descriptionParts = [task.source];",
+          "replace": "                const descriptionParts = [taskdeckSourceLabel(task.source)];",
+          "count": 5
+        },
+        {
+          "find": "                const descriptionParts = [`${task.packageManager ?? 'npm'} script`];",
+          "replace": "                const descriptionParts = [`${task.packageManager ?? 'npm'} 脚本`];",
+          "count": 1
+        },
+        {
+          "find": "                    detail: task.workspacePath ? `Workspace: ${task.workspacePath}` : undefined,",
+          "replace": "                    detail: task.workspacePath ? `工作区：${task.workspacePath}` : undefined,",
+          "count": 2
+        },
+        {
+          "find": "            placeHolder: 'Select a task to run'",
+          "replace": "            placeHolder: '选择要运行的任务'",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to load tasks: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`加载任务列表失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to record task start: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`记录任务开始失败：${error}`);",
+          "count": 1
+        },
+        {
+          "find": "            vscode.window.showErrorMessage(`Failed to update task history: ${error}`);",
+          "replace": "            vscode.window.showErrorMessage(`更新任务历史失败：${error}`);",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

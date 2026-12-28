@@ -1,0 +1,13 @@
+[
+  "Automatically add HTML/XML close tag, same as Visual Studio IDE or Sublime Text",
+  "Close Tag",
+  "Auto Close Tag configuration",
+  "Set the languages that the extension will be activated.  e.g. [\"html\",\"xml\",\"php\"]. Use [\"*\"] to activate for all languages.",
+  "Set the languages where the extension will be disabled.  e.g. [\"html\",\"xml\",\"php\"].",
+  "Set the tag list that would not be auto closed.",
+  "Auto close tag when </ is typed, same as Sublime Text 3",
+  "Whether to insert close tag automatically",
+  "Whether to close self-closing tag automatically",
+  "Insert a space before the forward slash in a self-closing tag.",
+  "Enable both Visual Studio and Sublime Text mode"
+]

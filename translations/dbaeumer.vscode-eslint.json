@@ -1,0 +1,340 @@
+{
+  "id": "dbaeumer.vscode-eslint",
+  "displayName": "ESLint",
+  "testedVersion": "3.0.34",
+  "notes": "ESLint 无 l10n / package.nls；界面文案硬编码在 package.json、client/out/extension.js 和 server/out/eslintServer.js。规则包用 manifestTexts 翻译清单，用精确片段替换翻译客户端/服务端运行期提示。第三方 vscode-languageclient 通用错误不翻译。",
+  "manifestTexts": {
+    "Integrates ESLint JavaScript into VS Code.": "将 ESLint JavaScript 集成到 VS Code 中。",
+    "Controls whether eslint is enabled or not.": "控制是否启用 eslint。",
+    "The package manager you use to install node modules.": "你用来安装 node_modules 的包管理器。",
+    "The setting is deprecated. The Package Manager is automatically detected now.": "此设置已弃用。现在会自动检测包管理器。",
+    "Shortens the text spans of underlined problems to their first related line.": "将带下划线问题的文本跨度缩短到其相关的第一行。",
+    "The value of `NODE_ENV` to use when running eslint tasks.": "运行 eslint 任务时要使用的 `NODE_ENV` 值。",
+    "A path added to `NODE_PATH` when resolving the eslint module.": "解析 eslint 模块时添加到 `NODE_PATH` 的路径。",
+    "The eslint options object to provide args normally passed to eslint when executed from a command line (see https://eslint.org/docs/developer-guide/nodejs-api#eslint-class).": "eslint 选项对象，用于提供从命令行执行 eslint 时通常传递的参数（见 https://eslint.org/docs/developer-guide/nodejs-api#eslint-class）。",
+    "Traces the communication between VSCode and the eslint linter service.": "跟踪 VS Code 与 eslint linter 服务之间的通信。",
+    "Run the linter on save (onSave) or on type (onType)": "在保存时（onSave）或输入时（onType）运行 linter",
+    "Turns auto fix on save on or off.": "打开或关闭保存时自动修复。",
+    "The setting is deprecated. Use editor.codeActionsOnSave instead with a source.fixAll.eslint member.": "此设置已弃用。请改用 editor.codeActionsOnSave 并添加 source.fixAll.eslint 成员。",
+    "Turns on quiet mode, which ignores warnings and info diagnostics.": "启用安静模式，该模式会忽略警告和信息诊断。",
+    "Show bulk-suppressed violations (from eslint-suppressions.json) as diagnostics. Requires ESLint >= 10.1.": "将批量抑制的违规（来自 eslint-suppressions.json）显示为诊断。需要 ESLint >= 10.1。",
+    "Path to the suppressions file relative to the workspace. Defaults to eslint-suppressions.json.": "相对于工作区的抑制文件路径。默认为 eslint-suppressions.json。",
+    "Diagnostic severity for bulk-suppressed violations.": "批量抑制违规的诊断严重性。",
+    "Whether ESLint should issue a warning on ignored files.": "ESLint 是否应对被忽略的文件发出警告。",
+    "Whether ESlint should migrate auto fix on save settings.": "ESLint 是否应迁移保存时自动修复设置。",
+    "Since version 7 ESLint offers a new API call ESLint. Use it even if the old CLIEngine is available. From version 8 on forward on ESLint class is available.": "从版本 7 起，ESLint 提供了新的 API 调用 ESLint。即使旧的 CLIEngine 可用也请使用它。从版本 8 开始将提供 ESLint 类。",
+    "Controls whether flat config should be used or not. This setting requires ESLint version 8.57 or later and is interpreted according to the [ESLint Flat Config rollout plan](https://eslint.org/blog/2023/10/flat-config-rollout-plans/). This means:\n\n - *8.57.0 <= ESLint version < 9.x*: setting is honored and defaults to false\n- *9.0.0 <= ESLint version < 10.x*: settings is honored and defaults to true\n- *10.0.0 <= ESLint version*: setting is ignored. Flat configs are the default and can't be turned off.": "控制是否使用 flat config。此设置需要 ESLint 版本 8.57 或更高版本，并按 [ESLint Flat Config 推广计划](https://eslint.org/blog/2023/10/flat-config-rollout-plans/)解释。这意味着：\n\n - *8.57.0 <= ESLint 版本 < 9.x*：设置生效，默认为 false\n- *9.0.0 <= ESLint 版本 < 10.x*：设置生效，默认为 true\n- *10.0.0 <= ESLint 版本*：忽略此设置。flat config 是默认方式，无法关闭。",
+    "Use ESLint version 8.57 or later and `eslint.useFlatConfig` instead.": "请改用 ESLint 版本 8.57 或更高版本以及 `eslint.useFlatConfig`。",
+    "Enables support of experimental Flat Config (aka eslint.config.js). Requires ESLint version >= 8.21 < 8.57.0).": "启用对实验性 Flat Config（即 eslint.config.js）的支持。需要 ESLint 版本 >= 8.21 < 8.57.0。",
+    "Whether ESLint should use real paths when resolving files. This is useful when working with symlinks or when the casing of file paths is inconsistent.": "ESLint 解析文件时是否使用真实路径。处理符号链接或文件路径大小写不一致时很有用。",
+    "The working directory to use if a file's path starts with this directory.": "文件路径以该目录开头时使用的工作目录。",
+    "Whether the process's cwd should be changed as well.": "是否同时更改进程的 cwd。",
+    "Use the new !cwd form.": "请使用新的 !cwd 形式。",
+    "Set to true if ESLint shouldn't change the working directory.": "如果 ESLint 不应更改工作目录，则设为 true。",
+    "A glob pattern to match a working directory.": "用于匹配工作目录的 glob 模式。",
+    "Specifies how the working directories ESLint is using are computed. ESLint resolves configuration files (e.g. `eslintrc`, `.eslintignore`) relative to a working directory so it is important to configure this correctly.": "指定 ESLint 使用的工作目录如何计算。ESLint 会相对于工作目录解析配置文件（例如 `eslintrc`、`.eslintignore`），因此正确配置很重要。",
+    "The language id to be validated by ESLint.": "要由 ESLint 验证的语言 id。",
+    "Whether auto fixes are provided for the language.": "是否为该语言提供自动修复。",
+    "Auto Fix is enabled by default. Use the single string form.": "自动修复默认启用。请使用单一字符串形式。",
+    "An array of language ids which should be validated by ESLint. If not installed ESLint will show an error.": "应由 ESLint 验证的语言 id 数组。如果未安装，ESLint 将显示错误。",
+    "If true, untitled files won't be validated by ESLint.": "如果为 true，ESLint 不会验证未命名文件。",
+    "An array of language ids for which the extension should probe if support is installed.": "扩展应探测是否已安装支持的语言 id 数组。",
+    "This option is deprecated. Use eslint.lintTask.enable instead.": "此选项已弃用。请改用 eslint.lintTask.enable。",
+    "Controls whether a task for linting the whole workspace will be available.": "控制是否提供用于对整个工作区进行 lint 的任务。",
+    "The command to run the task for linting the whole workspace. Defaults to the found eslint binary for the workspace, or 'eslint' if no binary could be found.": "运行整个工作区 lint 任务的命令。默认为工作区中找到的 eslint 二进制文件；如果找不到，则为 'eslint'。",
+    "Command line options applied when running the task for linting the whole workspace (see https://eslint.org/docs/user-guide/command-line-interface).": "运行整个工作区 lint 任务时应用的命令行选项（见 https://eslint.org/docs/user-guide/command-line-interface）。",
+    "The location of the node binary to run ESLint under.": "运行 ESLint 所用的 node 二进制文件的位置。",
+    "Additional exec argv argument passed to the runtime. This can for example be used to control the maximum heap space using --max_old_space_size": "传递给运行时的额外 exec argv 参数。例如可以使用 --max_old_space_size 控制最大堆空间",
+    "Enables ESLint debug mode (same as `--debug` on the command line)": "启用 ESLint 调试模式（与命令行上的 `--debug` 相同）",
+    "Show the disable code actions.": "显示禁用规则的代码操作。",
+    "Configure the disable rule code action to insert the comment on the same line or a new line.": "配置禁用规则代码操作是将注释插入同一行还是新行。",
+    "Show disable lint rule in the quick fix menu.": "在快速修复菜单中显示禁用 lint 规则。",
+    "Show the documentation code actions.": "显示文档代码操作。",
+    "Show open lint rule documentation web page in the quick fix menu.": "在快速修复菜单中显示打开 lint 规则文档网页。",
+    "Fixes all possible problems in the file. This option might take some time.": "修复文件中所有可能的问题。此选项可能需要一些时间。",
+    "Fixes only reported problems that have non-overlapping textual edits. This option runs a lot faster.": "仅修复具有不重叠文本编辑的已报告问题。此选项运行得快得多。",
+    "Specifies the code action mode. Possible values are 'all' and 'problems'.": "指定代码操作模式。可能的值是 'all' 和 'problems'。",
+    "The rules that should be executed when computing the code actions on save or formatting a file. Defaults to the rules configured via the ESLint configuration": "计算保存时的代码操作或格式化文件时应执行的规则。默认为通过 ESLint 配置配置的规则",
+    "The ESLint options object to use on save (see https://eslint.org/docs/developer-guide/nodejs-api#eslint-class). `eslint.codeActionsOnSave.rules`, if specified, will take priority over any rule options here.": "保存时使用的 ESLint 选项对象（见 https://eslint.org/docs/developer-guide/nodejs-api#eslint-class）。如果指定了 `eslint.codeActionsOnSave.rules`，它将优先于这里的任何规则选项。",
+    "Enables ESLint as a formatter.": "将 ESLint 启用为格式化程序。",
+    "Override the severity of one or more rules reported by this extension, regardless of the project's ESLint config. Use globs to apply default severities for multiple rules.": "覆盖此扩展报告的一个或多个规则的严重性，而不论项目的 ESLint 配置如何。使用 glob 为多个规则应用默认严重性。",
+    "A special rules customization section for text cells in notebook documents.": "用于笔记本文档中文本单元格的特殊规则自定义部分。",
+    "The time budget in milliseconds to spend on validation before showing a warning.": "显示警告之前用于验证的时间预算（毫秒）。",
+    "The time budget in milliseconds to spend on validation before showing an error.": "显示错误之前用于验证的时间预算（毫秒）。",
+    "The time budget in milliseconds to spend on validation before showing a warning or error.": "显示警告或错误之前用于验证的时间预算（毫秒）。",
+    "The time budget in milliseconds to spend on computing fixes before showing a warning.": "显示警告之前用于计算修复的时间预算（毫秒）。",
+    "The time budget in milliseconds to spend on computing fixes before showing an error.": "显示错误之前用于计算修复的时间预算（毫秒）。",
+    "The time budget in milliseconds to spend on computing fixes before showing a warning or error.": "显示警告或错误之前用于计算修复的时间预算（毫秒）。",
+    "Fix all auto-fixable Problems": "修复所有可自动修复的问题",
+    "Create ESLint configuration": "创建 ESLint 配置",
+    "Show Output Channel": "显示输出通道",
+    "Migrate Settings": "迁移设置",
+    "Restart ESLint Server": "重启 ESLint 服务器",
+    "Revalidate all open files": "重新验证所有打开的文件"
+  },
+  "files": {
+    "client/out/extension.js": {
+      "edits": [
+        {
+          "find": "\"ESLint settings migration failed. Please see the ESLint output channel for further details\"",
+          "replace": "\"ESLint 设置迁移失败。请查看 ESLint 输出通道了解更多详情\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open Channel\"",
+          "replace": "\"打开输出通道\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint settings can only be converted if VS Code is opened on a workspace folder.\"",
+          "replace": "\"只有在 VS Code 打开工作区文件夹时才能转换 ESLint 设置。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Pick a folder to convert its settings\"",
+          "replace": "\"选择要转换其设置的文件夹\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint server shut down itself. See 'ESLint' output channel for details.\"",
+          "replace": "\"ESLint 服务器自行关闭。详情请查看 'ESLint' 输出通道。\"",
+          "count": 1
+        },
+        {
+          "find": "title:\"Open Output\",id:1",
+          "replace": "title:\"打开输出\",id:1",
+          "count": 1
+        },
+        {
+          "find": "\"Failed to apply ESLint fixes to the document. Please consider opening an issue with steps to reproduce.\"",
+          "replace": "\"未能将 ESLint 修复应用到文档。请考虑提交一个包含复现步骤的 issue。\"",
+          "count": 1
+        },
+        {
+          "find": "\"An ESLint configuration can only be generated if VS Code is opened on a workspace folder.\"",
+          "replace": "\"只有在 VS Code 打开工作区文件夹时才能生成 ESLint 配置。\"",
+          "count": 1
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\"",
+          "count": 2
+        },
+        {
+          "find": "{title:\"Retry\",id:\"retry\"}",
+          "replace": "{title:\"重试\",id:\"retry\"}",
+          "count": 1
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\"",
+          "count": 2
+        },
+        {
+          "find": "\"The ESLint 'autoFixOnSave' setting needs to be migrated to the new 'editor.codeActionsOnSave' setting\"",
+          "replace": "\"ESLint 的 'autoFixOnSave' 设置需要迁移到新的 'editor.codeActionsOnSave' 设置\"",
+          "count": 1
+        },
+        {
+          "find": "\"For compatibility reasons the 'autoFixOnSave' remains and needs to be removed manually.\"",
+          "replace": "\"出于兼容性考虑，'autoFixOnSave' 仍会保留，需要手动移除。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Do you want to migrate the setting?\"",
+          "replace": "\"是否迁移该设置？\"",
+          "count": 1
+        },
+        {
+          "find": "{id:\"yes\",title:\"Yes\"}",
+          "replace": "{id:\"yes\",title:\"是\"}",
+          "count": 1
+        },
+        {
+          "find": "\"Never migrate Settings\"",
+          "replace": "\"从不迁移设置\"",
+          "count": 1
+        },
+        {
+          "find": "\"Not now\"",
+          "replace": "\"暂不\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open Readme\"",
+          "replace": "\"打开 Readme\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open ESLint Output\"",
+          "replace": "\"打开 ESLint 输出\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint server is starting.\"",
+          "replace": "\"ESLint 服务器正在启动。\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint server is running.\"",
+          "replace": "\"ESLint 服务器正在运行。\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint server stopped.\"",
+          "replace": "\"ESLint 服务器已停止。\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint server restarted.\"",
+          "replace": "\"ESLint 服务器已重启。\"",
+          "count": 2
+        },
+        {
+          "find": "\"Starting the server failed.\"",
+          "replace": "\"启动服务器失败。\"",
+          "count": 2
+        },
+        {
+          "find": "\"Restarting client failed\"",
+          "replace": "\"重启客户端失败\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint is not running. By default only TypeScript and JavaScript files are validated. If you want to validate other file types please specify them in the 'eslint.probe' setting.\"",
+          "replace": "\"ESLint 未运行。默认只验证 TypeScript 和 JavaScript 文件。如果要验证其他文件类型，请在 'eslint.probe' 设置中指定。\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint is not running because the deprecated setting 'eslint.enable' is set to false. Remove the setting and use the extension disablement feature.\"",
+          "replace": "\"ESLint 未运行，因为已弃用的设置 'eslint.enable' 被设为 false。请移除该设置并使用扩展禁用功能。\"",
+          "count": 1
+        },
+        {
+          "find": "\"The workspace already contains an ESLint configuration file.\"",
+          "replace": "\"工作区已包含 ESLint 配置文件。\"",
+          "count": 1
+        },
+        {
+          "find": "\"All workspace folders already contain an ESLint configuration file.\"",
+          "replace": "\"所有工作区文件夹都已包含 ESLint 配置文件。\"",
+          "count": 1
+        },
+        {
+          "find": "\"ESLint init\"",
+          "replace": "\"ESLint 初始化\"",
+          "count": 1
+        },
+        {
+          "find": "`Failed to load the ESLint library for the document ${o.fsPath}. See the output for more information.`",
+          "replace": "`未能为文档 ${o.fsPath} 加载 ESLint 库。请查看输出以了解更多信息。`",
+          "count": 2
+        },
+        {
+          "find": "`Failed to load the ESLint library for the document ${o.fsPath}`",
+          "replace": "`未能为文档 ${o.fsPath} 加载 ESLint 库`",
+          "count": 2
+        },
+        {
+          "find": "`To use ESLint for single JavaScript file install eslint globally using '${a[s]}'.`",
+          "replace": "`要为单个 JavaScript 文件使用 ESLint，请全局安装 eslint：'${a[s]}'。`",
+          "count": 1
+        },
+        {
+          "find": "\"You need to reopen VS Code after installing eslint.\"",
+          "replace": "\"安装 eslint 后需要重新打开 VS Code。\"",
+          "count": 1
+        },
+        {
+          "find": "`To use ESLint please install eslint by running ${{npm:\"npm install eslint\",pnpm:\"pnpm install eslint\",yarn:\"yarn add eslint\"}[s]} in the workspace folder ${r.name}`",
+          "replace": "`要使用 ESLint，请在以下工作区文件夹中运行 ${{npm:\"npm install eslint\",pnpm:\"pnpm install eslint\",yarn:\"yarn add eslint\"}[s]} 来安装 eslint：${r.name}`",
+          "count": 1
+        },
+        {
+          "find": "`or globally using '${a[s]}'. You need to reopen the workspace after installing eslint.`",
+          "replace": "`或在全局安装：'${a[s]}'。安装 eslint 后需要重新打开工作区。`",
+          "count": 1
+        },
+        {
+          "find": "`Alternatively you can disable ESLint for the workspace folder ${r.name} by executing the 'Disable ESLint' command.`",
+          "replace": "`或者，你可以执行 'Disable ESLint' 命令来为该工作区文件夹 ${r.name} 禁用 ESLint。`",
+          "count": 1
+        },
+        {
+          "find": "`No ESLint configuration (e.g .eslintrc) found for file: ${i}`",
+          "replace": "`未找到文件 ${i} 的 ESLint 配置（例如 .eslintrc）`",
+          "count": 2
+        },
+        {
+          "find": "`File will not be validated. Consider running 'eslint --init' in the workspace folder ${n.name}`",
+          "replace": "`该文件将不会被验证。请考虑在工作区文件夹 ${n.name} 中运行 'eslint --init'。`",
+          "count": 1
+        },
+        {
+          "find": "\"Alternatively you can disable ESLint by executing the 'Disable ESLint' command.\"",
+          "replace": "\"或者，你可以执行 'Disable ESLint' 命令来禁用 ESLint。\"",
+          "count": 1
+        },
+        {
+          "find": "\"File will not be validated. Alternatively you can disable ESLint by executing the 'Disable ESLint' command.\"",
+          "replace": "\"该文件将不会被验证。或者，你可以执行 'Disable ESLint' 命令来禁用 ESLint。\"",
+          "count": 1
+        }
+      ]
+    },
+    "server/out/eslintServer.js": {
+      "edits": [
+        {
+          "find": "\"No ESLint configuration found.\"",
+          "replace": "\"未找到 ESLint 配置。\"",
+          "count": 1
+        },
+        {
+          "find": "`Failed to load eslint library from ${c}. If you are using ESLint v8.21 or earlier, try upgrading it. For newer versions, try disabling the 'eslint.experimental.useFlatConfig' setting. See the output panel for more information.`",
+          "replace": "`未能从 ${c} 加载 eslint 库。如果你使用的是 ESLint v8.21 或更早版本，请尝试升级。对于较新版本，请尝试禁用 'eslint.experimental.useFlatConfig' 设置。详情请查看输出面板。`",
+          "count": 1
+        },
+        {
+          "find": "`Failed to load eslint library from ${c}. See output panel for more information.`",
+          "replace": "`未能从 ${c} 加载 eslint 库。详情请查看输出面板。`",
+          "count": 1
+        },
+        {
+          "find": "`The eslint library loaded from ${c} doesn't export a FlatESLint class.`",
+          "replace": "`从 ${c} 加载的 eslint 库未导出 FlatESLint 类。`",
+          "count": 1
+        },
+        {
+          "find": "`The eslint library loaded from ${c} doesn't export neither a CLIEngine nor an ESLint class. You need at least eslint@1.0.0`",
+          "replace": "`从 ${c} 加载的 eslint 库既未导出 CLIEngine 也未导出 ESLint 类。你至少需要 eslint@1.0.0`",
+          "count": 1
+        },
+        {
+          "find": "`ESLint version ${u.ESLint.version} supports flat config without experimental opt-in. The 'eslint.experimental.useFlatConfig' setting can be removed.`",
+          "replace": "`ESLint 版本 ${u.ESLint.version} 无需实验性启用即可支持 flat config。可以移除 'eslint.experimental.useFlatConfig' 设置。`",
+          "count": 1
+        },
+        {
+          "find": "`ESLint version ${u.ESLint.version} only supports flat configs. The useFlatConfig setting is ignored.`",
+          "replace": "`ESLint 版本 ${u.ESLint.version} 仅支持 flat configs。将忽略 useFlatConfig 设置。`",
+          "count": 1
+        },
+        {
+          "find": "`ESLint version ${u.ESLint.version} does not support bulk suppressions via the Node.js API. Upgrade to ESLint >= 10.1 or disable 'eslint.bulkSuppression.enable'.`",
+          "replace": "`ESLint 版本 ${u.ESLint.version} 不支持通过 Node.js API 进行批量抑制。请升级到 ESLint >= 10.1 或禁用 'eslint.bulkSuppression.enable'。`",
+          "count": 1
+        },
+        {
+          "find": "`An unknown error occurred while validating document: ${t.uri}`",
+          "replace": "`验证文档时发生未知错误：${t.uri}`",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

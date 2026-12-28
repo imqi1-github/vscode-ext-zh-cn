@@ -1,0 +1,11 @@
+.vscodeignore
+.gitignore
+.github/**
+.tmp/**
+.isolated-vscode/**
+dist/**
+docs/**
+scripts/**
+test/**
+*.vsix
+node_modules/**

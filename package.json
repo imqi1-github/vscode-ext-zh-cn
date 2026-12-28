@@ -1,0 +1,114 @@
+{
+  "name": "vscode-ext-zh-cn",
+  "displayName": "VS Code 扩展汉化器",
+  "description": "通过补丁规则汉化第三方 VS Code 扩展：源码字符串替换、清单翻译、备份/还原与更新后自动重打",
+  "version": "0.1.0",
+  "publisher": "imqi1",
+  "license": "MIT",
+  "icon": "res/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imqi1-github/vscode-ext-zh-cn.git"
+  },
+  "homepage": "https://github.com/imqi1-github/vscode-ext-zh-cn#readme",
+  "bugs": {
+    "url": "https://github.com/imqi1-github/vscode-ext-zh-cn/issues"
+  },
+  "keywords": [
+    "汉化",
+    "扩展汉化",
+    "简体中文",
+    "中文",
+    "localization",
+    "i18n",
+    "language pack"
+  ],
+  "galleryBanner": {
+    "color": "#005A9E",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Language Packs",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extZh.apply",
+        "title": "应用扩展汉化",
+        "category": "扩展汉化"
+      },
+      {
+        "command": "extZh.restore",
+        "title": "还原扩展原版",
+        "category": "扩展汉化"
+      },
+      {
+        "command": "extZh.reload",
+        "title": "重新加载汉化",
+        "category": "扩展汉化"
+      },
+      {
+        "command": "extZh.status",
+        "title": "查看汉化状态",
+        "category": "扩展汉化"
+      },
+      {
+        "command": "extZh.openConfig",
+        "title": "打开设置",
+        "category": "扩展汉化"
+      }
+    ],
+    "configuration": {
+      "title": "扩展汉化器",
+      "properties": {
+        "extZh.autoApplyOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "VS Code 启动时自动应用尚未应用的规则包"
+        },
+        "extZh.autoApplyOnUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "检测到扩展安装/更新后自动重新应用规则包"
+        },
+        "extZh.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "手动操作完成后显示提示"
+        },
+        "extZh.extensionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "只处理这些扩展 ID（例如 emanuelebartolesi.taskdeck）；留空则处理 translations/ 下的全部规则包"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "status": "node scripts/patch-cli.js status",
+    "check": "node scripts/patch-cli.js check",
+    "apply": "node scripts/patch-cli.js apply",
+    "revert": "node scripts/patch-cli.js revert",
+    "build": "node scripts/build-vsix.js",
+    "gen:taskdeck": "node scripts/gen-taskdesk-pack.js",
+    "gen:tailwind": "node scripts/gen-tailwindcss-pack.js",
+    "gen:errorlens": "node scripts/gen-errorlens-pack.js",
+    "gen:eslint": "node scripts/gen-eslint-pack.js",
+    "gen:ruff": "node scripts/gen-ruff-pack.js",
+    "gen:prisma": "node scripts/gen-prisma-pack.js",
+    "gen:rust-analyzer": "node scripts/gen-rust-analyzer-pack.js",
+    "gen:ab": "node scripts/gen-ab-pack.js"
+  }
+}

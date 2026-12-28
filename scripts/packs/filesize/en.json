@@ -1,0 +1,13 @@
+[
+  "Show the current file size in the status bar",
+  "Toggle filesize detailed information",
+  "filesize configuration",
+  "Defaults to false, using IEC's representation. Set to true to get SI representation.",
+  "Defaults to true, using 24-hour format. Set to false to get 12-hour format.",
+  "Defaults to true, whether to show gzip size in detailed view or not.",
+  "Defaults to false, whether to show brotli size in the detailed view.",
+  "Defaults to false, whether to show raw size in bytes in the detailed view.",
+  "Defaults to false, whether to show gzip size in the status bar.",
+  "Defaults to false, whether to show brotli size in the status bar.",
+  "Defaults to false, whether to show the filesize info on the right side of the status bar."
+]

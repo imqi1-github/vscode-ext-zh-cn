@@ -1,0 +1,12 @@
+[
+  "Generate AI-powered commit messages using Claude with a sparkles button in VS Code's Git panel",
+  "Create Commit Message",
+  "Claude Code AI Commit Message Button",
+  "Your Anthropic API Auth Token (optional - can also use ANTHROPIC_AUTH_TOKEN environment variable)",
+  "Base URL for Anthropic API (optional - can also use ANTHROPIC_BASE_URL environment variable)",
+  "Claude model to use for generating commit messages",
+  "Maximum tokens for AI response",
+  "Custom rules for commit message generation (e.g., 'Always include ticket number', 'Use present tense')",
+  "Commit message format style",
+  "Custom commit message template (used when commitFormat is 'custom')"
+]

@@ -1,0 +1,116 @@
+{
+  "id": "redhat.vscode-yaml",
+  "displayName": "YAML",
+  "testedVersion": "2.0.0",
+  "notes": "YAML 扩展无 package.nls，但自带 l10n bundle（zh-cn 已含 60 条 yaml-language-server 校验/补全文案）；规则包用 manifestTexts 翻译 32 条清单显示字段，用精确片段替换翻译 dist/extension.js 的遥测/通知、警告与语言客户端通用文案（l10n bundle 原样保留）。",
+  "manifestTexts": {
+    "YAML Language Support by Red Hat, with built-in Kubernetes syntax support": "Red Hat 提供的 YAML 语言支持，内置 Kubernetes 语法支持",
+    "Enable usage data and errors to be sent to Red Hat servers. Read our [privacy statement](https://developers.redhat.com/article/tool-data-collection).": "启用后，使用数据和错误将发送到 Red Hat 服务器。请阅读我们的[隐私声明](https://developers.redhat.com/article/tool-data-collection)。",
+    "Default YAML spec version": "默认的 YAML 规范版本",
+    "Traces the communication between VSCode and the YAML language service.": "跟踪 VS Code 与 YAML 语言服务之间的通信。",
+    "- **Key**: The path or URL of the schema to use\n- **Value**: A glob pattern or list of glob patterns specifying which files the schema should be used on. Prefix a pattern with `!` to exclude matching files; at least one positive pattern is required.": "- **键**：要使用的架构（schema）的路径或 URL\n- **值**：指定该架构应用于哪些文件的 glob 模式或 glob 模式列表。在模式前加 `!` 可排除匹配的文件；至少需要一个正向模式。",
+    "Associate schemas to YAML files in the current workspace. The expected value of this configuration option is a string to string map:\n- **Key**: The path or URL of the schema to use\n- **Value**: A glob pattern or list of glob patterns specifying which files the schema should be used on. Prefix a pattern with `!` to exclude matching files; at least one positive pattern is required.": "将架构关联到当前工作区中的 YAML 文件。此配置项的值应为字符串到字符串的映射：\n- **键**：要使用的架构的路径或 URL\n- **值**：指定该架构应用于哪些文件的 glob 模式或 glob 模式列表。在模式前加 `!` 可排除匹配的文件；至少需要一个正向模式。",
+    "Disable schema detection for YAML files matching the configured glob pattern or list of glob patterns. Modelines still apply.": "禁用对匹配所配置 glob 模式（或模式列表）的 YAML 文件的架构检测。Modeline 仍然有效。",
+    "Enable/disable validation of Kubernetes custom resources using schemas from well-known Custom Resource Definitions (CRDs)": "启用/禁用使用已知自定义资源定义（CRD）中的架构校验 Kubernetes 自定义资源",
+    "The base URL for fetching well-known Custom Resource Definition (CRD) schemas": "获取已知自定义资源定义（CRD）架构的基础 URL",
+    "Kubernetes version used to build the schema URL when yaml.schemas maps files to the Kubernetes keyword": "当 yaml.schemas 将文件映射到 Kubernetes 关键字时，用于构建架构 URL 的 Kubernetes 版本",
+    "Enable/disable default YAML formatter": "启用/禁用默认 YAML 格式化程序",
+    "Use single quotes instead of double quotes": "使用单引号而不是双引号",
+    "Print spaces between brackets in objects": "在对象的花括号内打印空格",
+    "Always: wrap prose if it exceeds the print width, Never: never wrap the prose, Preserve: wrap prose as-is": "Always：超过打印宽度时自动换行，Never：永不换行，Preserve：按原样换行",
+    "Specify the line length that the printer will wrap on": "指定打印器换行的行长度",
+    "Specify if trailing commas should be used in JSON-like segments of the YAML": "指定 YAML 的类 JSON 片段中是否使用尾随逗号",
+    "Enable/disable validation feature": "启用/禁用校验功能",
+    "Enable/disable hover feature": "启用/禁用悬停功能",
+    "Enable/disable hover feature for anchors": "启用/禁用锚点的悬停功能",
+    "Enable/disable completion feature": "启用/禁用补全功能",
+    "Custom tags for the parser to use. Supported formats are \"!Tag\" for a scalar tag, \"!Tag nodeType\" to specify the YAML node type, and \"!Tag nodeType:returnType\" to specify both the YAML node type and the schema type the tagged value evaluates to.": "解析器要使用的自定义标签。支持的格式：\"!Tag\" 表示标量标签，\"!Tag nodeType\" 指定 YAML 节点类型，\"!Tag nodeType:returnType\" 同时指定 YAML 节点类型和带标签值推断出的架构类型。",
+    "Automatically pull available YAML schemas from JSON Schema Store": "自动从 JSON Schema Store 拉取可用的 YAML 架构",
+    "URL of schema store catalog to use": "要使用的架构存储目录 URL",
+    "Globally set additionalProperties to false for all objects. So if its true, no extra properties are allowed inside yaml.": "为所有对象全局设置 additionalProperties 为 false。因此若为 true，yaml 中不允许额外属性。",
+    "Disable adding not required properties with default values into completion text.": "禁止在补全文本中添加带默认值的非必需属性。",
+    "The maximum number of outline symbols and folding regions computed (limited for performance reasons).": "计算的大纲符号和折叠区域的最大数量（出于性能原因有限制）。",
+    "If true, the user must select some parent skeleton first before autocompletion starts to suggest the rest of the properties. When yaml object is not empty, autocompletion ignores this setting and returns all properties and skeletons": "如果为 true，用户必须先选择某个父骨架，然后自动补全才会开始建议其余属性。当 yaml 对象不为空时，自动补全忽略此设置并返回所有属性和骨架",
+    "Forbid flow style mappings": "禁止流式映射",
+    "Forbid flow style sequences": "禁止流式序列",
+    "Enforces alphabetical ordering of keys in mappings when set to true": "设为 true 时，强制映射中的键按字母顺序排列",
+    "Suggest additional extensions based on YAML usage.": "根据 YAML 使用情况建议其他扩展。",
+    "Enable/disable showing the schema source in hover tooltips": "启用/禁用悬停工具提示中显示架构来源"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "showInformationMessage(r,\"Accept\",\"Deny\"),!s)return;clearTimeout(i),this.settings.updateTelemetryEnabledConfig(\"Accept\"===s)",
+          "replace": "showInformationMessage(r,\"接受\",\"拒绝\"),!s)return;clearTimeout(i),this.settings.updateTelemetryEnabledConfig(\"接受\"===s)"
+        },
+        {
+          "find": "`${t}\\nUse setting '${h.maxItemsComputed}' to configure the limit.`,n,i,o)",
+          "replace": "`${t}\\n使用设置 '${h.maxItemsComputed}' 配置此上限。`,n,i,o)"
+        },
+        {
+          "find": "const n=\"Ok\",i=\"Open Settings\",o=\"Don't Show Again\"",
+          "replace": "const n=\"确定\",i=\"打开设置\",o=\"不再显示\""
+        },
+        {
+          "find": "n=`The ${t.join(\", \")} extensions are incompatible with VSCode-YAML. Please uninstall them.`",
+          "replace": "n=`${t.join(\"、\")} 这些扩展与 VSCode-YAML 不兼容，请卸载它们。`"
+        },
+        {
+          "find": "`Error while retrieving content of '${e}': ${t}`",
+          "replace": "`读取 '${e}' 的内容时出错：${t}`"
+        },
+        {
+          "find": "`Cannot Load content for: ${t}. Unknown schema: '${n.scheme}'`",
+          "replace": "`无法加载内容：${t}。未知架构：'${n.scheme}'`"
+        },
+        {
+          "find": "`Cannot Load content for: '${e.toString()}' `",
+          "replace": "`无法加载内容：'${e.toString()}' `"
+        },
+        {
+          "find": "e.install=\"Install\",e.never=\"Never\",e.later=\"Later\"",
+          "replace": "e.install=\"安装\",e.never=\"从不\",e.later=\"稍后\""
+        },
+        {
+          "find": "`Installing ${t||e}...`",
+          "replace": "`正在安装 ${t||e}...`"
+        },
+        {
+          "find": "`Successfully installed ${t||e}.`",
+          "replace": "`已成功安装 ${t||e}。`"
+        },
+        {
+          "find": "`The ${this.name} server crashed ${this.maxRestartCount+1} times in the last 3 minutes. The server will not be restarted.`",
+          "replace": "`${this.name} 服务器在过去 3 分钟内崩溃了 ${this.maxRestartCount+1} 次。服务器将不再重启。`"
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\""
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\""
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\""
+        },
+        {
+          "find": "\"Stopping server failed\"",
+          "replace": "\"停止服务器失败\"",
+          "count": 2
+        },
+        {
+          "find": "\"Retry\"",
+          "replace": "\"重试\""
+        },
+        {
+          "find": "\"Client is not running\"",
+          "replace": "\"客户端未运行\"",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[
+  "Renderers for Jupyter Notebooks (with plotly, vega, gif, png, svg, jpeg and other such outputs)",
+  "Jupyter Notebook Renderer",
+  "Jupyter Notebook Html/JavaScript Renderer",
+  "Jupyter Vega Renderer",
+  "Jupyter Markdown styles"
+]

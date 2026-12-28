@@ -1,0 +1,180 @@
+{
+  "id": "kokororin.vscode-phpfmt",
+  "displayName": "phpfmt",
+  "testedVersion": "1.2.71",
+  "notes": "phpfmt 无 l10n / package.nls；清单显示字段用 manifestTexts，运行期 QuickPick/通知/状态栏/输出通道文案用精确片段替换 dist/extension.js（Enable/Disable/Global/Workspace 等按钮文本与 === 比较同步替换）。",
+  "manifestTexts": {
+    "Integrates phpfmt into VS Code": "将 phpfmt 集成到 VS Code",
+    "phpfmt: Format This File": "phpfmt：格式化此文件",
+    "phpfmt: List Transformations": "phpfmt：列出转换",
+    "phpfmt: Toggle Additional Transformations": "phpfmt：切换附加转换",
+    "phpfmt: Toggle Excluded Transformations": "phpfmt：切换排除的转换",
+    "phpfmt: Toggle PSR1 Naming": "phpfmt：切换 PSR1 命名",
+    "phpfmt: Toggle PSR1": "phpfmt：切换 PSR1",
+    "phpfmt: Toggle PSR2": "phpfmt：切换 PSR2",
+    "phpfmt: Toggle Auto Align": "phpfmt：切换自动对齐",
+    "phpfmt: Toggle Indent With Space": "phpfmt：切换使用空格缩进",
+    "phpfmt: Open Output": "phpfmt：打开输出",
+    "phpfmt": "phpfmt",
+    "php executable path": "php 可执行文件路径",
+    "use old fmt.phar which supports 5.6": "使用支持 5.6 的旧版 fmt.phar",
+    "auto detecting indent type and size (will ignore indent_with_space)": "自动检测缩进类型和大小（将忽略 indent_with_space）",
+    "activate PSR1 style": "激活 PSR1 风格",
+    "activate PSR1 style - Section 3 and 4.3 - Class and method names case.": "激活 PSR1 风格 - 第 3 和 4.3 节 - 类和方法名大小写。",
+    "activate PSR2 style": "激活 PSR2 风格",
+    "activate WP style": "激活 WP 风格",
+    "use spaces instead of tabs for indentation. Default 4": "使用空格而不是制表符缩进。默认 4",
+    "Indent with tabs": "使用制表符缩进",
+    "Indent with 2 spaces": "使用 2 个空格缩进",
+    "Indent with 3 spaces": "使用 3 个空格缩进",
+    "Indent with 4 spaces": "使用 4 个空格缩进",
+    "Indent with 5 spaces": "使用 5 个空格缩进",
+    "Indent with 6 spaces": "使用 6 个空格缩进",
+    "Indent with 7 spaces": "使用 7 个空格缩进",
+    "Indent with 8 spaces": "使用 8 个空格缩进",
+    "enable auto align of ST_EQUAL and T_DOUBLE_ARROW": "启用 ST_EQUAL 和 T_DOUBLE_ARROW 的自动对齐",
+    "fixes visibiliy order for method in classes - PSR-2 4.2": "修正类中方法的可见性顺序 - PSR-2 4.2",
+    "ignore file names whose names contain any pattern that could be matched with `.match` JS string method": "忽略文件名中包含可用 `.match` JS 字符串方法匹配的模式的文件",
+    "call specific compiler pass": "调用特定的编译器处理步骤（pass）",
+    "Core pass": "核心步骤",
+    "Add line break when implicit curly block is added.": "添加隐式花括号块时添加换行。",
+    "Add extra parentheses in new instantiations.": "在新的实例化中添加额外括号。",
+    "Replace function aliases to their masters - only basic syntax alias.": "将函数别名替换为其主函数 - 仅限基本语法别名。",
+    "Vertically align \"=\" of visibility and const blocks.": "垂直对齐可见性和 const 块的 \"=\"。",
+    "Vertically align T_DOUBLE_ARROW (=>).": "垂直对齐 T_DOUBLE_ARROW (=>)。",
+    "Vertically align \"//\" comments.": "垂直对齐 \"//\" 注释。",
+    "Vertically align \"=\".": "垂直对齐 \"=\"。",
+    "Vertically align \"=\", \".=\", \"&=\", \">>=\", etc.": "垂直对齐 \"=\"、\".=\"、\"&=\"、\">>=\" 等。",
+    "Align PHP code within HTML block.": "对齐 HTML 块中的 PHP 代码。",
+    "Vertically align function type hints.": "垂直对齐函数类型提示。",
+    "Transform all curly braces into Allman-style.": "将所有花括号转换为 Allman 风格。",
+    "Automatically convert postincrement to preincrement.": "自动将后置递增转换为前置递增。",
+    "Add semicolons in statements ends.": "在语句末尾添加分号。",
+    "Applies CakePHP Coding Style": "应用 CakePHP 编码风格",
+    "\"self\" is preferred within class, trait or interface.": "在类、trait 或接口中优先使用 \"self\"。",
+    "Convert from \"<?=\" to \"<?php echo \".": "从 \"<?=\" 转换为 \"<?php echo \"。",
+    "Replace docblocks with regular comments when used in non structural elements.": "在非结构元素中使用时，将 docblock 替换为普通注释。",
+    "Convert from double to single quotes.": "将双引号转换为单引号。",
+    "Convert from T_ECHO to print.": "将 T_ECHO 转换为 print。",
+    "Encapsulate namespaces with curly braces": "用花括号包裹命名空间",
+    "Automatically generates PHPDoc blocks": "自动生成 PHPDoc 块",
+    "Applies indentation to ternary conditions.": "对三元条件应用缩进。",
+    "Word wrap at 80 columns - left justify.": "在 80 列处换行 - 左对齐。",
+    "Convert short to long arrays.": "将短数组转换为长数组。",
+    "Merge if with else.": "合并 if 与 else。",
+    "Ensure there is no more than one linebreak before namespace": "确保命名空间之前不超过一个换行。",
+    "Add an empty line before T_RETURN.": "在 T_RETURN 之前添加空行。",
+    "Organize class, interface and trait structure.": "组织类、接口和 trait 结构。",
+    "Order use block and remove unused imports.": "排序 use 块并移除未使用的导入。",
+    "Read variable types from PHPDoc blocks and add them in function signatures.": "从 PHPDoc 块读取变量类型并添加到函数签名中。",
+    "Prettify Doc Blocks": "美化 DocBlock",
+    "Merges in the same line of function header the body of empty functions.": "将空函数体合并到函数头的同一行。",
+    "Break function parameters into multiple lines.": "将函数参数分成多行。",
+    "Align object operators.": "对齐对象运算符。",
+    "Reindent one level deeper the content of switch blocks.": "将 switch 块的内容多缩进一级。",
+    "Reindent one level deeper the content of enum blocks.": "将 enum 块的内容多缩进一级。",
+    "Remove parentheses from include declarations.": "移除 include 声明中的括号。",
+    "Remove semicolon after closing curly brace.": "移除右花括号后的分号。",
+    "Remove leading slash in T_USE imports.": "移除 T_USE 导入中的前导斜杠。",
+    "Convert from \"and\"/\"or\" to \"&&\"/\"||\". Danger! This pass leads to behavior change.": "将 \"and\"/\"or\" 转换为 \"&&\"/\"||\"。危险！此步骤会改变行为。",
+    "Replace is_null($a) with null === $a.": "将 is_null($a) 替换为 null === $a。",
+    "Revert any formatting of comments content.": "还原对注释内容的任何格式化。",
+    "Simplify empty returns.": "简化空返回。",
+    "Convert old array into new array. (array() -> [])": "将旧数组转换为新数组。(array() -> [])",
+    "Organize use clauses by length and alphabetic order.": "按长度和字母顺序组织 use 子句。",
+    "Add space around control structures.": "在控制结构周围添加空格。",
+    "Add spaces around exclamation mark.": "在感叹号周围添加空格。",
+    "Put space between methods.": "在方法之间添加空格。",
+    "Activate strict option in array_search, base64_decode, in_array, array_keys, mb_detect_encoding. Danger! This pass leads to behavior change.": "在 array_search、base64_decode、in_array、array_keys、mb_detect_encoding 中启用严格选项。危险！此步骤会改变行为。",
+    "All comparisons are converted to strict. Danger! This pass leads to behavior change.": "将所有比较转换为严格比较。危险！此步骤会改变行为。",
+    "Remove trailing commas within array blocks": "移除数组块内的尾随逗号",
+    "Strip empty lines after class opening curly brace.": "去除类左花括号后的空行。",
+    "Strip empty lines after opening curly brace.": "去除左花括号后的空行。",
+    "Remove all empty spaces": "移除所有多余空格",
+    "Strip empty lines within control structures.": "去除控制结构内的空行。",
+    "Ensure string concatenation does not have spaces, except when close to numbers.": "确保字符串连接不含空格，但与数字相邻时除外。",
+    "Remove empty lines before semi-colon.": "移除分号前的空行。",
+    "Upgrade ereg_* calls to preg_*": "将 ereg_* 调用升级为 preg_*",
+    "Word wrap at 80 columns.": "在 80 列处换行。",
+    "Update old constructor names into new ones. http://php.net/manual/en/language.oop5.decon.php": "将旧构造函数名更新为新名称。http://php.net/manual/en/language.oop5.decon.php",
+    "Execute Yoda Comparisons.": "执行 Yoda 比较。",
+    "Add space after exclamation mark.": "在感叹号后添加空格。",
+    "Add spaces inside parentheses.": "在括号内添加空格。",
+    "Applies indentation to the pipe operator.": "对管道运算符应用缩进。",
+    "Vertically align T_DOUBLE_ARROW (=>) by line groups.": "按行组垂直对齐 T_DOUBLE_ARROW (=>)。",
+    "\"static\" is preferred within class, trait or interface.": "在类、trait 或接口中优先使用 \"static\"。",
+    "Replace implode() alias (join() -> implode()).": "替换 implode() 别名（join() -> implode()）。",
+    "Automatically convert postincrement to preincrement. (Deprecated pass. Use AutoPreincrement instead).": "自动将后置递增转换为前置递增。（已弃用的步骤。请改用 AutoPreincrement）。",
+    "Order use block - do not remove unused imports.": "排序 use 块 - 不移除未使用的导入。",
+    "disable specific passes": "禁用特定步骤",
+    "convert multistatement blocks into multiline blocks": "将多语句块转换为多行块",
+    "yoda-style comparisons": "yoda 风格比较",
+    "Apply CakePHP coding style": "应用 CakePHP 编码风格",
+    "provide custom arguments to overwrite default arguments generated by config": "提供自定义参数以覆盖配置生成的默认参数"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "\"phpfmt: Format failed - syntax errors found\"",
+          "replace": "\"phpfmt：格式化失败 - 发现语法错误\""
+        },
+        {
+          "find": "\"Getting transformation output\"",
+          "replace": "\"正在获取转换输出\""
+        },
+        {
+          "find": "\"Global\"",
+          "replace": "\"全局\"",
+          "count": 2
+        },
+        {
+          "find": "\"Workspace\"",
+          "replace": "\"工作区\"",
+          "count": 1
+        },
+        {
+          "find": "\"Where to update settings.json?\"",
+          "replace": "\"要在哪里更新 settings.json？\""
+        },
+        {
+          "find": "\"Configuration updated successfully!\"",
+          "replace": "\"配置更新成功！\""
+        },
+        {
+          "find": "\"Configuration updated failed!\"",
+          "replace": "\"配置更新失败！\""
+        },
+        {
+          "find": "\"Choose all of following\"",
+          "replace": "\"选择以下所有项\""
+        },
+        {
+          "find": "\"All\"",
+          "replace": "\"全部\"",
+          "count": 3
+        },
+        {
+          "find": "\"Enable\"",
+          "replace": "\"启用\"",
+          "count": 4
+        },
+        {
+          "find": "\"Disable\"",
+          "replace": "\"禁用\"",
+          "count": 3
+        },
+        {
+          "find": "\"Current\"",
+          "replace": "\"当前\"",
+          "count": 4
+        },
+        {
+          "find": "\"Format failed\"",
+          "replace": "\"格式化失败\"",
+          "count": 2
+        }
+      ]
+    }
+  }
+}

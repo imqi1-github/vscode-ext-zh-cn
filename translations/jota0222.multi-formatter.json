@@ -1,0 +1,51 @@
+{
+  "id": "jota0222.multi-formatter",
+  "displayName": "Multi Formatter",
+  "testedVersion": "1.6.2",
+  "notes": "Multi Formatter 无 l10n / package.nls；清单显示字段用 manifestTexts，out/formatter.js 的输出日志/错误消息用精确片段替换。",
+  "manifestTexts": {
+    "It allows to use multiple formatters as a composite formatter in just one run in Visual Studio Code": "允许在 Visual Studio Code 中一次性将多个格式化程序作为组合格式化程序运行",
+    "MultiFormat Selection": "MultiFormat 选区",
+    "MultiFormat Document": "MultiFormat 文档",
+    "Multi Formatter": "多格式化程序",
+    "Ordered list of formatters": "格式化程序的有序列表"
+  },
+  "files": {
+    "out/formatter.js": {
+      "edits": [
+        {
+          "find": "`Registering actions and formatter for supported languages`",
+          "replace": "`正在为受支持的语言注册操作和格式化程序`"
+        },
+        {
+          "find": "\"We cannot format again while formatting\"",
+          "replace": "\"正在格式化时无法再次格式化\""
+        },
+        {
+          "find": "\"There is no document to get the language from\"",
+          "replace": "\"没有可获取语言的文档\""
+        },
+        {
+          "find": "\"There is no config we can update\"",
+          "replace": "\"没有可更新的配置\""
+        },
+        {
+          "find": "`There is no document to get the language from`",
+          "replace": "`没有可获取语言的文档`"
+        },
+        {
+          "find": "`There is no config we can update`",
+          "replace": "`没有可更新的配置`"
+        },
+        {
+          "find": "`Added the default formatter ${this.defaultFormatter} to the list`",
+          "replace": "`已将默认格式化程序 ${this.defaultFormatter} 添加到列表`"
+        },
+        {
+          "find": "\"Saving after formatting on save\"",
+          "replace": "\"在保存时格式化后再次保存\""
+        }
+      ]
+    }
+  }
+}

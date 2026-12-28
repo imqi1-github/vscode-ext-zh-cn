@@ -1,0 +1,8 @@
+[
+  "EditorConfig Support for Visual Studio Code",
+  "Generate .editorconfig",
+  "EditorConfig",
+  "Automatically generates an .editorconfig file according to your current editor settings.",
+  "If generateAuto is false, this template path will be used for each newly-generated .editorconfig file.",
+  "Show the 'Generate .editorconfig' entry in the context menu of the Explorer view."
+]

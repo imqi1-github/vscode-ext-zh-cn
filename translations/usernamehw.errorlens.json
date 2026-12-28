@@ -1,0 +1,409 @@
+{
+  "id": "usernamehw.errorlens",
+  "displayName": "Error Lens",
+  "testedVersion": "3.30.0",
+  "notes": "Error Lens 无 l10n / package.nls；界面文案硬编码在 package.json 与 dist/extension.js。规则包用 manifestTexts 翻译 166 条清单显示字段，用精确片段替换翻译运行期通知/QuickPick/悬停按钮/状态栏名称。",
+  "manifestTexts": {
+    "Toggle (Enable/Disable) Everything": "切换（启用/禁用）全部",
+    "Toggle (Enable/Disable) Everything (toggle global setting `\"errorLens.enabled\"`)": "切换（启用/禁用）全部（切换全局设置 `\"errorLens.enabled\"`）",
+    "Toggle Errors": "切换错误",
+    "Enable/Disable Errors in `\"errorLens.enabledDiagnosticLevels\"` setting.": "在 `\"errorLens.enabledDiagnosticLevels\"` 设置中启用/禁用错误。",
+    "Toggle Warnings": "切换警告",
+    "Enable/Disable Warnings in `\"errorLens.enabledDiagnosticLevels\"` setting.": "在 `\"errorLens.enabledDiagnosticLevels\"` 设置中启用/禁用警告。",
+    "Toggle Info": "切换信息",
+    "Enable/Disable Info in `\"errorLens.enabledDiagnosticLevels\"` setting.": "在 `\"errorLens.enabledDiagnosticLevels\"` 设置中启用/禁用信息。",
+    "Toggle Hint": "切换提示",
+    "Enable/Disable Hint in `\"errorLens.enabledDiagnosticLevels\"` setting.": "在 `\"errorLens.enabledDiagnosticLevels\"` 设置中启用/禁用提示。",
+    "Toggle Inline Message": "切换内联消息",
+    "Toggle global setting `\"errorLens.messageEnabled\"`.": "切换全局设置 `\"errorLens.messageEnabled\"`。",
+    "Search for problem": "搜索问题",
+    "Open problem in default browser (controlled by `errorLens.searchForProblemQuery` setting).": "在默认浏览器中打开问题（由 `errorLens.searchForProblemQuery` 设置控制）。",
+    "Select Problem": "选择问题",
+    "Set editor selection to the problem range (controlled by `errorLens.selectProblemType` setting).": "将编辑器选区设置为问题范围（由 `errorLens.selectProblemType` 设置控制）。",
+    "Go to Next Problem": "转到下一个问题",
+    "Move cursor to the next problem. Supports args {\"scope\": \"file\" | \"allFiles\", \"sortOrder\": \"problem\" | \"problemBySeverity\", \"diagnosticSeverity\": [\"error\" | \"warning\" | \"info\" | \"hint\"]}": "将光标移到下一个问题。支持参数 {\"scope\": \"file\" | \"allFiles\", \"sortOrder\": \"problem\" | \"problemBySeverity\", \"diagnosticSeverity\": [\"error\" | \"warning\" | \"info\" | \"hint\"]}",
+    "Go to Previous Problem": "转到上一个问题",
+    "Move cursor to the previous problem. Supports args {\"scope\": \"file\" | \"allFiles\", \"sortOrder\": \"problem\" | \"problemBySeverity\", \"diagnosticSeverity\": [\"error\" | \"warning\" | \"info\" | \"hint\"]}": "将光标移到上一个问题。支持参数 {\"scope\": \"file\" | \"allFiles\", \"sortOrder\": \"problem\" | \"problemBySeverity\", \"diagnosticSeverity\": [\"error\" | \"warning\" | \"info\" | \"hint\"]}",
+    "Toggle Workspace in Disabled List": "在工作区禁用列表中切换",
+    "Exclude/Include current workspace by fs path.": "按文件系统路径排除/包含当前工作区。",
+    "Disable line": "禁用此行",
+    "Add a comment to disable line for linter rule. Comment format is controlled by `\"errorLens.disableLineComments\"` setting.": "添加注释以针对 linter 规则禁用此行。注释格式由 `\"errorLens.disableLineComments\"` 设置控制。",
+    "Find Linter Rule Definition": "查找 Linter 规则定义",
+    "Search in local linter files (like `.eslintrc.json`) for the rule definition. Target files are controlled by \"errorLens.lintFilePaths\" setting.": "在本地 linter 文件（如 `.eslintrc.json`）中搜索规则定义。目标文件由 \"errorLens.lintFilePaths\" 设置控制。",
+    "Copy Problem Message": "复制问题消息",
+    "Copy problem message to the clipboard (at the active cursor).": "将问题消息复制到剪贴板（位于当前光标处）。",
+    "Exclude Problem": "排除问题",
+    "Exclude problem (at the active cursor) (write into settings).": "排除问题（位于当前光标处）（写入设置）。",
+    "Copy Problem Code": "复制问题代码",
+    "Copy problem code to the clipboard (at the active cursor).": "将问题代码复制到剪贴板（位于当前光标处）。",
+    "Update Everything": "更新全部",
+    "Update all decorations. Supports args {\"kind\": \"update\" | \"clear\"}": "更新所有装饰。支持参数 {\"kind\": \"update\" | \"clear\"}",
+    "Controls all decorations and features (except commands).": "控制所有装饰和功能（命令除外）。",
+    "When true - extension will honour VSCode setting `#problems.visibility#` and not show errors if `#problems.visibility#` is false.": "为 true 时，扩展将遵循 VS Code 设置 `#problems.visibility#`，当 `#problems.visibility#` 为 false 时不显示错误。",
+    "When enabled - extension will take into account global VSCode setting `#problems.visibility#`. ([1.85.0 changelog](https://code.visualstudio.com/updates/v1_85#_hide-problem-decorations)).": "启用时，扩展会考虑全局 VS Code 设置 `#problems.visibility#`。（[1.85.0 更新日志](https://code.visualstudio.com/updates/v1_85#_hide-problem-decorations)）。",
+    "Controls if decorations are shown if the editor has git merge conflict indicators `<<<<<<<` or `=======` or `>>>>>>>`.": "控制当编辑器包含 git 合并冲突标记 `<<<<<<<`、`=======` 或 `>>>>>>>` 时是否显示装饰。",
+    "Font family of inline message. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontfamily). May break `#errorLens.alignMessage#`": "内联消息的字体族。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontfamily)。可能会影响 `#errorLens.alignMessage#`",
+    "Font weight of inline message. (`\"normal\"` is alias for 400, `\"bold\"` is alias for 700). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontweight)": "内联消息的字重。（`\"normal\"` 是 400 的别名，`\"bold\"` 是 700 的别名）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontweight)",
+    "When enabled - shows inline message in italic font style. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontstyleitalic)": "启用时，以内联消息的斜体样式显示。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontstyleitalic)",
+    "Font size of inline message ([CSS units](https://developer.mozilla.org/en-US/docs/Web/CSS/length)). Use negative value to have it relative to the editor's fontSize (e.g. `-3px`). May break `#errorLens.alignMessage#`. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontsize).": "内联消息的字体大小（[CSS 单位](https://developer.mozilla.org/en-US/docs/Web/CSS/length)）。使用负值可使其相对于编辑器的 fontSize（例如 `-3px`）。可能会影响 `#errorLens.alignMessage#`。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfontsize)。",
+    "Distance between the last word on the line and the start of inline message ([CSS units](https://developer.mozilla.org/en-US/docs/Web/CSS/length)). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmargin)": "该行最后一个词与内联消息起始位置之间的距离（[CSS 单位](https://developer.mozilla.org/en-US/docs/Web/CSS/length)）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmargin)",
+    "Starting column where to align decorations.": "装饰对齐的起始列。",
+    "Ending column where to align decorations.": "装饰对齐的结束列。",
+    "Minimal space between line end and decoration. Very similar to the global setting `errorLens.margin`, but can only be a number of characters.": "行尾与装饰之间的最小间距。与全局设置 `errorLens.margin` 非常相似，但只能是字符数。",
+    "Very similar to the global setting `errorLens.padding`, but it can only be a number (not any CSS unit like pixels). First number is top+bottom padding; Second number - left+right padding.": "与全局设置 `errorLens.padding` 非常相似，但只能是数字（不能是像素等 CSS 单位）。第一个数字是上下内边距；第二个数字是左右内边距。",
+    "Use fixed position for decoration that has stuttering/twitching on the active line (e.g. when typing). Will prevent hover over decoration text.": "对在当前行上抖动/闪烁的装饰（例如输入时）使用固定定位。会阻止悬停装饰文本。",
+    "Align inline error message (either by starting position or ending position). Only works for monospace fonts. Set \"start\" and \"end\" to **0** to disable. ❗Will conflict with other extension decorations. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensalignmessage)": "对齐内联错误消息（可按起始位置或结束位置）。仅适用于等宽字体。将 \"start\" 和 \"end\" 设为 **0** 可禁用。❗会与其他扩展的装饰冲突。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensalignmessage)",
+    "Border of the inline message. Examples: `1px solid`, `1px dashed`, `2px dotted`, `1px solid #00000050`... Set to empty string to disable. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensborder)": "内联消息的边框。示例：`1px solid`、`1px dashed`、`2px dotted`、`1px solid #00000050`... 设为空字符串可禁用。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensborder)",
+    "Padding of the inline message. Visible when `#errorLens.messageBackgroundMode#` is set to \"message\". [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenspadding)": "内联消息的内边距。当 `#errorLens.messageBackgroundMode#` 设为 \"message\" 时可见。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenspadding)",
+    "Border radius of the inline message. Visible when `#errorLens.messageBackgroundMode#` is set to \"message\". [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensborderradius)": "内联消息的圆角半径。当 `#errorLens.messageBackgroundMode#` 设为 \"message\" 时可见。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensborderradius)",
+    "Customize which diagnostic levels(severity) to highlight. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensenableddiagnosticlevels)": "自定义要高亮哪些诊断级别（严重性）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensenableddiagnosticlevels)",
+    "Template used for all inline messages. Whitespace between items is important.\n\nList of variables:\n\n- `$message` - diagnostic message text\n\n- `$count` - Number of diagnostics on the line\n\n- `$severity` - Severity prefix taken from `#errorLens.severityText#`\n\n- `$source` - Source of diagnostic e.g. \"eslint\"\n\n- `$code` - Code of the diagnostic [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessagetemplate)": "所有内联消息使用的模板。各项之间的空白很重要。\n\n变量列表：\n\n- `$message` - 诊断消息文本\n\n- `$count` - 该行上的诊断数量\n\n- `$severity` - 来自 `#errorLens.severityText#` 的严重性前缀\n\n- `$source` - 诊断来源，例如 \"eslint\"\n\n- `$code` - 诊断代码 [演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessagetemplate)",
+    "Cut off inline message if it's longer than this value. (Improves performance when the diagnostic message is long). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessagemaxchars)": "如果内联消息超过此值则截断。（在诊断消息较长时提升性能）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessagemaxchars)",
+    "Limit inline messages to the lines currently visible in the editor when a file has more lines with problems than this value. VSCode creates a separate set of CSS rules for every distinct inline message, so a file with thousands of problems can freeze the editor for a long time. Line highlighting, gutter icons, problem range decorations, hovers and status bar are not affected. `0` - no limit.": "当文件中存在问题的行数超过此值时，仅对编辑器中当前可见的行显示内联消息。VS Code 会为每条不同的内联消息创建单独的 CSS 规则，因此包含数千个问题的文件可能会长时间冻结编辑器。行高亮、装订线图标、问题范围装饰、悬停提示和状态栏不受影响。`0` - 不限制。",
+    "Replaces `$severity` variable in `#errorLens.messageTemplate#`. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensseveritytext)": "替换 `#errorLens.messageTemplate#` 中的 `$severity` 变量。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensseveritytext)",
+    "Controls whether inline message is shown or not (Including background highlight). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessageenabled)": "控制是否显示内联消息（包括背景高亮）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessageenabled)",
+    "Controls how inline message is highlighted in the editor (entire line / only message / none). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessagebackgroundmode)": "控制编辑器中内联消息的高亮方式（整行 / 仅消息 / 无）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensmessagebackgroundmode)",
+    "When checked - highlight the entire problem range. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensproblemrangedecorationenabled)": "勾选时，高亮整个问题范围。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensproblemrangedecorationenabled)",
+    "Controls which parts of the editor hover tooltip to show.": "控制显示编辑器悬停工具提示中的哪些部分。",
+    "When enabled - shows highlighted error/warning icons in status bar. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensstatusbariconsenabled)": "启用时，在状态栏中显示高亮的错误/警告图标。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensstatusbariconsenabled)",
+    "Move status bar icons left or right by adjusting the number priority.": "通过调整数字优先级将状态栏图标向左或向右移动。",
+    "Choose on which side the icons status bar is on: left or right.": "选择图标在状态栏的哪一侧：左侧或右侧。",
+    "Which problems to use for counting problems at icons status bar.": "状态栏图标计数使用哪些问题。",
+    "When enabled - highlights status bar icons with background, when disabled - with foreground.": "启用时，用背景色高亮状态栏图标；禁用时，用前景色高亮。",
+    "What to do when there are 0 errors/warnings - hide the item or strip its background color.": "当错误/警告数量为 0 时的处理方式：隐藏该项或去掉其背景色。",
+    "When enabled - shows message in status bar. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensstatusbarmessageenabled)": "启用时，在状态栏中显示消息。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensstatusbarmessageenabled)",
+    "Move status bar message left or right by adjusting the number priority.": "通过调整数字优先级将状态栏消息向左或向右移动。",
+    "Choose on which side the message status bar is on: left or right.": "选择消息在状态栏的哪一侧：左侧或右侧。",
+    "When enabled - use message decoration foreground as color of Status Bar text. Uses colors `errorLens.statusBarErrorForeground`, `errorLens.statusBarWarningForeground`, `errorLens.statusBarInfoForeground`, `errorLens.statusBarHintForeground`. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensstatusbarcolorsenabled)": "启用时，使用消息装饰的前景色作为状态栏文本颜色。使用颜色 `errorLens.statusBarErrorForeground`、`errorLens.statusBarWarningForeground`、`errorLens.statusBarInfoForeground`、`errorLens.statusBarHintForeground`。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensstatusbarcolorsenabled)",
+    "Pick what to show in Status Bar: closest message or only message for the active line.": "选择在状态栏中显示什么：最近的消息，或仅当前行的消息。",
+    "Command that executes on click for Status Bar.": "在状态栏中单击时执行的命令。",
+    "Template for status bar message. Whitespace between items is important.\n\nList of variables:\n\n- `$message` - diagnostic message text\n\n- `$count` - Number of diagnostics on the line\n\n- `$severity` - Severity prefix taken from `#errorLens.severityText#`\n\n- `$source` - Source of diagnostic e.g. \"eslint\"\n\n- `$code` - Code of the diagnostic": "状态栏消息的模板。各项之间的空白很重要。\n\n变量列表：\n\n- `$message` - 诊断消息文本\n\n- `$count` - 该行上的诊断数量\n\n- `$severity` - 来自 `#errorLens.severityText#` 的严重性前缀\n\n- `$source` - 诊断来源，例如 \"eslint\"\n\n- `$code` - 诊断代码",
+    "The RegExp pattern against which to match diagnostic messages": "用于匹配诊断消息的正则表达式模式",
+    "The entire replacement for messages matching matcher. Can reference match groups like $0 (entire expression), $1 (first capture group), etc.": "匹配 matcher 的消息的完整替换文本。可以引用匹配组，如 $0（整个表达式）、$1（第一个捕获组）等。",
+    "Specify message to transform. E.g. if this is configured to [{ matcher: 'foo (.*)', message: 'just $1' }], the message 'foo bar' would be displayed as 'just bar'. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensreplace)": "指定要转换的消息。例如，如果配置为 [{ matcher: 'foo (.*)', message: 'just $1' }]，则消息 'foo bar' 会显示为 'just bar'。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensreplace)",
+    "Match with problem's message (case-insensitive).": "与问题消息匹配（不区分大小写）。",
+    "Match with problem's message using Regular Expressions.": "使用正则表达式匹配问题消息。",
+    "Match with problem's source, e.g.: `eslint`, `ts`, ...": "匹配问题来源，例如：`eslint`、`ts` ...",
+    "Match with problem's code, e.g.: `@typescript-eslint/semi`, `6133`, ...": "匹配问题代码，例如：`@typescript-eslint/semi`、`6133` ...",
+    "Change problem's severity (can affect which decoration is rendered).": "更改问题的严重性（可能影响渲染哪种装饰）。",
+    "Change decoration properties.": "更改装饰属性。",
+    "Only works for Light color themes.": "仅对浅色主题有效。",
+    "Change the properties of the inline message.": "更改内联消息的属性。",
+    "Only works for Dark color themes.": "仅对深色主题有效。",
+    "Change severity or editor decoration for specific problems. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenstransmute)": "针对特定问题更改严重性或编辑器装饰。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenstransmute)",
+    "Exclude diagnostics by message. Excludes when the diagnostic message contains the excluding string (case-insensitive). Can use Regular Expressions (use object instead of a string).": "按消息排除诊断。当诊断消息包含排除字符串时排除（不区分大小写）。可以使用正则表达式（用对象代替字符串）。",
+    "Specify `source` or `source(code)` pair to exclude. Examples: \n\n```json\n[\n\t\"eslint\",// exclude all problems from eslint linter\n\t\"eslint(padded-blocks)\",// exclude padded-blocks rule from eslint linter\n\t\"Pylance(reportUndefinedVariable)\",// exclude reportUndefinedVariable rule from Pylance linter\n]\n```": "指定要排除的 `source` 或 `source(code)` 对。示例：\n\n```json\n[\n\t\"eslint\",// 排除 eslint linter 的所有问题\n\t\"eslint(padded-blocks)\",// 排除 eslint linter 的 padded-blocks 规则\n\t\"Pylance(reportUndefinedVariable)\",// 排除 Pylance linter 的 reportUndefinedVariable 规则\n]\n```",
+    "Exclude files by using [glob](https://code.visualstudio.com/docs/editor/glob-patterns) pattern. Example `[\"**/*.{ts,js}\"]`": "使用 [glob](https://code.visualstudio.com/docs/editor/glob-patterns) 模式排除文件。示例 `[\"**/*.{ts,js}\"]`",
+    "Exclude workspaces by path.": "按路径排除工作区。",
+    "Used for `errorLens.disableLine` command that adds a comment disabling linter rule for a line.\nTo force comment on the same line - add `SAME_LINE` to the message: `\"eslint\": \"// eslint-disable-line $code SAME_LINE\"`": "用于 `errorLens.disableLine` 命令，该命令会添加注释来禁用某行的 linter 规则。\n要强制将注释放在同一行，请在消息中添加 `SAME_LINE`：`\"eslint\": \"// eslint-disable-line $code SAME_LINE\"`",
+    "Specify where to search for linter rule definitions by diagnostic source ([glob](https://code.visualstudio.com/docs/editor/glob-patterns) for local linter files). `node_modules` folder is excluded.": "指定按诊断来源搜索 linter 规则定义的位置（本地 linter 文件的 [glob](https://code.visualstudio.com/docs/editor/glob-patterns)）。`node_modules` 文件夹会被排除。",
+    "Pick query to open in default browser when searching for problem with `errorLens.searchForProblem` command.": "当使用 `errorLens.searchForProblem` 命令搜索问题时，选择要在默认浏览器中打开的查询。",
+    "Which problem to select (closest / active line) when executing `errorLens.selectProblem` command.": "执行 `errorLens.selectProblem` 命令时选择哪个问题（最近的 / 当前行）。",
+    "Specify color of decorations for when the light color theme is active.": "指定浅色主题处于活动状态时的装饰颜色。",
+    "Absolute path to error gutter icon for light themes.": "浅色主题下错误装订线图标的绝对路径。",
+    "Absolute path to warning gutter icon for light themes.": "浅色主题下警告装订线图标的绝对路径。",
+    "Absolute path to info gutter icon for light themes.": "浅色主题下信息装订线图标的绝对路径。",
+    "Absolute path to hint gutter icon for light themes.": "浅色主题下提示装订线图标的绝对路径。",
+    "Error color of simple gutter icons (shapes and letters) for light themes.": "浅色主题下简单装订线图标（形状和字母）的错误颜色。",
+    "Warning color of simple gutter icons (shapes and letters) for light themes.": "浅色主题下简单装订线图标（形状和字母）的警告颜色。",
+    "Info color of simple gutter icons (shapes and letters) for light themes.": "浅色主题下简单装订线图标（形状和字母）的信息颜色。",
+    "Hint color of simple gutter icons (shapes and letters) for light themes.": "浅色主题下简单装订线图标（形状和字母）的提示颜色。",
+    "Delay (ms) before showing problem decorations (**0** to disable). Minimum delay of **500** is enforced by the extension. `#errorLens.delayMode#` controls how to handle the delay.": "显示问题装饰前的延迟（毫秒）（**0** 表示禁用）。扩展强制执行最小延迟 **500**。`#errorLens.delayMode#` 控制如何处理延迟。",
+    "Pick which version of the delay to use.": "选择使用哪种延迟版本。",
+    "When enabled - updates decorations only on document save (manual).": "启用时，仅在保存文档（手动保存）时更新装饰。",
+    "Time period (ms) that used for showing decorations after the document save (manual, not auto save).": "文档保存（手动保存，而非自动保存）后显示装饰的时间段（毫秒）。",
+    "When `#errorLens.onSave#` enabled - extension still draws decorations when active/visible editors change.": "启用 `#errorLens.onSave#` 时，当活动/可见编辑器变化时扩展仍会绘制装饰。",
+    "Enable decorations when viewing a diff view in the editor (e.g. Git diff). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensenableondiffview)": "在编辑器中查看差异视图（如 Git diff）时启用装饰。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensenableondiffview)",
+    "Highlight only portion of the problems. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfollowcursor)": "仅高亮部分问题。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfollowcursor)",
+    "Augments `#errorLens.followCursor#`.\nAdds number of lines to top and bottom when `#errorLens.followCursor#` is set to `activeLine`.\n Adds number of closest problems when `#errorLens.followCursor#` is `closestProblem` [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfollowcursormore)": "增强 `#errorLens.followCursor#`。\n当 `#errorLens.followCursor#` 设为 `activeLine` 时，在顶部和底部增加相应行数。\n当 `#errorLens.followCursor#` 为 `closestProblem` 时，增加相应数量的最近问题 [演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensfollowcursormore)",
+    "When enabled - shows gutter icons (In place of the debug breakpoint icon). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonsenabled)": "启用时，显示装订线图标（代替调试断点图标）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonsenabled)",
+    "When enabled and `#errorLens.followCursor#` setting is not `allLines`, then gutter icons would be rendered for all problems. But line decorations (background, message) only for active line. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonsfollowcursoroverride)": "启用且 `#errorLens.followCursor#` 设置不是 `allLines` 时，所有问题都会渲染装订线图标，但行装饰（背景、消息）仅对当前行渲染。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonsfollowcursoroverride)",
+    "Change gutter icon size. Examples: `auto`, `contain`, `cover`, `50%`, `150%` ([CSS units](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size)). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonsize)": "更改装订线图标大小。示例：`auto`、`contain`、`cover`、`50%`、`150%`（[CSS 单位](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size)）。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonsize)",
+    "Change gutter icon style. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonset)": "更改装订线图标样式。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensguttericonset)",
+    "Pick emoji symbol for gutter icon when `#errorLens.gutterIconSet#` is `emoji`. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensgutteremoji)": "当 `#errorLens.gutterIconSet#` 为 `emoji` 时，为装订线图标选择 emoji 符号。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensgutteremoji)",
+    "Absolute path to error gutter icon. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)": "错误装订线图标的绝对路径。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)",
+    "Absolute path to warning gutter icon. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)": "警告装订线图标的绝对路径。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)",
+    "Absolute path to info gutter icon. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)": "信息装订线图标的绝对路径。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)",
+    "Absolute path to hint gutter icon. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)": "提示装订线图标的绝对路径。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericonpath)",
+    "Error color of simple gutter icons (shapes and letters). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)": "简单装订线图标（形状和字母）的错误颜色。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)",
+    "Warning color of simple gutter icons (shapes and letters). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)": "简单装订线图标（形状和字母）的警告颜色。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)",
+    "Info color of simple gutter icons (shapes and letters). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)": "简单装订线图标（形状和字母）的信息颜色。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)",
+    "Hint color of simple gutter icons (shapes and letters). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)": "简单装订线图标（形状和字母）的提示颜色。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenserrorguttericoncolor)",
+    "When enabled - replaces line breaks in inline diagnostic message with whitespaces.": "启用时，将内联诊断消息中的换行替换为空白字符。",
+    "Symbol to replace linebreaks. Requires enabling `#errorLens.removeLinebreaks#`.": "用于替换换行的符号。需要启用 `#errorLens.removeLinebreaks#`。",
+    "When enabled - prevents showing horizontal scrollbar in editor (caused by inline decorations). Also prevents mouse hover at inline message. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensscrollbarhackenabled)": "启用时，防止编辑器中显示水平滚动条（由内联装饰引起）。同时阻止鼠标悬停在内联消息上。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensscrollbarhackenabled)",
+    "Advanced decoration tweaking. Possible keys: `errorRange`, `warningRange`, `infoRange`, `hintRange`, `errorMessage`, `warningMessage`, `infoMessage`, `hintMessage`.\n\n Possible properties: `backgroundColor`, `color`, `outline`, `border`, ... [api](https://code.visualstudio.com/api/references/vscode-api#ThemableDecorationAttachmentRenderOptions). [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensdecorations)": "高级装饰微调。可能的键：`errorRange`、`warningRange`、`infoRange`、`hintRange`、`errorMessage`、`warningMessage`、`infoMessage`、`hintMessage`。\n\n 可能的属性：`backgroundColor`、`color`、`outline`、`border` ... [API](https://code.visualstudio.com/api/references/vscode-api#ThemableDecorationAttachmentRenderOptions)。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlensdecorations)",
+    "☑️ Key exists.": "☑️ 键存在。",
+    "Controls whether to run on untitled (unsaved) files.": "控制是否在未命名（未保存）的文件上运行。",
+    "Controls whether to run on dirty (modified unsaved) files.": "控制是否在已修改但未保存的文件上运行。",
+    "Controls whether to show the Error Lens as a Code Lens above the code. [demo](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenscodelensenabled)": "控制是否在代码上方将 Error Lens 显示为 Code Lens。[演示](https://github.com/usernamehw/vscode-error-lens/blob/master/docs/docs.md#errorlenscodelensenabled)",
+    "Enforce minimum and maximum length of code lens messages.": "强制 Code Lens 消息的最小和最大长度。",
+    "Template used for all messages appearing in the `#errorLens.codeLensEnabled#`. Whitespace between items is important.\n\nList of variables:\n\n- `$message` - diagnostic message text\n\n- `$count` - Number of diagnostics on the line\n\n- `$severity` - Severity prefix taken from `#errorLens.severityText#`\n\n- `$source` - Source of diagnostic e.g. \"eslint\"\n\n- `$code` - Code of the diagnostic": "出现在 `#errorLens.codeLensEnabled#` 中的所有消息使用的模板。各项之间的空白很重要。\n\n变量列表：\n\n- `$message` - 诊断消息文本\n\n- `$count` - 该行上的诊断数量\n\n- `$severity` - 来自 `#errorLens.severityText#` 的严重性前缀\n\n- `$source` - 诊断来源，例如 \"eslint\"\n\n- `$code` - 诊断代码",
+    "Controls what do on clicking the `#errorLens.codeLensEnabled#`.": "控制单击 `#errorLens.codeLensEnabled#` 时的行为。",
+    "Experimental / temporary settings.": "实验性/临时设置。",
+    "Background color of the entire line containing error.": "包含错误的整行背景颜色。",
+    "Background color of the error message.": "错误消息的背景颜色。",
+    "Background color of the error range (when errorLens.problemRangeDecorationEnabled setting enabled).": "错误范围的背景颜色（启用 errorLens.problemRangeDecorationEnabled 设置时）。",
+    "Background color of the entire line containing error (Only in light themes).": "包含错误的整行背景颜色（仅浅色主题）。",
+    "Text color used to highlight lines containing errors.": "用于高亮包含错误的行的文本颜色。",
+    "Text color used to highlight lines containing errors (Only in light themes).": "用于高亮包含错误的行的文本颜色（仅浅色主题）。",
+    "Background color used to highlight lines containing warnings.": "用于高亮包含警告的行的背景颜色。",
+    "Background color of the warning message.": "警告消息的背景颜色。",
+    "Background color of the warning range (when errorLens.problemRangeDecorationEnabled setting enabled).": "警告范围的背景颜色（启用 errorLens.problemRangeDecorationEnabled 设置时）。",
+    "Background color used to highlight lines containing warnings (Only in light themes).": "用于高亮包含警告的行的背景颜色（仅浅色主题）。",
+    "Text color used to highlight lines containing warnings.": "用于高亮包含警告的行的文本颜色。",
+    "Text color used to highlight lines containing warnings (Only in light themes).": "用于高亮包含警告的行的文本颜色（仅浅色主题）。",
+    "Background color used to highlight lines containing info.": "用于高亮包含信息的行的背景颜色。",
+    "Background color of the info message.": "信息消息的背景颜色。",
+    "Background color of the info range (when errorLens.problemRangeDecorationEnabled setting enabled).": "信息范围的背景颜色（启用 errorLens.problemRangeDecorationEnabled 设置时）。",
+    "Background color used to highlight lines containing info (Only in light themes).": "用于高亮包含信息的行的背景颜色（仅浅色主题）。",
+    "Text color used to highlight lines containing info.": "用于高亮包含信息的行的文本颜色。",
+    "Text color used to highlight lines containing info (Only in light themes).": "用于高亮包含信息的行的文本颜色（仅浅色主题）。",
+    "Background color used to highlight lines containing hints.": "用于高亮包含提示的行的背景颜色。",
+    "Background color of the hint message.": "提示消息的背景颜色。",
+    "Background color of the hint range (when errorLens.problemRangeDecorationEnabled setting enabled).": "提示范围的背景颜色（启用 errorLens.problemRangeDecorationEnabled 设置时）。",
+    "Background color used to highlight lines containing hints (Only in light themes).": "用于高亮包含提示的行的背景颜色（仅浅色主题）。",
+    "Text color used to highlight lines containing hints.": "用于高亮包含提示的行的文本颜色。",
+    "Text color used to highlight lines containing hints (Only in light themes).": "用于高亮包含提示的行的文本颜色（仅浅色主题）。",
+    "Status bar icon item error color. Foreground is used when the `errorLens.statusBarIconsUseBackground` setting is disabled.": "状态栏图标项的错误颜色。当 `errorLens.statusBarIconsUseBackground` 设置禁用时使用前景色。",
+    "Status bar item error color.": "状态栏项错误颜色。",
+    "Status bar item warning color.": "状态栏项警告颜色。",
+    "Status bar item info color.": "状态栏项信息颜色。",
+    "Status bar item hint color.": "状态栏项提示颜色。",
+    "Improve highlighting of errors, warnings and other language diagnostics.": "改进错误、警告和其他语言诊断的高亮显示。",
+    "The entire line is highlighted.": "整行会被高亮显示。",
+    "Inline message is highlighted.": "内联消息会被高亮显示。",
+    "Message is not highlighted (only has foreground colors).": "消息不会被高亮显示（仅有前景色）。"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "\"No active Text Editor.\"",
+          "replace": "\"没有活动的文本编辑器。\"",
+          "count": 2
+        },
+        {
+          "find": "\"There's no problem at the active line.\"",
+          "replace": "\"当前行没有发现问题。\"",
+          "count": 2
+        },
+        {
+          "find": "'Diagnostic has no \"source\".'",
+          "replace": "'诊断没有 \"来源\" 信息。'",
+          "count": 3
+        },
+        {
+          "find": "'Diagnostic has no \"code\".'",
+          "replace": "'诊断没有 \"代码\" 信息。'",
+          "count": 2
+        },
+        {
+          "find": "\"Show Settings\"",
+          "replace": "\"显示设置\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open Setting\"",
+          "replace": "\"打开设置\"",
+          "count": 4
+        },
+        {
+          "find": "\"Open Settings UI\"",
+          "replace": "\"打开设置界面\"",
+          "count": 1
+        },
+        {
+          "find": "\"Search\"",
+          "replace": "\"搜索\"",
+          "count": 1
+        },
+        {
+          "find": "'Missing \"regex\" property'",
+          "replace": "'缺少 \"regex\" 属性'",
+          "count": 1
+        },
+        {
+          "find": "\"Pick workspace folder to include/exclude:\"",
+          "replace": "\"选择要包含/排除的工作区文件夹：\"",
+          "count": 1
+        },
+        {
+          "find": "\"No opened/picked workspace folder.\"",
+          "replace": "\"没有已打开/选择的工作区文件夹。\"",
+          "count": 1
+        },
+        {
+          "find": "`\"${o}\" is found in multiple files:`",
+          "replace": "`\"${o}\" 在多个文件中找到：`",
+          "count": 1
+        },
+        {
+          "find": "`${e}: Exclude by message:`",
+          "replace": "`${e}：按消息排除：`",
+          "count": 1
+        },
+        {
+          "find": "`\"${t}\" - Added to \"errorLens.excludeWorkspaces\" (now ignored)`",
+          "replace": "`\"${t}\" - 已添加到 \"errorLens.excludeWorkspaces\"（现已忽略）`",
+          "count": 1
+        },
+        {
+          "find": "`\"${t}\" - Removed from \"errorLens.excludeWorkspaces\"`",
+          "replace": "`\"${t}\" - 已从 \"errorLens.excludeWorkspaces\" 移除`",
+          "count": 1
+        },
+        {
+          "find": "`Excluded problem by source+code: \"${e}\"`",
+          "replace": "`已排除问题（来源 + 代码）：\"${e}\"`",
+          "count": 1
+        },
+        {
+          "find": "`Excluded problem by message: \"${e}\"`",
+          "replace": "`已排除问题（消息）：\"${e}\"`",
+          "count": 1
+        },
+        {
+          "find": "`Comment not specified for source \"${e}\"`",
+          "replace": "`未为来源 \"${e}\" 指定注释`",
+          "count": 1
+        },
+        {
+          "find": "`No linter files specified for source: \"${t}\".`",
+          "replace": "`未为来源 \"${t}\" 指定 linter 文件。`",
+          "count": 1
+        },
+        {
+          "find": "`No linter files found that match any of the globs: ${JSON.stringify(l)}.`",
+          "replace": "`未找到匹配任何 glob 的 linter 文件：${JSON.stringify(l)}。`",
+          "count": 1
+        },
+        {
+          "find": "`No linter file with \"${o}\" found.`",
+          "replace": "`未找到包含 \"${o}\" 的 linter 文件。`",
+          "count": 1
+        },
+        {
+          "find": "`Counldn't find workspace folder for \"${e.document.uri.toString()}\".`",
+          "replace": "`找不到 \"${e.document.uri.toString()}\" 的工作区文件夹。`",
+          "count": 1
+        },
+        {
+          "find": "\"Error Lens: Error icon\"",
+          "replace": "\"Error Lens：错误图标\"",
+          "count": 1
+        },
+        {
+          "find": "\"Error Lens: Warning icon\"",
+          "replace": "\"Error Lens：警告图标\"",
+          "count": 1
+        },
+        {
+          "find": "\"Error Lens: Message\"",
+          "replace": "\"Error Lens：消息\"",
+          "count": 1
+        },
+        {
+          "find": "\"🟩 Copied 🟩\"",
+          "replace": "\"🟩 已复制 🟩\"",
+          "count": 2
+        },
+        {
+          "find": "`Error Lens: inline messages limited to visible lines (${o} lines with problems > errorLens.maxInlineMessages)`",
+          "replace": "`Error Lens：内联消息仅限可见行（有问题的行数 ${o} 大于 errorLens.maxInlineMessages）`",
+          "count": 1
+        },
+        {
+          "find": "\"caret moved to another line\"",
+          "replace": "\"光标已移到另一行\"",
+          "count": 1
+        },
+        {
+          "find": "\"<No source>\"",
+          "replace": "\"<无来源>\"",
+          "count": 2
+        },
+        {
+          "find": "\"<No code>\"",
+          "replace": "\"<无代码>\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(clippy) Copy code\"",
+          "replace": "\"$(clippy) 复制代码\"",
+          "count": 1
+        },
+        {
+          "find": "\"Copy problem code into the clipboard.\"",
+          "replace": "\"将问题代码复制到剪贴板。\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(clippy) Copy message\"",
+          "replace": "\"$(clippy) 复制消息\"",
+          "count": 1
+        },
+        {
+          "find": "\"Copy problem message into the clipboard.\"",
+          "replace": "\"将问题消息复制到剪贴板。\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(exclude) Exclude\"",
+          "replace": "\"$(exclude) 排除\"",
+          "count": 1
+        },
+        {
+          "find": "\"Exclude problem from Error Lens by source/code\"",
+          "replace": "\"按来源/代码从 Error Lens 排除问题\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(file) Definition\"",
+          "replace": "\"$(file) 定义\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open diagnostic definition (linter file).\"",
+          "replace": "\"打开诊断定义（linter 文件）。\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(search) Search\"",
+          "replace": "\"$(search) 搜索\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open problem in default browser (controlled by `errorLens.searchForProblemQuery` setting).\"",
+          "replace": "\"在默认浏览器中打开问题（由 `errorLens.searchForProblemQuery` 设置控制）。\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(arrow-circle-up) Disable line\"",
+          "replace": "\"$(arrow-circle-up) 禁用此行\"",
+          "count": 1
+        },
+        {
+          "find": "\"Add comment to disable linter rule for this line.\"",
+          "replace": "\"添加注释以禁用此行的 linter 规则。\"",
+          "count": 1
+        },
+        {
+          "find": "\"$(book) Docs\"",
+          "replace": "\"$(book) 文档\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open diagnostic code or search it in default browser.\"",
+          "replace": "\"打开诊断代码或在默认浏览器中搜索。\"",
+          "count": 1
+        },
+        {
+          "find": "`Unknown severity ${String(e)}`",
+          "replace": "`未知严重性 ${String(e)}`",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

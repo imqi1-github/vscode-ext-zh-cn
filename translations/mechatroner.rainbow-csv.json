@@ -1,0 +1,365 @@
+{
+  "id": "mechatroner.rainbow-csv",
+  "displayName": "Rainbow CSV",
+  "testedVersion": "3.24.2",
+  "notes": "Rainbow CSV 无 l10n / package.nls；清单显示字段用 manifestTexts，运行期通知/进度/输入框提示/状态栏按钮 tooltip 与面板标题用精确片段替换 extension.js。",
+  "manifestTexts": {
+    "Highlight CSV and TSV files, Run SQL-like queries": "高亮 CSV 和 TSV 文件，运行类 SQL 查询",
+    "Color for column tracking one.": "列跟踪 1 的颜色。",
+    "Color for column tracking two.": "列跟踪 2 的颜色。",
+    "Color for column tracking three.": "列跟踪 3 的颜色。",
+    "Rainbow CSV": "Rainbow CSV",
+    "Enable sticky header line at the top.": "在顶部启用固定表头行。",
+    "Enable automatic content based separator autodetection.": "启用基于内容的自动分隔符检测。",
+    "Enable automatic content-based separator autodetection for the specified list of separators (multicharacter separators are supported).": "为指定的分隔符列表启用基于内容的自动分隔符检测（支持多字符分隔符）。",
+    "Separator": "分隔符",
+    "Minimum number of non-comment lines in file for content-based autodetection.": "基于内容自动检测所需的最小非注释行数。",
+    "Highlight rows with alternate background colors by default.": "默认使用交替背景色高亮行。",
+    "Disabled. Align only when \"VirtualAlign\" command is executed": "禁用。仅在执行 \"VirtualAlign\" 命令时对齐",
+    "Align when \"Align\" Status Bar button is clicked": "当点击 \"Align\" 状态栏按钮时对齐",
+    "Automatically align all files": "自动对齐所有文件",
+    "Virtual alignment based on VSCode inlay hints that doesn't change underlying file content.": "基于 VS Code 内联提示的虚拟对齐，不改变底层文件内容。",
+    "Middle dot": "中点",
+    "Whitespace": "空白",
+    "Virtual alignment character.": "虚拟对齐字符。",
+    "Show vertical grid in virtual alignment mode.": "在虚拟对齐模式下显示垂直网格。",
+    "Enable column-info tooltip on hover.": "悬停时启用列信息工具提示。",
+    "Show column names in tooltip.": "在工具提示中显示列名。",
+    "Keyboard input text cursor: show info about the cursor CSV column in the status bar.": "键盘输入文本光标：在状态栏中显示光标所在 CSV 列的信息。",
+    "If enabled treat double width unicode chars e.g. Chinese or Japanese chars as double wide when aligning.": "启用后，对齐时将双宽 Unicode 字符（例如中文或日文字符）视为双宽。",
+    "Automatically run linter for every CSV file.": "为每个 CSV 文件自动运行 linter。",
+    "CSV Lint: detect leading and trailing whitespaces in fields and show warning.": "CSV Lint：检测字段中的前导和尾随空白并显示警告。",
+    "Comment lines prefix, e.g. \"#\". Set to empty string to disable.": "注释行前缀，例如 \"#\"。设为空字符串可禁用。",
+    "Output directory for RBQL result sets, can be `TMP`, `INPUT` or a custom absolute path. `TMP` - output in system tmp dir(default), `INPUT` - output in the same dir as input file, otherwise use provided path as the output directory e.g. `/path/to/custom/dir`.": "RBQL 结果集的输出目录，可以是 `TMP`、`INPUT` 或自定义绝对路径。`TMP` - 输出到系统临时目录（默认），`INPUT` - 输出到与输入文件相同的目录，否则将提供的路径用作输出目录，例如 `/path/to/custom/dir`。",
+    "RBQL treats the first line as header by default.": "RBQL 默认将第一行视为表头。",
+    "RBQL strips (trims) leading and trailing spaces from each field as a preprocessig step.": "RBQL 作为预处理步骤，从每个字段中去除（裁剪）前导和尾随空格。",
+    "Enable \"Preview CSV head\" option in File Explorer context menu for all files.": "为所有文件在文件资源管理器上下文菜单中启用 \"Preview CSV head\" 选项。",
+    "Enable \"Preview CSV tail\" option in File Explorer context menu for all files.": "为所有文件在文件资源管理器上下文菜单中启用 \"Preview CSV tail\" 选项。",
+    "Dev Mode: Enable Debug Logging. Run command [Developer: Show Logs...] -> [rainbow_csv_debug_channel] to see the output.": "开发模式：启用调试日志。运行命令 [Developer: Show Logs...] -> [rainbow_csv_debug_channel] 查看输出。",
+    "CSV Lint": "CSV Lint",
+    "Set virtual header": "设置虚拟表头",
+    "Set header line": "设置表头行",
+    "Set selection as comment prefix": "将选区设为注释前缀",
+    "RBQL Query": "RBQL 查询",
+    "Set join table name for RBQL": "设置 RBQL 的联表名称",
+    "Column edit - Before": "列编辑 - 前",
+    "Column edit - After": "列编辑 - 后",
+    "Column edit - Selection": "列编辑 - 选区",
+    "Set rainbow separator": "设置彩虹分隔符",
+    "Toggle Column Tracking": "切换列跟踪",
+    "Copy for Excel / Sheets export": "复制为 Excel / Sheets 导出格式",
+    "Copy in Markdown table format": "复制为 Markdown 表格格式",
+    "Disable Rainbow CSV": "禁用 Rainbow CSV",
+    "Re-enable Rainbow CSV": "重新启用 Rainbow CSV",
+    "Toggle Alternating Row Background": "切换交替行背景",
+    "Align CSV Columns with whitespaces": "用空白对齐 CSV 列",
+    "Shrink CSV table - trim whitespaces": "收缩 CSV 表格 - 裁剪空白",
+    "Virtual Align CSV Columns": "虚拟对齐 CSV 列",
+    "Undo Virtual Align": "撤销虚拟对齐",
+    "CopyBack": "复制返回",
+    "Preview big CSV: head": "预览大 CSV：头部",
+    "Preview big CSV: tail": "预览大 CSV：尾部",
+    "Go to column": "转到列"
+  },
+  "files": {
+    "extension.js": {
+      "edits": [
+        {
+          "find": "'Choose CSV Dialect'",
+          "replace": "'选择 CSV 方言'"
+        },
+        {
+          "find": "'Choose Separator...'",
+          "replace": "'选择分隔符…'"
+        },
+        {
+          "find": "'Click to choose Dynamic CSV separator'",
+          "replace": "'点击选择动态 CSV 分隔符'"
+        },
+        {
+          "find": "'Shrink'",
+          "replace": "'收缩'",
+          "count": 2
+        },
+        {
+          "find": "'Align'",
+          "replace": "'对齐'",
+          "count": 2
+        },
+        {
+          "find": "'Query'",
+          "replace": "'查询'"
+        },
+        {
+          "find": "'Copy Back'",
+          "replace": "'复制返回'"
+        },
+        {
+          "find": "`Copy to parent table: ${parent_basename}`",
+          "replace": "`复制到父表：${parent_basename}`"
+        },
+        {
+          "find": "'Click to remove virtual alignment from this file'",
+          "replace": "'点击移除此文件的虚拟对齐'"
+        },
+        {
+          "find": "'Click to virtually align'",
+          "replace": "'点击进行虚拟对齐'"
+        },
+        {
+          "find": "'Click to shrink table - trim whitespaces from fields'",
+          "replace": "'点击收缩表格 - 裁剪字段中的空白'"
+        },
+        {
+          "find": "'Click to align table with extra whitespaces'",
+          "replace": "'点击用额外空白对齐表格'"
+        },
+        {
+          "find": "'Click to run SQL-like RBQL query'",
+          "replace": "'点击运行类 SQL 的 RBQL 查询'"
+        },
+        {
+          "find": "'Unable to track comments'",
+          "replace": "'无法跟踪注释'"
+        },
+        {
+          "find": "`Unable to track more than ${trackings.num_tracked()} columns`",
+          "replace": "`最多只能跟踪 ${trackings.num_tracked()} 列`"
+        },
+        {
+          "find": "'Invalid file'",
+          "replace": "'文件无效'"
+        },
+        {
+          "find": "'Unable to preview file'",
+          "replace": "'无法预览文件'",
+          "count": 2
+        },
+        {
+          "find": "'Rainbow CSV: The file is not big enough, showing the full file instead. Use this preview for files larger than 1MB'",
+          "replace": "'Rainbow CSV：文件不够大，将显示完整文件。此预览适用于大于 1MB 的文件'"
+        },
+        {
+          "find": "\"Alternating row background highlighting is currently unavailable for CSVs with multiline records\"",
+          "replace": "\"对于包含多行记录的 CSV，目前无法使用交替行背景高亮\""
+        },
+        {
+          "find": "'No trailing whitespaces found, skipping'",
+          "replace": "'未发现行尾空白，跳过'"
+        },
+        {
+          "find": "'Success: You can now Paste (Ctrl+V) into Sheets'",
+          "replace": "'成功：现在可以粘贴（Ctrl+V）到 Sheets'"
+        },
+        {
+          "find": "'Success: You can now Paste the fragment (Ctrl+V) in makdown format'",
+          "replace": "'成功：现在可以按 Markdown 格式粘贴片段（Ctrl+V）'"
+        },
+        {
+          "find": "'Shrinking columns'",
+          "replace": "'正在收缩列'"
+        },
+        {
+          "find": "'Calculating column statistics'",
+          "replace": "'正在计算列统计信息'"
+        },
+        {
+          "find": "'Preparing final alignment'",
+          "replace": "'正在准备最终对齐'"
+        },
+        {
+          "find": "'Aligning columns'",
+          "replace": "'正在对齐列'"
+        },
+        {
+          "find": "'sampling lines'",
+          "replace": "'正在抽样行'"
+        },
+        {
+          "find": "'converting to tsv'",
+          "replace": "'正在转换为 TSV'"
+        },
+        {
+          "find": "'aligning columns'",
+          "replace": "'正在对齐列'"
+        },
+        {
+          "find": "\"Input table name to use in RBQL JOIN expressions instead of table path\"",
+          "replace": "\"输入要在 RBQL JOIN 表达式中代替表路径使用的表名\""
+        },
+        {
+          "find": "'Enter column number (1-based)'",
+          "replace": "'输入列号（从 1 开始）'"
+        },
+        {
+          "find": "'Please enter a positive number'",
+          "replace": "'请输入正数'"
+        },
+        {
+          "find": "'Unable to set header line: no separator specified'",
+          "replace": "'无法设置表头行：未指定分隔符'"
+        },
+        {
+          "find": "'Unable to set header line for non-file documents'",
+          "replace": "'无法为非文件文档设置表头行'"
+        },
+        {
+          "find": "'Unable to set virtual header: no separator specified'",
+          "replace": "'无法设置虚拟表头：未指定分隔符'"
+        },
+        {
+          "find": "'Unable to edit column names for non-file documents'",
+          "replace": "'无法为非文件文档编辑列名'"
+        },
+        {
+          "find": "'Unable to enter column edit mode: make sure that no text is selected and only one cursor is active'",
+          "replace": "'无法进入列编辑模式：请确保未选中任何文本且只有一个活动光标'"
+        },
+        {
+          "find": "'Multicursor column edit works only for files smaller than 10000 lines.'",
+          "replace": "'多光标列编辑仅适用于小于 10000 行的文件。'"
+        },
+        {
+          "find": "'Unable to use this document as join table'",
+          "replace": "'无法将此文档用作连接表'"
+        },
+        {
+          "find": "\"Unable to re-enable rainbow highlighting automatically, select filetype manually or select a new separator with cursor.\"",
+          "replace": "\"无法自动重新启用彩虹高亮，请手动选择文件类型或使用光标选择新分隔符。\""
+        },
+        {
+          "find": "\"Unable to restore original language\"",
+          "replace": "\"无法恢复原始语言\""
+        },
+        {
+          "find": "\"Selection is empty\"",
+          "replace": "\"选区为空\""
+        },
+        {
+          "find": "'This command is currently unavailable in web mode.'",
+          "replace": "'此命令在 Web 模式下不可用。'",
+          "count": 3
+        },
+        {
+          "find": "\"Selected policy can only be used with whitespace separator\"",
+          "replace": "\"所选策略只能与空白分隔符一起使用\""
+        },
+        {
+          "find": "\"Double quote separator in incompatible with double quote escape policy\"",
+          "replace": "\"双引号分隔符与双引号转义策略不兼容\""
+        },
+        {
+          "find": "\"Separator is empty\"",
+          "replace": "\"分隔符为空\""
+        },
+        {
+          "find": "\"Selected policy is empty or not supported\"",
+          "replace": "\"所选策略为空或不受支持\""
+        },
+        {
+          "find": "'Unable to parse JSON report'",
+          "replace": "'无法解析 JSON 报告'"
+        },
+        {
+          "find": "'Unable to open RBQL result document'",
+          "replace": "'无法打开 RBQL 结果文档'",
+          "count": 2
+        },
+        {
+          "find": "'UDFs are currently not supported in web version'",
+          "replace": "'Web 版本目前不支持 UDF'"
+        },
+        {
+          "find": "\"Unable to run RBQL: file has unsaved changes\"",
+          "replace": "\"无法运行 RBQL：文件有未保存的更改\""
+        },
+        {
+          "find": "\"Unable to run RBQL for this file\"",
+          "replace": "\"无法对此文件运行 RBQL\""
+        },
+        {
+          "find": "'Python backend for RBQL is not supported in web version, please use JavaScript backend.'",
+          "replace": "'Web 版本不支持 RBQL 的 Python 后端，请使用 JavaScript 后端。'"
+        },
+        {
+          "find": "'Input error'",
+          "replace": "'输入错误'",
+          "count": 2
+        },
+        {
+          "find": "'RBQL Console'",
+          "replace": "'RBQL 控制台'"
+        },
+        {
+          "find": "'RBQL warning: '",
+          "replace": "'RBQL 警告：'"
+        },
+        {
+          "find": "'Unable to copy: Something went wrong'",
+          "replace": "'无法复制：出现错误'"
+        },
+        {
+          "find": "'Unable to copy fragment with multiline fields'",
+          "replace": "'无法复制包含多行字段的片段'",
+          "count": 2
+        },
+        {
+          "find": "'Unable to copy fragment containing tabs inside some of the fields because it will interfere with the resulting table structure'",
+          "replace": "'无法复制某些字段内含制表符的片段，因为这会破坏结果表格结构'"
+        },
+        {
+          "find": "'Unable to copy fragment with variable number of fields in records'",
+          "replace": "'无法复制各记录字段数不定的片段'"
+        },
+        {
+          "find": "'Unable to copy fragment as a markdown table - must have at least 2 records: header and a data row'",
+          "replace": "'无法将片段复制为 Markdown 表格 - 至少需要 2 条记录：表头行和一条数据行'"
+        },
+        {
+          "find": "'Go to column is only available for CSV files'",
+          "replace": "'“转到列”仅适用于 CSV 文件'"
+        },
+        {
+          "find": "'Unable to determine dialect for this file'",
+          "replace": "'无法确定此文件的方言'"
+        },
+        {
+          "find": "'Cannot go to column: cursor is on a comment line'",
+          "replace": "'无法转到列：光标位于注释行'"
+        },
+        {
+          "find": "'Unable to parse the current record'",
+          "replace": "'无法解析当前记录'"
+        },
+        {
+          "find": "'Unable to locate the target column'",
+          "replace": "'无法定位目标列'"
+        },
+        {
+          "find": "`Column ${target_column + 1} does not exist. This record has ${num_columns} column(s).`",
+          "replace": "`列 ${target_column + 1} 不存在。此记录共有 ${num_columns} 列。`"
+        },
+        {
+          "find": "`Unable to shrink: Inconsistent double quotes at line ${first_failed_line + 1}`",
+          "replace": "`无法收缩：双引号不一致，位于第 ${first_failed_line + 1} 行`"
+        },
+        {
+          "find": "`Unable to align: Inconsistent double quotes at line ${first_failed_line + 1}`",
+          "replace": "`无法对齐：双引号不一致，位于第 ${first_failed_line + 1} 行`"
+        },
+        {
+          "find": "'Unable to get join table header: '",
+          "replace": "'无法获取连接表表头：'"
+        },
+        {
+          "find": "'Whole doc alignment stats were reset'",
+          "replace": "'整篇文档的对齐统计已重置'"
+        },
+        {
+          "find": "'Failed to reset whole doc alignment stats'",
+          "replace": "'重置整篇文档的对齐统计失败'"
+        }
+      ]
+    }
+  }
+}

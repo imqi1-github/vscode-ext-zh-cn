@@ -1,0 +1,20 @@
+[
+  "Highlight trailing spaces and delete them in a flash!",
+  "Trailing Spaces Configuration",
+  "Controls the verbosity of logging. Logs can be seen in the console by opening the dev tools. `log` is the most verbose and `error` will only show critical errors.",
+  "By default, empty lines are cleared as well when calling the deletion command. Set to false to ignore empty lines upon deletion.",
+  "By default, the lines being currently edited (i.e. with active cursors) will have its trailing spaces highlighted. Set to false to ignore trailing spaces on the current lines.",
+  "By default, only simple spaces and tabs are matched as \"trailing spaces\".",
+  "By default, Trailing Spaces is \"live\". It means the trailing spaces regions will be matched in the background, and highlighted if a color scope is defined, when the document is opened and edited. Set to false to disable live matching and highlighting (the deletion command remains available, so-called \"lazy matching\").",
+  "By default, trailing spaces are deleted within the whole document. Set to true to affect only the lines you edited since last save. Trailing spaces will still be searched for and highlighted in the whole document.",
+  "With this option you can ignore specific files based on the syntax used. An item has to match the case-sensitive string of the language used in the file.",
+  "With this option you can ignore specific schemes. An item has to match the case-sensitive string of the scheme of the document.",
+  "Controls whether trailing spaces are trimmed automatically when saving a file.",
+  "By default, trailing space deletions will be communicated through a status bar message. Set to false to disable these messages.",
+  "Controls the background color of the trailing space decoration.",
+  "Controls the color of the border around the trailing space decoration.",
+  "Delete",
+  "Trailing Spaces",
+  "Delete - Modified Lines Only",
+  "Highlight"
+]

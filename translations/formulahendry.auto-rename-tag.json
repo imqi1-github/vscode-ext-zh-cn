@@ -1,0 +1,41 @@
+{
+  "id": "formulahendry.auto-rename-tag",
+  "displayName": "Auto Rename Tag",
+  "testedVersion": "0.1.10",
+  "notes": "Auto Rename Tag 无 l10n / package.nls；清单显示字段用 manifestTexts，packages/extension/dist/extensionMain.js 仅替换内嵌 vscode-languageclient 的通用通知文案（扩展自身无运行期通知/状态栏文案）。",
+  "manifestTexts": {
+    "Auto rename paired HTML/XML tag": "自动重命名配对的 HTML/XML 标签",
+    "Auto Rename Tag configuration": "自动重命名标签配置",
+    "Set the languages that the extension will be activated.  e.g. [\"html\",\"xml\",\"php\"] By default, it is [\"*\"] and will be activated for all languages.": "设置该扩展将激活的语言，例如 [\"html\",\"xml\",\"php\"]。默认值为 [\"*\"]，将对所有语言激活。"
+  },
+  "files": {
+    "packages/extension/dist/extensionMain.js": {
+      "edits": [
+        {
+          "find": "title:\"Retry\",id:\"retry\"",
+          "replace": "title:\"重试\",id:\"retry\""
+        },
+        {
+          "find": "this.error(\"Server initialization failed.\",t)",
+          "replace": "this.error(\"服务器初始化失败。\",t)"
+        },
+        {
+          "find": "\"Starting client failed\"",
+          "replace": "\"启动客户端失败\""
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\""
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\""
+        },
+        {
+          "find": "`The ${this.name} server crashed ${this.maxRestartCount+1} times in the last 3 minutes. The server will not be restarted.`",
+          "replace": "`${this.name} 服务器在过去 3 分钟内崩溃了 ${this.maxRestartCount+1} 次。服务器将不再重启。`"
+        }
+      ]
+    }
+  }
+}

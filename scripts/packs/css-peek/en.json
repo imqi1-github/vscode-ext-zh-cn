@@ -1,0 +1,13 @@
+[
+  "Allow peeking to css ID and class strings as definitions from html files to respective CSS. Allows peek and goto definition.",
+  "CSS Peek",
+  "Controls the enablement.",
+  "Enable Peeking from HTML tags in addition to classnames and IDs. React components are ignored, but it's a good idea to disable this feature when using Angular",
+  "Include preprocessor variable definitions (e.g. SCSS `$foo`, LESS `@foo`) in peek results. Disable to hide variables from go-to and peek definition.",
+  "A list of vscode language names where the extension should be used.",
+  "A list of file globs that filters out peekable files",
+  "When enabled, peek targets are restricted to stylesheets that are referenced from the current source file (e.g. via <link rel=\"stylesheet\" href=\"...\"> in HTML or `import './foo.css'` / `@import 'foo.css'` in JS/TS/SCSS). Useful in large monorepos to avoid matching unrelated stylesheets.",
+  "When enabled, patterns from the workspace root's .gitignore are merged into cssPeek.peekToExclude so peek does not match files Git ignores. Negation (!pattern) lines and nested .gitignore files are not supported.",
+  "Traces the communication between VSCode and the language server.",
+  "Send anonymous usage data and error reports to help improve CSS Peek. Set to false to opt out. The extension also honors VSCode's global `telemetry.telemetryLevel` setting, so disabling telemetry there will also disable it here."
+]

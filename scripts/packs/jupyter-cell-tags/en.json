@@ -1,0 +1,9 @@
+[
+  "Jupyter Cell Tags support for VS Code",
+  "Remove Cell Tag",
+  "Add Cell Tag",
+  "Edit Cell Tags (JSON)",
+  "Mark Cell as Parameters",
+  "Cell Tags",
+  "No tags found for the selected cell. Use the [Add Cell Tag](command:jupyter-cell-tags.addTag) command to add tags."
+]

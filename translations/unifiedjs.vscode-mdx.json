@@ -1,0 +1,59 @@
+{
+  "id": "unifiedjs.vscode-mdx",
+  "displayName": "MDX",
+  "testedVersion": "2.0.3",
+  "notes": "MDX 无 l10n / package.nls；清单显示字段用 manifestTexts，dist/extension.js 仅替换内嵌 vscode-languageclient 的通用通知文案（MDX 自身无运行期通知）。",
+  "manifestTexts": {
+    "Language support for MDX": "MDX 语言支持",
+    "MDX": "MDX",
+    "Enable the [directive](https://github.com/micromark/micromark-extension-directive) syntax extension in the MDX language server.": "在 MDX 语言服务器中启用 [directive](https://github.com/micromark/micromark-extension-directive) 语法扩展。",
+    "Enable the [frontmatter](https://github.com/micromark/micromark-extension-frontmatter) syntax extension in the MDX language server.": "在 MDX 语言服务器中启用 [frontmatter](https://github.com/micromark/micromark-extension-frontmatter) 语法扩展。",
+    "Enable the [GFM](https://github.com/micromark/micromark-extension-gfm) syntax extension in the MDX language server.": "在 MDX 语言服务器中启用 [GFM](https://github.com/micromark/micromark-extension-gfm) 语法扩展。",
+    "Enable the [math](https://github.com/micromark/micromark-extension-math) syntax extension in the MDX language server.": "在 MDX 语言服务器中启用 [math](https://github.com/micromark/micromark-extension-math) 语法扩展。",
+    "Enable experimental IntelliSense support for MDX files.": "为 MDX 文件启用实验性 IntelliSense 支持。",
+    "Turn tracing off.": "关闭跟踪。",
+    "Trace messages only.": "仅跟踪消息。",
+    "Compact message tracing.": "紧凑消息跟踪。",
+    "Verbose message tracing.": "详细消息跟踪。",
+    "Trace MDX language server requests in the output console.": "在输出控制台中跟踪 MDX 语言服务器请求。",
+    "Format as human friendly text": "格式化为人类可读文本",
+    "Format as raw JSON": "格式化为原始 JSON",
+    "How to format traced MDX language server requests.": "如何格式化跟踪到的 MDX 语言服务器请求。",
+    "Toggle Delete": "切换删除",
+    "Toggle Emphasis": "切换强调",
+    "Toggle Inline Code": "切换行内代码",
+    "Toggle Strong": "切换加粗"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "showErrorMessage(t.message,{title:`Retry`,id:`retry`})",
+          "replace": "showErrorMessage(t.message,{title:`重试`,id:`retry`})"
+        },
+        {
+          "find": "this.error(`Server initialization failed.`,t)",
+          "replace": "this.error(`服务器初始化失败。`,t)"
+        },
+        {
+          "find": "this.error(`Stopping server failed`,e,!1)",
+          "replace": "this.error(`停止服务器失败`,e,!1)",
+          "count": 3
+        },
+        {
+          "find": "ErrorCodes.ConnectionInactive,`Client is not running`",
+          "replace": "ErrorCodes.ConnectionInactive,`客户端未运行`",
+          "count": 3
+        },
+        {
+          "find": "t??=`A request has failed. See the output for more information.`",
+          "replace": "t??=`请求失败。请查看输出以了解更多信息。`"
+        },
+        {
+          "find": "(t,`Go to output`)",
+          "replace": "(t,`查看输出`)"
+        }
+      ]
+    }
+  }
+}

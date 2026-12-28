@@ -1,0 +1,81 @@
+{
+  "id": "pranaygp.vscode-css-peek",
+  "displayName": "CSS Peek",
+  "testedVersion": "4.5.1",
+  "notes": "CSS Peek 无 l10n / package.nls；清单显示字段用 manifestTexts，dist/extension.js 与 dist/extension-browser.js 仅替换内嵌 vscode-languageclient 的通用通知文案。",
+  "manifestTexts": {
+    "Allow peeking to css ID and class strings as definitions from html files to respective CSS. Allows peek and goto definition.": "允许从 HTML 文件中的 CSS ID 和类名字符串跳转到对应的 CSS 定义，支持速览和转到定义。",
+    "CSS Peek": "CSS Peek",
+    "Controls the enablement.": "控制是否启用。",
+    "Enable Peeking from HTML tags in addition to classnames and IDs. React components are ignored, but it's a good idea to disable this feature when using Angular": "除类名和 ID 外，还允许从 HTML 标签进行速览。React 组件会被忽略；使用 Angular 时建议禁用此功能",
+    "Include preprocessor variable definitions (e.g. SCSS `$foo`, LESS `@foo`) in peek results. Disable to hide variables from go-to and peek definition.": "在速览结果中包含预处理器变量定义（例如 SCSS `$foo`、LESS `@foo`）。禁用后将在转到定义和速览中隐藏变量。",
+    "A list of vscode language names where the extension should be used.": "应使用该扩展的 VS Code 语言名称列表。",
+    "A list of file globs that filters out peekable files": "用于过滤可速览文件的文件 glob 列表",
+    "When enabled, peek targets are restricted to stylesheets that are referenced from the current source file (e.g. via <link rel=\"stylesheet\" href=\"...\"> in HTML or `import './foo.css'` / `@import 'foo.css'` in JS/TS/SCSS). Useful in large monorepos to avoid matching unrelated stylesheets.": "启用后，速览目标仅限于当前源文件引用的样式表（例如 HTML 中的 <link rel=\"stylesheet\" href=\"...\">，或 JS/TS/SCSS 中的 `import './foo.css'` / `@import 'foo.css'`）。在大型 monorepo 中可避免匹配到无关样式表。",
+    "When enabled, patterns from the workspace root's .gitignore are merged into cssPeek.peekToExclude so peek does not match files Git ignores. Negation (!pattern) lines and nested .gitignore files are not supported.": "启用后，工作区根目录 .gitignore 的模式会合并到 cssPeek.peekToExclude，使速览不会匹配 Git 忽略的文件。不支持否定（!pattern）行和嵌套的 .gitignore 文件。",
+    "Traces the communication between VSCode and the language server.": "跟踪 VS Code 与语言服务器之间的通信。",
+    "Send anonymous usage data and error reports to help improve CSS Peek. Set to false to opt out. The extension also honors VSCode's global `telemetry.telemetryLevel` setting, so disabling telemetry there will also disable it here.": "发送匿名使用数据和错误报告以帮助改进 CSS Peek。设为 false 可退出。该扩展还遵循 VS Code 全局的 `telemetry.telemetryLevel` 设置，在那边禁用遥测也会在此禁用。"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\""
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\""
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\""
+        },
+        {
+          "find": "\"Stopping server failed\"",
+          "replace": "\"停止服务器失败\"",
+          "count": 2
+        },
+        {
+          "find": "\"Client is not running\"",
+          "replace": "\"客户端未运行\"",
+          "count": 3
+        },
+        {
+          "find": "title:\"Retry\",id:\"retry\"",
+          "replace": "title:\"重试\",id:\"retry\""
+        }
+      ]
+    },
+    "dist/extension-browser.js": {
+      "edits": [
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\""
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\""
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\""
+        },
+        {
+          "find": "\"Stopping server failed\"",
+          "replace": "\"停止服务器失败\"",
+          "count": 2
+        },
+        {
+          "find": "\"Client is not running\"",
+          "replace": "\"客户端未运行\"",
+          "count": 3
+        },
+        {
+          "find": "title:\"Retry\",id:\"retry\"",
+          "replace": "title:\"重试\",id:\"retry\""
+        }
+      ]
+    }
+  }
+}

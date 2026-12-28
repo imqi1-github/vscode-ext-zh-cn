@@ -1,0 +1,68 @@
+{
+  "id": "shardulm94.trailing-spaces",
+  "displayName": "Trailing Spaces",
+  "testedVersion": "0.4.4",
+  "notes": "Trailing Spaces 无 l10n / package.nls；清单显示字段用 manifestTexts，状态栏删除提示、输出日志前缀/消息用精确片段替换 dist/extension.js。",
+  "manifestTexts": {
+    "Highlight trailing spaces and delete them in a flash!": "高亮行尾空格并一键删除！",
+    "Trailing Spaces Configuration": "行尾空格配置",
+    "Controls the verbosity of logging. Logs can be seen in the console by opening the dev tools. `log` is the most verbose and `error` will only show critical errors.": "控制日志的详细程度。打开开发者工具可在控制台查看日志。`log` 最详细，`error` 只显示严重错误。",
+    "By default, empty lines are cleared as well when calling the deletion command. Set to false to ignore empty lines upon deletion.": "默认情况下，调用删除命令时也会清除空行。设为 false 则在删除时忽略空行。",
+    "By default, the lines being currently edited (i.e. with active cursors) will have its trailing spaces highlighted. Set to false to ignore trailing spaces on the current lines.": "默认情况下，当前正在编辑（有活动光标）的行的行尾空格也会高亮。设为 false 则忽略当前行的行尾空格。",
+    "By default, only simple spaces and tabs are matched as \"trailing spaces\".": "默认情况下，只有普通空格和制表符会被识别为“行尾空格”。",
+    "By default, Trailing Spaces is \"live\". It means the trailing spaces regions will be matched in the background, and highlighted if a color scope is defined, when the document is opened and edited. Set to false to disable live matching and highlighting (the deletion command remains available, so-called \"lazy matching\").": "默认情况下，“行尾空格”是“实时”的。当文档打开和编辑时，行尾空格区域会在后台匹配，如果定义了颜色作用域则会高亮。设为 false 可禁用实时匹配和高亮（删除命令仍然可用，即所谓的“延迟匹配”）。",
+    "By default, trailing spaces are deleted within the whole document. Set to true to affect only the lines you edited since last save. Trailing spaces will still be searched for and highlighted in the whole document.": "默认情况下，行尾空格会在整个文档中删除。设为 true 则只影响自上次保存以来编辑过的行。行尾空格仍会在整个文档中搜索和高亮。",
+    "With this option you can ignore specific files based on the syntax used. An item has to match the case-sensitive string of the language used in the file.": "使用此选项可以根据所用语法忽略特定文件。项目必须与文件所用语言的大小写敏感字符串匹配。",
+    "With this option you can ignore specific schemes. An item has to match the case-sensitive string of the scheme of the document.": "使用此选项可以忽略特定方案。项目必须与文档方案的大小写敏感字符串匹配。",
+    "Controls whether trailing spaces are trimmed automatically when saving a file.": "控制保存文件时是否自动裁剪行尾空格。",
+    "By default, trailing space deletions will be communicated through a status bar message. Set to false to disable these messages.": "默认情况下，删除行尾空格会通过状态栏消息通知。设为 false 可禁用这些消息。",
+    "Controls the background color of the trailing space decoration.": "控制行尾空格装饰的背景颜色。",
+    "Controls the color of the border around the trailing space decoration.": "控制行尾空格装饰边框的颜色。",
+    "Delete": "删除",
+    "Trailing Spaces": "行尾空格",
+    "Delete - Modified Lines Only": "删除 - 仅修改过的行",
+    "Highlight": "高亮"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "`Deleting ${r} trailing space region${r>1?\"s\":\"\"}`",
+          "replace": "`正在删除 ${r} 处行尾空格`"
+        },
+        {
+          "find": "\"No trailing spaces to delete!\"",
+          "replace": "\"没有可删除的行尾空格！\""
+        },
+        {
+          "find": "this.logger.setPrefix(\"Trailing Spaces\")",
+          "replace": "this.logger.setPrefix(\"行尾空格\")"
+        },
+        {
+          "find": "this.logger.log(\"Configuration loaded\")",
+          "replace": "this.logger.log(\"配置已加载\")"
+        },
+        {
+          "find": "\"Trailing Spaces activated.\"",
+          "replace": "\"行尾空格已激活。\""
+        },
+        {
+          "find": "\"All visible text editors highlighted\"",
+          "replace": "\"已高亮所有可见文本编辑器\""
+        },
+        {
+          "find": "`Did not expect undefined config: ${r}`",
+          "replace": "`意外的未定义配置：${r}`"
+        },
+        {
+          "find": "`File with langauge '${e.languageId}' and scheme '${e.uri.scheme}' ignored - ${e.fileName}`",
+          "replace": "`忽略语言为 '${e.languageId}'、方案为 '${e.uri.scheme}' 的文件 - ${e.fileName}`"
+        },
+        {
+          "find": "`Document changed during save; skipping trailing space deletion to avoid corrupting content - ${e.fileName}`",
+          "replace": "`保存期间文档已更改；跳过行尾空格删除以避免损坏内容 - ${e.fileName}`"
+        }
+      ]
+    }
+  }
+}

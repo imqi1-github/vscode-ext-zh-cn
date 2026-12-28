@@ -1,0 +1,241 @@
+{
+  "id": "davidanson.vscode-markdownlint",
+  "displayName": "markdownlint",
+  "testedVersion": "0.63.1",
+  "notes": "markdownlint 无 l10n / package.nls；清单显示字段用 manifestTexts，运行期 Code Action/任务标题用精确片段替换 bundle.js 与 bundle.web.js（两文件常量名一致）。",
+  "manifestTexts": {
+    "Markdown linting and style checking for Visual Studio Code": "Visual Studio Code 的 Markdown 代码检查与样式检查",
+    "markdownlint": "markdownlint",
+    "Fix all supported violations in the document": "修复文档中所有受支持的违规",
+    "Lint all Markdown files in the workspace": "检查工作区中的所有 Markdown 文件",
+    "Create or open the configuration file for the workspace": "创建或打开工作区的配置文件",
+    "Toggle linting on/off (temporarily)": "（临时）开启/关闭检查",
+    "Specifies whether to lint all files, workspace files, \"project\" files, or no files.": "指定是检查所有文件、工作区文件、“项目”文件，还是不检查任何文件。",
+    "markdownlint configuration object.": "markdownlint 配置对象。",
+    "JSON Schema URI (expected by some editors)": "JSON Schema URI（某些编辑器需要）",
+    "Default state for all rules": "所有规则的默认状态",
+    "Path to configuration file to extend": "要扩展的配置文件路径",
+    "MD001/heading-increment : Heading levels should only increment by one level at a time : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md001.md": "MD001/heading-increment ：标题级别每次只能递增一级 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md001.md",
+    "Whether to enable the rule": "是否启用该规则",
+    "Rule severity": "规则严重性",
+    "RegExp for matching title in front matter": "用于匹配 front matter 中标题的正则表达式",
+    "MD003/heading-style : Heading style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md003.md": "MD003/heading-style ：标题样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md003.md",
+    "Heading style": "标题样式",
+    "MD004/ul-style : Unordered list style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md004.md": "MD004/ul-style ：无序列表样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md004.md",
+    "List style": "列表样式",
+    "MD005/list-indent : Inconsistent indentation for list items at the same level : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md005.md": "MD005/list-indent ：同一级别的列表项缩进不一致 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md005.md",
+    "MD007/ul-indent : Unordered list indentation : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md007.md": "MD007/ul-indent ：无序列表缩进 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md007.md",
+    "Spaces for indent": "缩进空格数",
+    "Whether to indent the first level of the list": "是否缩进列表的第一级",
+    "Spaces for first level indent (when start_indented is set)": "第一级缩进的空格数（设置 start_indented 时）",
+    "MD009/no-trailing-spaces : Trailing spaces : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md": "MD009/no-trailing-spaces ：行尾空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+    "Spaces for line break": "换行的空格数",
+    "Include code blocks": "包含代码块",
+    "Allow spaces for empty lines in list items": "允许列表项中的空行带空格",
+    "Include unnecessary breaks": "包含多余换行",
+    "MD010/no-hard-tabs : Hard tabs : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md010.md": "MD010/no-hard-tabs ：硬制表符 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md010.md",
+    "Fenced code languages to ignore": "要忽略的围栏代码语言",
+    "Number of spaces for each hard tab": "每个硬制表符的空格数",
+    "MD011/no-reversed-links : Reversed link syntax : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md011.md": "MD011/no-reversed-links ：反向链接语法 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md011.md",
+    "MD012/no-multiple-blanks : Multiple consecutive blank lines : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md012.md": "MD012/no-multiple-blanks ：多个连续空行 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md012.md",
+    "Consecutive blank lines": "连续空行数",
+    "MD013/line-length : Line length : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md013.md": "MD013/line-length ：行长度 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md013.md",
+    "Number of characters": "字符数",
+    "Number of characters for headings": "标题的字符数",
+    "Number of characters for code blocks": "代码块的字符数",
+    "Include tables": "包含表格",
+    "Include headings": "包含标题",
+    "Strict length checking": "严格检查长度",
+    "Stern length checking": "宽松检查长度",
+    "MD014/commands-show-output : Dollar signs used before commands without showing output : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md014.md": "MD014/commands-show-output ：命令前使用美元符号但未显示输出 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md014.md",
+    "MD018/no-missing-space-atx : No space after hash on atx style heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md018.md": "MD018/no-missing-space-atx ：ATX 风格标题的井号后缺少空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md018.md",
+    "MD019/no-multiple-space-atx : Multiple spaces after hash on atx style heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md019.md": "MD019/no-multiple-space-atx ：ATX 风格标题的井号后有多个空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md019.md",
+    "MD020/no-missing-space-closed-atx : No space inside hashes on closed atx style heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md020.md": "MD020/no-missing-space-closed-atx ：闭合 ATX 风格标题的井号内缺少空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md020.md",
+    "MD021/no-multiple-space-closed-atx : Multiple spaces inside hashes on closed atx style heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md021.md": "MD021/no-multiple-space-closed-atx ：闭合 ATX 风格标题的井号内有多个空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md021.md",
+    "MD022/blanks-around-headings : Headings should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md022.md": "MD022/blanks-around-headings ：标题前后应有空行 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md022.md",
+    "Include front matter content": "包含 front matter 内容",
+    "Blank lines above heading": "标题上方的空行数",
+    "Blank lines below heading": "标题下方的空行数",
+    "MD023/heading-start-left : Headings must start at the beginning of the line : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md023.md": "MD023/heading-start-left ：标题必须从行首开始 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md023.md",
+    "MD024/no-duplicate-heading : Multiple headings with the same content : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md024.md": "MD024/no-duplicate-heading ：多个标题内容相同 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md024.md",
+    "Only check sibling headings": "只检查同级标题",
+    "MD025/single-title/single-h1 : Multiple top-level headings in the same document : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md025.md": "MD025/single-title/single-h1 ：同一文档中有多个顶级标题 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md025.md",
+    "Heading level": "标题级别",
+    "MD026/no-trailing-punctuation : Trailing punctuation in heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md026.md": "MD026/no-trailing-punctuation ：标题末尾的标点符号 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md026.md",
+    "Punctuation characters": "标点字符",
+    "MD027/no-multiple-space-blockquote : Multiple spaces after blockquote symbol : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md027.md": "MD027/no-multiple-space-blockquote ：引用符号后有多个空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md027.md",
+    "Include list items": "包含列表项",
+    "MD028/no-blanks-blockquote : Blank line inside blockquote : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md028.md": "MD028/no-blanks-blockquote ：引用块内有空行 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md028.md",
+    "MD029/ol-prefix : Ordered list item prefix : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md029.md": "MD029/ol-prefix ：有序列表项前缀 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md029.md",
+    "MD030/list-marker-space : Spaces after list markers : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md030.md": "MD030/list-marker-space ：列表标记后的空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md030.md",
+    "Spaces for single-line unordered list items": "单行无序列表项的空格数",
+    "Spaces for single-line ordered list items": "单行有序列表项的空格数",
+    "Spaces for multi-line unordered list items": "多行无序列表项的空格数",
+    "Spaces for multi-line ordered list items": "多行有序列表项的空格数",
+    "MD031/blanks-around-fences : Fenced code blocks should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md031.md": "MD031/blanks-around-fences ：围栏代码块前后应有空行 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md031.md",
+    "MD032/blanks-around-lists : Lists should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md032.md": "MD032/blanks-around-lists ：列表前后应有空行 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md032.md",
+    "MD033/no-inline-html : Inline HTML : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md033.md": "MD033/no-inline-html ：内联 HTML ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md033.md",
+    "Allowed elements": "允许的元素",
+    "Allowed elements in tables": "表格中允许的元素",
+    "MD034/no-bare-urls : Bare URL used : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md034.md": "MD034/no-bare-urls ：使用了裸 URL ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md034.md",
+    "MD035/hr-style : Horizontal rule style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md035.md": "MD035/hr-style ：水平分隔线样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md035.md",
+    "Horizontal rule style": "水平分隔线样式",
+    "MD036/no-emphasis-as-heading : Emphasis used instead of a heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md036.md": "MD036/no-emphasis-as-heading ：使用强调代替标题 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md036.md",
+    "MD037/no-space-in-emphasis : Spaces inside emphasis markers : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md037.md": "MD037/no-space-in-emphasis ：强调标记内的空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md037.md",
+    "MD038/no-space-in-code : Spaces inside code span elements : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md038.md": "MD038/no-space-in-code ：代码跨度元素内的空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md038.md",
+    "MD039/no-space-in-links : Spaces inside link text : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md039.md": "MD039/no-space-in-links ：链接文本内的空格 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md039.md",
+    "MD040/fenced-code-language : Fenced code blocks should have a language specified : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md040.md": "MD040/fenced-code-language ：围栏代码块应指定语言 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md040.md",
+    "List of languages": "语言列表",
+    "Require language only": "仅要求语言",
+    "MD041/first-line-heading/first-line-h1 : First line in a file should be a top-level heading : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md041.md": "MD041/first-line-heading/first-line-h1 ：文件第一行应为顶级标题 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md041.md",
+    "Allow content before first heading": "允许第一个标题之前有内容",
+    "MD042/no-empty-links : No empty links : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md042.md": "MD042/no-empty-links ：不允许空链接 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md042.md",
+    "MD043/required-headings : Required heading structure : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md043.md": "MD043/required-headings ：必需的标题结构 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md043.md",
+    "List of headings": "标题列表",
+    "Match case of headings": "标题匹配时区分大小写",
+    "MD044/proper-names : Proper names should have the correct capitalization : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md044.md": "MD044/proper-names ：专有名词应具有正确的大小写 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md044.md",
+    "List of proper names": "专有名词列表",
+    "Include HTML elements": "包含 HTML 元素",
+    "MD045/no-alt-text : Images should have alternate text (alt text) : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md045.md": "MD045/no-alt-text ：图片应有替代文本（alt 文本） ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md045.md",
+    "MD046/code-block-style : Code block style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md046.md": "MD046/code-block-style ：代码块样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md046.md",
+    "Block style": "代码块样式",
+    "MD047/single-trailing-newline : Files should end with a single newline character : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md047.md": "MD047/single-trailing-newline ：文件应以单个换行符结尾 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md047.md",
+    "MD048/code-fence-style : Code fence style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md048.md": "MD048/code-fence-style ：代码围栏样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md048.md",
+    "Code fence style": "代码围栏样式",
+    "MD049/emphasis-style : Emphasis style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md049.md": "MD049/emphasis-style ：强调样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md049.md",
+    "Emphasis style": "强调样式",
+    "MD050/strong-style : Strong style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md050.md": "MD050/strong-style ：加粗样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md050.md",
+    "Strong style": "加粗样式",
+    "MD051/link-fragments : Link fragments should be valid : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md051.md": "MD051/link-fragments ：链接片段应有效 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md051.md",
+    "Ignore case of fragments": "忽略片段的大小写",
+    "Pattern for ignoring additional fragments": "用于忽略额外片段的模式",
+    "MD052/reference-links-images : Reference links and images should use a label that is defined : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md052.md": "MD052/reference-links-images ：引用链接和图片应使用已定义的标签 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md052.md",
+    "Ignored link labels": "忽略的链接标签",
+    "Include shortcut syntax": "包含快捷语法",
+    "MD053/link-image-reference-definitions : Link and image reference definitions should be needed : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md053.md": "MD053/link-image-reference-definitions ：链接和图片引用定义应为所需 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md053.md",
+    "Ignored definitions": "忽略的定义",
+    "MD054/link-image-style : Link and image style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md054.md": "MD054/link-image-style ：链接和图片样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md054.md",
+    "Allow autolinks": "允许自动链接",
+    "Allow inline links and images": "允许内联链接和图片",
+    "Allow full reference links and images": "允许完整引用链接和图片",
+    "Allow collapsed reference links and images": "允许折叠引用链接和图片",
+    "Allow shortcut reference links and images": "允许快捷引用链接和图片",
+    "Allow URLs as inline links": "允许 URL 作为内联链接",
+    "MD055/table-pipe-style : Table pipe style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md055.md": "MD055/table-pipe-style ：表格竖线样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md055.md",
+    "Table pipe style": "表格竖线样式",
+    "MD056/table-column-count : Table column count : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md056.md": "MD056/table-column-count ：表格列数 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md056.md",
+    "MD058/blanks-around-tables : Tables should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md058.md": "MD058/blanks-around-tables ：表格前后应有空行 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md058.md",
+    "MD059/descriptive-link-text : Link text should be descriptive : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md059.md": "MD059/descriptive-link-text ：链接文本应具有描述性 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md059.md",
+    "Prohibited link texts": "禁止的链接文本",
+    "MD060/table-column-style : Table column style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md060.md": "MD060/table-column-style ：表格列样式 ： https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md060.md",
+    "Table column style": "表格列样式",
+    "Aligned delimiter columns": "对齐的分隔符列",
+    "headings : MD001, MD003, MD018, MD019, MD020, MD021, MD022, MD023, MD024, MD025, MD026, MD036, MD041, MD043": "headings ：MD001, MD003, MD018, MD019, MD020, MD021, MD022, MD023, MD024, MD025, MD026, MD036, MD041, MD043",
+    "bullet : MD004, MD005, MD007, MD032": "bullet ：MD004, MD005, MD007, MD032",
+    "ul : MD004, MD005, MD007, MD030, MD032": "ul ：MD004, MD005, MD007, MD030, MD032",
+    "indentation : MD005, MD007, MD027": "indentation ：MD005, MD007, MD027",
+    "whitespace : MD009, MD010, MD012, MD027, MD028, MD030, MD037, MD038, MD039": "whitespace ：MD009, MD010, MD012, MD027, MD028, MD030, MD037, MD038, MD039",
+    "hard_tab : MD010": "hard_tab ：MD010",
+    "links : MD011, MD034, MD039, MD042, MD051, MD052, MD053, MD054, MD059": "links ：MD011, MD034, MD039, MD042, MD051, MD052, MD053, MD054, MD059",
+    "blank_lines : MD012, MD022, MD031, MD032, MD047": "blank_lines ：MD012, MD022, MD031, MD032, MD047",
+    "line_length : MD013": "line_length ：MD013",
+    "code : MD014, MD031, MD038, MD040, MD046, MD048": "code ：MD014, MD031, MD038, MD040, MD046, MD048",
+    "atx : MD018, MD019": "atx ：MD018, MD019",
+    "spaces : MD018, MD019, MD020, MD021, MD023": "spaces ：MD018, MD019, MD020, MD021, MD023",
+    "atx_closed : MD020, MD021": "atx_closed ：MD020, MD021",
+    "blockquote : MD027, MD028": "blockquote ：MD027, MD028",
+    "ol : MD029, MD030, MD032": "ol ：MD029, MD030, MD032",
+    "html : MD033": "html ：MD033",
+    "url : MD034": "url ：MD034",
+    "hr : MD035": "hr ：MD035",
+    "emphasis : MD036, MD037, MD049, MD050": "emphasis ：MD036, MD037, MD049, MD050",
+    "language : MD040": "language ：MD040",
+    "spelling : MD044": "spelling ：MD044",
+    "accessibility : MD045, MD059": "accessibility ：MD045, MD059",
+    "images : MD045, MD052, MD053, MD054": "images ：MD045, MD052, MD053, MD054",
+    "table : MD055, MD056, MD058, MD060": "table ：MD055, MD056, MD058, MD060",
+    "Path to a configuration file that defines the base configuration.": "定义基础配置的配置文件路径。",
+    "JSON Pointer to a configuration object within the \"configFile\" file.": "\"configFile\" 文件中配置对象的 JSON 指针。",
+    "This property is deprecated. Please use a configuration file like .markdownlint-cli2.jsonc/.markdownlint-cli2.yaml instead.": "此属性已弃用。请改用 .markdownlint-cli2.jsonc/.markdownlint-cli2.yaml 之类的配置文件。",
+    "Array of paths for custom rules to include when linting.": "检查时要包含的自定义规则路径数组。",
+    "Makes it easier to focus while typing by hiding issues on or near the current line.": "通过隐藏当前行或其附近的问题，让输入时更容易集中注意力。",
+    "Array of glob expressions to include or ignore when linting a workspace with the \"lintWorkspace\" command.": "使用 \"lintWorkspace\" 命令检查工作区时要包含或忽略的 glob 表达式数组。",
+    "Run the linter on save (\"onSave\") or on type (\"onType\").": "在保存时（\"onSave\"）或输入时（\"onType\"）运行 linter。",
+    "VS Code diagnostic level to use for issues with severity \"error\".": "用于严重性为 \"error\" 的问题的 VS Code 诊断级别。",
+    "VS Code diagnostic level to use for issues with severity \"warning\".": "用于严重性为 \"warning\" 的问题的 VS Code 诊断级别。"
+  },
+  "files": {
+    "bundle.js": {
+      "edits": [
+        {
+          "find": "Ip=\"More information about \"",
+          "replace": "Ip=\"更多信息：\""
+        },
+        {
+          "find": "Lp=\"Fix this violation of \"",
+          "replace": "Lp=\"修复此违规项：\""
+        },
+        {
+          "find": "Op=\"Fix all violations of \"",
+          "replace": "Op=\"修复所有违规项：\""
+        },
+        {
+          "find": "Np=\" in the document\"",
+          "replace": "Np=\"（文档中）\""
+        },
+        {
+          "find": "Gp=`Fix all supported ${pp} violations${Np}`",
+          "replace": "Gp=`修复所有受支持的 ${pp} 违规项${Np}`"
+        },
+        {
+          "find": "Up=`Lint all Markdown files in the workspace with ${pp}`",
+          "replace": "Up=`使用 ${pp} 检查工作区中所有 Markdown 文件`"
+        },
+        {
+          "find": "$p=`Details about configuring ${pp} rules`",
+          "replace": "$p=`配置 ${pp} 规则的详细信息`"
+        },
+        {
+          "find": "Kp=\"Exception while linting with markdownlint-cli2:\\n\"",
+          "replace": "Kp=\"使用 markdownlint-cli2 检查时发生异常：\\n\""
+        }
+      ]
+    },
+    "bundle.web.js": {
+      "edits": [
+        {
+          "find": "Lh=\"Fix this violation of \"",
+          "replace": "Lh=\"修复此违规项：\""
+        },
+        {
+          "find": "Ih=\"Fix all violations of \"",
+          "replace": "Ih=\"修复所有违规项：\""
+        },
+        {
+          "find": "Rh=\" in the document\"",
+          "replace": "Rh=\"（文档中）\""
+        },
+        {
+          "find": "Ph=`Fix all supported ${Ch} violations${Rh}`",
+          "replace": "Ph=`修复所有受支持的 ${Ch} 违规项${Rh}`"
+        },
+        {
+          "find": "Uh=`Lint all Markdown files in the workspace with ${Ch}`",
+          "replace": "Uh=`使用 ${Ch} 检查工作区中所有 Markdown 文件`"
+        },
+        {
+          "find": "qh=`Details about configuring ${Ch} rules`",
+          "replace": "qh=`配置 ${Ch} 规则的详细信息`"
+        },
+        {
+          "find": "zh=\"Exception while linting with markdownlint-cli2:\\n\"",
+          "replace": "zh=\"使用 markdownlint-cli2 检查时发生异常：\\n\""
+        },
+        {
+          "find": "Th=\"More information about \"",
+          "replace": "Th=\"更多信息：\""
+        }
+      ]
+    }
+  }
+}

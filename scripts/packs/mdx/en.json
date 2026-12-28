@@ -1,0 +1,21 @@
+[
+  "Language support for MDX",
+  "MDX",
+  "Enable the [directive](https://github.com/micromark/micromark-extension-directive) syntax extension in the MDX language server.",
+  "Enable the [frontmatter](https://github.com/micromark/micromark-extension-frontmatter) syntax extension in the MDX language server.",
+  "Enable the [GFM](https://github.com/micromark/micromark-extension-gfm) syntax extension in the MDX language server.",
+  "Enable the [math](https://github.com/micromark/micromark-extension-math) syntax extension in the MDX language server.",
+  "Enable experimental IntelliSense support for MDX files.",
+  "Turn tracing off.",
+  "Trace messages only.",
+  "Compact message tracing.",
+  "Verbose message tracing.",
+  "Trace MDX language server requests in the output console.",
+  "Format as human friendly text",
+  "Format as raw JSON",
+  "How to format traced MDX language server requests.",
+  "Toggle Delete",
+  "Toggle Emphasis",
+  "Toggle Inline Code",
+  "Toggle Strong"
+]

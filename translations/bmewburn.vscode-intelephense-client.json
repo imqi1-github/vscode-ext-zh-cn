@@ -1,0 +1,171 @@
+{
+  "id": "bmewburn.vscode-intelephense-client",
+  "displayName": "PHP Intelephense",
+  "testedVersion": "1.18.5",
+  "notes": "PHP Intelephense 无 l10n / package.nls；清单显示字段用 manifestTexts 翻译，运行期许可证输入/更新提示/语言客户端通用通知用精确片段替换 lib/extension.js。",
+  "manifestTexts": {
+    "PHP code intelligence for Visual Studio Code": "Visual Studio Code 的 PHP 代码智能",
+    "Index workspace": "索引工作区",
+    "Intelephense": "Intelephense",
+    "Cancel indexing": "取消索引",
+    "Enter licence key": "输入许可证密钥",
+    "intelephense": "intelephense",
+    "Resolves `ArrayAccess` and `Traversable` implementations that are unioned with a typed array to generic syntax.\n\nFor example: `ArrayAccessAndTraversable|Element[]` => `ArrayAccessAndTraversable&ArrayAccess<int, Element>&Traversable<int, Element>`.": "将 `ArrayAccess` 和 `Traversable` 实现与类型化数组合并为泛型语法时会解析为泛型语法。\n\n例如：`ArrayAccessAndTraversable|Element[]` => `ArrayAccessAndTraversable&ArrayAccess<int, Element>&Traversable<int, Element>`。",
+    "Prefer `@psalm-` and `@phpstan-` prefixed `@return`, `@var`, `@param` tags when determining symbol types.": "在确定符号类型时，优先使用带 `@psalm-` 和 `@phpstan-` 前缀的 `@return`、`@var`、`@param` 标签。",
+    "Maximum file size in bytes.": "文件最大大小（字节）。",
+    "Configure glob patterns to make files available for language server features. Inherits from files.associations.": "配置 glob 模式以使文件可用于语言服务器功能。继承自 files.associations。",
+    "Configure glob patterns to exclude certain files and folders from all language server features. Inherits from files.exclude.": "配置 glob 模式以从所有语言服务器功能中排除某些文件和文件夹。继承自 files.exclude。",
+    "Configure stub files for built in symbols and common extensions. The default setting includes PHP core and all bundled extensions.": "为内置符号和常见扩展配置存根（stub）文件。默认设置包括 PHP 核心和所有捆绑扩展。",
+    "Use declarations will be automatically inserted for namespaced classes, traits, interfaces, functions, and constants.": "将为命名空间类、trait、接口、函数和常量自动插入 use 声明。",
+    "Global namespace constants and functions will be fully qualified (prefixed with a backslash).": "全局命名空间常量和函数将使用完全限定名称（以反斜杠为前缀）。",
+    "Method and function completions will include parentheses and trigger parameter hints.": "方法和函数的补全将包含括号并触发参数提示。",
+    "The maximum number of completion items returned per request.": "每次请求返回的最大补全项数量。",
+    "PHP permits the calling of static methods using the object operator eg `$obj->myStaticMethod();`. If you would prefer not to have static methods suggested in this context then set this value to `false`. Defaults to `true`.": "PHP 允许使用对象运算符调用静态方法，例如 `$obj->myStaticMethod();`。如果你不希望在此上下文中建议静态方法，请将此值设为 `false`。默认为 `true`。",
+    "camelCase": "驼峰式",
+    "snake_case": "蛇形式",
+    "The preferred font case to use when suggesting parameter names. Defaults to camel case.": "建议参数名称时首选的字母大小写风格。默认为驼峰式。",
+    "The preferred font case to use when suggesting property names. Defaults to snake case.": "建议属性名称时首选的字母大小写风格。默认为蛇形式。",
+    "Inserted text will be relative to any existing partial use declarations that may match the symbol. The value is the maximum number of namespace segments that may appear in the inserted text. Defaults to 0 (disabled).": "插入的文本将相对于任何可能匹配该符号的现有部分 use 声明。该值是插入文本中可出现的最大命名空间段数。默认为 0（禁用）。",
+    "No `sortText` property will be provided. The client is solely responsible for sorting based on the `label` property.": "不提供 `sortText` 属性。客户端完全负责基于 `label` 属性排序。",
+    "A `sortText` property will be included based on factors like query match, kind of suggestion, location of symbol, name of symbol.": "将根据查询匹配度、建议类型、符号位置、符号名称等因素包含 `sortText` 属性。",
+    "Controls whether suggestions will include a `sortText` property that may influence sort order.": "控制建议是否包含可能影响排序顺序的 `sortText` 属性。",
+    "Method completions will include an `#[Override]` attribute where appropriate if targeting PHP 8.3+.": "如果目标为 PHP 8.3+，方法补全将在适当时包含 `#[Override]` 属性。",
+    "Method completions will include either a `parent` call or a `throw new Exception('Not implemented')` in the method body.": "方法补全将在方法体中包含 `parent` 调用或 `throw new Exception('Not implemented')`。",
+    "Enables formatting.": "启用格式化。",
+    "PHP-FIG PER-CS style. A mix of Allman and K&R. https://www.php-fig.org/per/coding-style/": "PHP-FIG PER-CS 风格。Allman 和 K&R 的混合。https://www.php-fig.org/per/coding-style/",
+    "Allman. Opening brace on the next line.": "Allman。左花括号在下一行。",
+    "K&R (1TBS). Opening brace on the same line.": "K&R (1TBS)。左花括号在同一行。",
+    "Controls formatting style of braces": "控制花括号的格式化风格",
+    "The directory of the entry point to the application (directory of index.php). Can be absolute or relative to the workspace folder. Used for resolving script inclusion and path suggestions.": "应用程序入口点（index.php 所在目录）的目录。可以是绝对路径或相对于工作区文件夹的路径。用于解析脚本包含和路径建议。",
+    "The include paths (as individual path items) as defined in the include_path ini setting or paths to external libraries. Can be absolute or relative to the workspace folder. Used for resolving script inclusion and/or adding external symbols to folder.": "包含路径（作为单独的路径项），由 include_path ini 设置定义，或外部库的路径。可以是绝对路径或相对于工作区文件夹的路径。用于解析脚本包含和/或向文件夹添加外部符号。",
+    "A semver compatible string that represents the target PHP version. Used for providing version appropriate suggestions and diagnostics. PHP 5.3.0 and greater supported.": "表示目标 PHP 版本的 semver 兼容字符串。用于提供与版本相适应的建议和诊断。支持 PHP 5.3.0 及以上。",
+    "When enabled '<?' will be parsed as a PHP open tag. Defaults to true.": "启用后，'<?' 将被解析为 PHP 开始标签。默认为 true。",
+    "Enables diagnostics.": "启用诊断。",
+    "Diagnostics will run as changes are made to the document.": "在文档更改时运行诊断。",
+    "Diagnostics will run when the document is saved.": "在保存文档时运行诊断。",
+    "Controls when diagnostics are run.": "控制何时运行诊断。",
+    "Enables diagnostics in embedded languages.": "在嵌入语言中启用诊断。",
+    "DEPRECATED. Use the setting for each symbol category.": "已弃用。请使用各类符号对应的设置。",
+    "Undefined variable diagnostics will be emitted for global and local scope variables.": "将为全局和局部作用域变量发出未定义变量诊断。",
+    "Undefined variable diagnostics will be emitted for local scope variables only.": "仅对局部作用域变量发出未定义变量诊断。",
+    "Undefined variable diagnostics will be disabled.": "禁用未定义变量诊断。",
+    "Enables undefined variable diagnostics.": "启用未定义变量诊断。",
+    "Enables undefined class, interface and trait diagnostics.": "启用未定义类、接口和 trait 诊断。",
+    "Enables undefined function diagnostics.": "启用未定义函数诊断。",
+    "Enables undefined constant diagnostics.": "启用未定义常量诊断。",
+    "Enables undefined class constant diagnostics.": "启用未定义类常量诊断。",
+    "Enables undefined method diagnostics.": "启用未定义方法诊断。",
+    "Enables undefined property diagnostics.": "启用未定义属性诊断。",
+    "Enables unused variable, private member, and import diagnostics.": "启用未使用变量、私有成员和导入诊断。",
+    "Enables unexpected token diagnostics.": "启用意外标记诊断。",
+    "Enables duplicate symbol diagnostics.": "启用重复符号诊断。",
+    "Enables argument count diagnostics.": "启用参数数量诊断。",
+    "Enables diagnostics on type compatibility of arguments, property assignments, and return statements where types have been declared.": "在已声明类型时，对参数类型兼容性、属性赋值和 return 语句启用诊断。",
+    "Enables deprecated diagnostics.": "启用已弃用诊断。",
+    "Enables reporting of various language constraint errors.": "启用各种语言约束错误的报告。",
+    "Enables reporting of problems associated with method and class implementations. For example, unimplemented methods or method signature incompatibilities.": "启用与方法和类实现相关问题的报告。例如未实现的方法或方法签名不兼容。",
+    "This setting makes type checking less thorough by allowing contravariant (wider) types to also satisfy a type constraint. This is useful for projects that may have incomplete or innacurate typings. Set to `false` for more thorough type checks. When this setting is `true`, the `noMixedTypeCheck` setting is ignored.": "此设置通过允许逆变（更宽）类型也满足类型约束，使类型检查不那么严格。这对于类型不完整或不准确的项很有用。设为 `false` 可进行更彻底的类型检查。当此设置为 `true` 时，忽略 `noMixedTypeCheck` 设置。",
+    "This setting turns off type checking for the `mixed` type. This is useful for projects that may have incomplete or innacurate typings. Set to `false` to make type checking more thorough by not allowing `mixed` to satisy any type constraint. This setting has no effect when `relaxedTypeCheck` is `true`.": "此设置关闭对 `mixed` 类型的类型检查。这对于类型不完整或不准确的项很有用。设为 `false` 可禁止 `mixed` 满足任何类型约束，从而使类型检查更彻底。当 `relaxedTypeCheck` 为 `true` 时，此设置无效。",
+    "Enables reporting of errors associated with type member access.": "启用与类型成员访问相关错误的报告。",
+    "Enables reporting of unreachable code.": "启用不可达代码的报告。",
+    "Enables reporting of irregularities in code that may be indicative of a bug. For example, assignments in a conditional expression or duplicate array keys.": "启用可能表明存在 bug 的代码不规范之处的报告。例如条件表达式中的赋值或重复的数组键。",
+    "When enabled, type checks will be performed as if a `declare(strict_types=1)` directive is present in all files.": "启用后，将像所有文件中都存在 `declare(strict_types=1)` 指令一样执行类型检查。",
+    "Suppresses undefined property and method errors when `__get` or `__call` magic methods are declared.": "当声明了 `__get` 或 `__call` 魔术方法时，抑制未定义属性和方法错误。",
+    "Error.": "错误。",
+    "Warning.": "警告。",
+    "Information.": "信息。",
+    "Hint.": "提示。",
+    "Sets the severity level for each diagnostic code.": "设置每个诊断代码的严重性级别。",
+    "A map of globs to diagnostic codes to be excluded for the matching files. Use `*` as a value in the array to exclude all diagnostics. By default the vendor directory is excluded. You can override this by setting `**/vendor/**` to an empty array.": "从 glob 到诊断代码的映射，用于对匹配的文件排除指定的诊断代码。在数组中使用 `*` 作为值可排除所有诊断。默认排除 vendor 目录。你可以通过将 `**/vendor/**` 设为空数组来覆盖此设置。",
+    "Path to a Node.js executable. Use this if you wish to use a different version of Node.js. Defaults to Node.js shipped with VSCode.": "Node.js 可执行文件路径。如果你想使用其他版本的 Node.js，请使用此项。默认使用 VS Code 随附的 Node.js。",
+    "Maximum memory (in MB) that the server should use. On some systems this may only have effect when runtime has been set. Minimum 256.": "服务器应使用的最大内存（MB）。在某些系统上，只有在设置了 runtime 时才有效。最小值为 256。",
+    "DEPRECATED. Don't use this. Go to command palette and search for enter licence key.": "已弃用。请勿使用。转到命令面板并搜索“输入许可证密钥”。",
+    "When set to `true`, anonymous usage and crash data will be sent to Azure Application Insights. Defaults to `false`.": "设为 `true` 时，匿名使用数据和崩溃数据将发送到 Azure Application Insights。默认为 `false`。",
+    "Glob patterns matching files and folders that should be excluded when renaming symbols. Rename operation will fail if the symbol definition is found in the excluded files/folders.": "重命名符号时应排除的文件和文件夹的 glob 模式。如果在排除的文件/文件夹中找到符号定义，重命名操作将失败。",
+    "Only symbols defined in the current file are affected. For example, this makes a rename of a namespace the equivalent of a single move class operation.": "仅影响当前文件中定义的符号。例如，这使得命名空间的重命名等同于单次移动类操作。",
+    "All symbols that share this namespace, not necessarily defined in the current file will be affected. For example it would move all classes that share this namespace to the new namespace.": "将影响共享该命名空间的所有符号，不一定在当前文件中定义。例如，它将把共享此命名空间的所有类移动到新的命名空间。",
+    "Controls the scope of a namespace rename operation.": "控制命名空间重命名操作的范围。",
+    "Glob patterns matching files and folders that should be excluded from references search.": "引用搜索时应排除的文件和文件夹的 glob 模式。",
+    "Adds `@return void` to auto generated phpdoc for definitions that do not return a value.": "为不返回值的定义自动生成的 phpdoc 添加 `@return void`。",
+    "Auto generated phpdoc is returned in snippet format. Templates are partially resolved by evaluating phpdoc specific variables only.": "自动生成的 phpdoc 以代码片段格式返回。模板仅通过评估 phpdoc 特定变量来部分解析。",
+    "Auto generated phpdoc is returned as plain text. Templates are resolved completely by the server.": "自动生成的 phpdoc 以纯文本返回。模板由服务器完全解析。",
+    "A snippet string representing a phpdoc summary.": "表示 phpdoc 摘要的代码片段字符串。",
+    "A snippet string representing a phpdoc description.": "表示 phpdoc 描述的代码片段字符串。",
+    "An array of snippet strings representing phpdoc tags.": "表示 phpdoc 标签的代码片段字符串数组。",
+    "An object that describes the format of generated class/interface/trait phpdoc. The following snippet variables are available: SYMBOL_NAME; SYMBOL_KIND; SYMBOL_TYPE; SYMBOL_NAMESPACE.": "描述生成的类/接口/trait phpdoc 格式的对象。可用的代码片段变量：SYMBOL_NAME；SYMBOL_KIND；SYMBOL_TYPE；SYMBOL_NAMESPACE。",
+    "An object that describes the format of generated property phpdoc. The following snippet variables are available: SYMBOL_NAME; SYMBOL_KIND; SYMBOL_TYPE; SYMBOL_NAMESPACE.": "描述生成的属性 phpdoc 格式的对象。可用的代码片段变量：SYMBOL_NAME；SYMBOL_KIND；SYMBOL_TYPE；SYMBOL_NAMESPACE。",
+    "An object that describes the format of generated function/method phpdoc. The following snippet variables are available: SYMBOL_NAME; SYMBOL_KIND; SYMBOL_TYPE; SYMBOL_NAMESPACE.": "描述生成的函数/方法 phpdoc 格式的对象。可用的代码片段变量：SYMBOL_NAME；SYMBOL_KIND；SYMBOL_TYPE；SYMBOL_NAMESPACE。",
+    "Fully qualified names will be used for types when true. When false short type names will be used and imported where appropriate. Overrides intelephense.completion.insertUseDeclaration.": "为 true 时类型使用完全限定名称。为 false 时使用短类型名称并在适当时导入。覆盖 intelephense.completion.insertUseDeclaration。",
+    "Traces the communication between VSCode and the intelephense language server.": "跟踪 VS Code 与 intelephense 语言服务器之间的通信。",
+    "Enable a code lens that shows a reference count and command to peek locations.": "启用显示引用计数和速览位置命令的 CodeLens。",
+    "Enable a code lens that shows an abstract and interface implementations count and command to peek locations.": "启用显示抽象和接口实现计数和速览位置命令的 CodeLens。",
+    "Enable a code lens that shows a trait usages count and command to peek locations.": "启用显示 trait 使用次数和速览位置命令的 CodeLens。",
+    "Enable a code lens that shows method override count and command to peek locations.": "启用显示方法重写次数和速览位置命令的 CodeLens。",
+    "Enable a code lens that indicates if a method has a parent implementation and command to peek location.": "启用显示方法是否有父实现及速览位置命令的 CodeLens。",
+    "Will auto-close short open echo tags (`<?=`). VSCode only.": "将自动闭合短开始回显标签（`<?=`）。仅限 VS Code。",
+    "Will show an inlay hint for call declaration return type if not already declared.": "如果尚未声明，将显示调用声明返回类型的内联提示。",
+    "Will show inlay hints for anonymous function declaration parameter types if not already declared.": "如果尚未声明，将显示匿名函数声明参数类型的内联提示。",
+    "Will show inlay hints for call argument parameter names if named arguments are not already in use.": "如果尚未使用命名参数，将显示调用参数参数名的内联提示。",
+    "The maximum call depth to follow when analyzing throw expressions. Defaults to `0`, which limits analysis to the current function. Higher values can have a negative impact on performance.": "分析 throw 表达式时要跟踪的最大调用深度。默认为 `0`，将分析限制在当前函数。较高的值可能会对性能产生负面影响。"
+  },
+  "files": {
+    "lib/extension.js": {
+      "edits": [
+        {
+          "find": "\"Intelephense Licence Key\"",
+          "replace": "\"Intelephense 许可证密钥\""
+        },
+        {
+          "find": "\"A licence key must be a 15 character alphanumeric string.\"",
+          "replace": "\"许可证密钥必须是 15 位字母数字字符串。\""
+        },
+        {
+          "find": "\"Your Intelephense licence key has been activated.\"",
+          "replace": "\"你的 Intelephense 许可证密钥已激活。\""
+        },
+        {
+          "find": "\"Key could not be activated at this time. Please contact support.\"",
+          "replace": "\"当前无法激活密钥，请联系技术支持。\""
+        },
+        {
+          "find": "`Intelephense updated to ${y}.\\nSupport the development of this extension and access other great features by purchasing a licence at https://intelephense.com.`",
+          "replace": "`Intelephense 已更新到 ${y}。\\n请支持本扩展的开发：购买许可证即可获得更多强大功能，详情见 https://intelephense.com。`"
+        },
+        {
+          "find": "const n=e.globalState.get(S),i=\"Open\";",
+          "replace": "const n=e.globalState.get(S),i=\"打开\";"
+        },
+        {
+          "find": ",\"Dismiss\")",
+          "replace": ",\"忽略\")"
+        },
+        {
+          "find": "showErrorMessage(t.message,{title:\"Retry\",id:\"retry\"})",
+          "replace": "showErrorMessage(t.message,{title:\"重试\",id:\"retry\"})"
+        },
+        {
+          "find": "i.window.showErrorMessage(t.message),this.error(\"Server initialization failed.\",t)",
+          "replace": "i.window.showErrorMessage(t.message),this.error(\"服务器初始化失败。\",t)"
+        },
+        {
+          "find": "this.error(\"Stopping server failed\",e,!1)",
+          "replace": "this.error(\"停止服务器失败\",e,!1)",
+          "count": 2
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\""
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\""
+        },
+        {
+          "find": "\"Client is not running\"",
+          "replace": "\"客户端未运行\"",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

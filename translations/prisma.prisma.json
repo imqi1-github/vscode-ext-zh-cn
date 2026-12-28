@@ -1,0 +1,580 @@
+{
+  "id": "prisma.prisma",
+  "displayName": "Prisma",
+  "testedVersion": "31.13.0",
+  "notes": "Prisma 扩展无 l10n / package.nls；界面文案硬编码在 package.json 与 dist/extension.js。规则包用 manifestTexts 翻译清单显示字段（命令、设置、视图/语言模型工具描述），用精确片段替换翻译运行期通知/输入框/按钮。内嵌 Prisma 语言服务器的 LSP 诊断不在本规则包范围。",
+  "manifestTexts": {
+    "Adds syntax highlighting, formatting, auto-completion, jump-to-definition and linting for .prisma files.": "为 .prisma 文件添加语法高亮、格式化、自动补全、跳转到定义和代码检查。",
+    "Enable, when checked, the File Watcher functionality for Prisma Client.": "勾选后，为 Prisma Client 启用文件监视功能。",
+    "Setting for logging between the VS Code extension and the language server.": "VS Code 扩展与语言服务器之间日志记录的设置。",
+    "If you have a Prisma schema file in a custom path, you will need to provide said path `/path/to/your/schema.prisma` to run generate": "如果你的 Prisma schema 文件位于自定义路径，需要提供该路径 `/path/to/your/schema.prisma` 才能运行 generate",
+    "When enabled, the extension will use the Prisma 6 language server for the current workspace.": "启用后，扩展将为当前工作区使用 Prisma 6 语言服务器。",
+    "When enabled, the extension will not show prompts related to Prisma 6.": "启用后，扩展将不显示与 Prisma 6 相关的提示。",
+    "Restart Language Server": "重启语言服务器",
+    "Enable the File Watcher functionality for Prisma Client.": "为 Prisma Client 启用文件监视功能。",
+    "Disable the File Watcher functionality for Prisma Client.": "为 Prisma Client 禁用文件监视功能。",
+    "Enable CodeLens": "启用 CodeLens",
+    "Disable CodeLens": "禁用 CodeLens",
+    "Generate": "生成",
+    "Pin the current workspace to Prisma 6": "将当前工作区固定到 Prisma 6",
+    "Unpin the current workspace from Prisma 6": "取消将当前工作区固定到 Prisma 6",
+    "Refresh Prisma Postgres List": "刷新 Prisma Postgres 列表",
+    "Login to Prisma Platform Workspace": "登录 Prisma 平台工作区",
+    "Logout from Prisma Platform Workspace": "从 Prisma 平台工作区注销",
+    "Create Prisma Postgres Project": "创建 Prisma Postgres 项目",
+    "Delete Prisma Postgres Project": "删除 Prisma Postgres 项目",
+    "Open Project in Prisma Console": "在 Prisma 控制台中打开项目",
+    "Create Remote Prisma Postgres Database": "创建远程 Prisma Postgres 数据库",
+    "Create Local Prisma Postgres Database": "创建本地 Prisma Postgres 数据库",
+    "Get Connection String": "获取连接字符串",
+    "Open Remote Prisma Postgres Database in Prisma Console": "在 Prisma 控制台中打开远程 Prisma Postgres 数据库",
+    "Delete Remote Prisma Postgres Database": "删除远程 Prisma Postgres 数据库",
+    "Launch Prisma Studio": "启动 Prisma Studio",
+    "Get Remote Database Connection String": "获取远程数据库连接字符串",
+    "Stop Local Database": "停止本地数据库",
+    "Start Local Database": "启动本地数据库",
+    "Copy Local Database URL": "复制本地数据库 URL",
+    "Delete Local Database": "删除本地数据库",
+    "Deploy Local Database": "部署本地数据库",
+    "Prisma Migrate Status": "Prisma Migrate 状态",
+    "The `prisma migrate status` command looks up the migration status of your database.": "`prisma migrate status` 命令用于查询数据库的迁移状态。",
+    "The current working directory of the user's project. This should be the top level directory of the project but in a monorepo setup could also be a specific package or app directory.": "用户项目的当前工作目录。应为项目的顶级目录，但在 monorepo 中也可以是特定的包或应用目录。",
+    "Prisma Migrate Dev": "Prisma Migrate 开发迁移",
+    "`prisma migrate dev` is used to create a new migration and update your local database state whenever the schema.prisma file has been modified.": "每当 schema.prisma 文件被修改时，`prisma migrate dev` 用于创建新迁移并更新本地数据库状态。",
+    "A descriptive name argument that will be used in the name of the migration.": "用于迁移名称的描述性名称参数。",
+    "Prisma Migrate Reset": "Prisma Migrate 重置",
+    "`prisma migrate reset --force` is used to reset the database and migration history if drift is detected. Only run this command on a development database - never on production databases!": "`prisma migrate reset --force` 在检测到偏差时用于重置数据库和迁移历史。仅应在开发数据库上运行此命令——切勿在生产数据库上运行！",
+    "Prisma Studio": "Prisma Studio",
+    "Open Prisma Studio to view data in your database in a pleasing visual ui.": "打开 Prisma Studio，以美观的可视化界面查看数据库中的数据。",
+    "Prisma Platform Login": "Prisma 平台登录",
+    "Login or create an account in order to be able to use Prisma Postgres.": "登录或创建账户以使用 Prisma Postgres。",
+    "Prisma Postgres Create Database": "Prisma Postgres 创建数据库",
+    "Create a new online Prisma Postgres database.": "创建新的在线 Prisma Postgres 数据库。",
+    "The id of workspace in which the new database shall be created. You can leave this blank if you don't have a prisma workspace id. The tool will prompt you provide you with a list of workspaces should the user have multiple workspaces.": "将在其中创建新数据库的工作区 id。如果你没有 prisma 工作区 id，可以留空。如果用户有多个工作区，该工具会提示你提供工作区列表。",
+    "The name for the new database.": "新数据库的名称。",
+    "The region for the new database. If you do not specify a region the tool will return a list of available regions and prompt you to specify one of them.": "新数据库的区域。如果未指定区域，该工具将返回可用区域列表并提示你选择其中一个。",
+    "Prisma Postgres (Cloud)": "Prisma Postgres（云端）",
+    "Prisma Postgres (Local)": "Prisma Postgres（本地）"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "`The ${this.name} server crashed ${this.maxRestartCount+1} times in the last 3 minutes. The server will not be restarted.`",
+          "replace": "`${this.name} 服务器在最近 3 分钟内崩溃了 ${this.maxRestartCount+1} 次。服务器将不会重新启动。`",
+          "count": 1
+        },
+        {
+          "find": "`Couldn't start client ${this._name}`",
+          "replace": "`无法启动客户端 ${this._name}`",
+          "count": 1
+        },
+        {
+          "find": "{title:\"Retry\",id:\"retry\"}",
+          "replace": "{title:\"重试\",id:\"retry\"}",
+          "count": 1
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\"",
+          "count": 1
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\"",
+          "count": 1
+        },
+        {
+          "find": "\"Prisma language server restarted.\"",
+          "replace": "\"Prisma 语言服务器已重启。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Open config\"",
+          "replace": "\"打开配置\"",
+          "count": 1
+        },
+        {
+          "find": "\"Show details\"",
+          "replace": "\"显示详情\"",
+          "count": 1
+        },
+        {
+          "find": "`Prisma could not load \"${gf.workspace.asRelativePath(e)}\". Formatting and other language features are unavailable until the configuration loads.`",
+          "replace": "`Prisma 无法加载 \"${gf.workspace.asRelativePath(e)}\"。在配置加载之前，格式化和其它语言功能不可用。`",
+          "count": 1
+        },
+        {
+          "find": "`Automatic Prisma ORM 8 CLI installation failed in workspace \"${e.name}\". Install \"prisma@latest\" manually.`",
+          "replace": "`在工作区 \"${e.name}\" 中自动安装 Prisma ORM 8 CLI 失败。请手动安装 \"prisma@latest\"。`",
+          "count": 1
+        },
+        {
+          "find": "\"Prisma ORM 8 CLI was installed, but the language server could not restart.\"",
+          "replace": "\"Prisma ORM 8 CLI 已安装，但语言服务器无法重启。\"",
+          "count": 1
+        },
+        {
+          "find": "{title:\"Install prisma@latest\"}",
+          "replace": "{title:\"安装 prisma@latest\"}",
+          "count": 1
+        },
+        {
+          "find": "`The Prisma ORM 8 CLI is required for autocomplete, formatting, and error checking in workspace \"${r.name}\".`",
+          "replace": "`工作区 \"${r.name}\" 中的自动补全、格式化和错误检查需要 Prisma ORM 8 CLI。`",
+          "count": 1
+        },
+        {
+          "find": "{title:\"Continue without language features\",isCloseAffordance:!0}",
+          "replace": "{title:\"不使用语言功能继续\",isCloseAffordance:!0}",
+          "count": 1
+        },
+        {
+          "find": "`Choose a package manager to install prisma@latest in \"${e.name}\"`",
+          "replace": "`选择用于在 \"${e.name}\" 中安装 prisma@latest 的包管理器`",
+          "count": 1
+        },
+        {
+          "find": "\"Install Prisma ORM 8 CLI\"",
+          "replace": "\"安装 Prisma ORM 8 CLI\"",
+          "count": 1
+        },
+        {
+          "find": "`${e} aborted: ${n.message}`",
+          "replace": "`${e} 已中止：${n.message}`",
+          "count": 1
+        },
+        {
+          "find": "`${e} failed: ${n.message}`",
+          "replace": "`${e} 失败：${n.message}`",
+          "count": 1
+        },
+        {
+          "find": "`${e} failed: An unknown error occurred`",
+          "replace": "`${e} 失败：发生未知错误`",
+          "count": 1
+        },
+        {
+          "find": "\"Unexpected error, no database was returned\"",
+          "replace": "\"发生意外错误，未返回数据库\"",
+          "count": 1
+        },
+        {
+          "find": "`Invalid region: ${r}. Available regions: ${n.map(o=>o.id).join(\", \")}.`",
+          "replace": "`无效区域：${r}。可用区域：${n.map(o=>o.id).join(\"、\")}。`",
+          "count": 1
+        },
+        {
+          "find": "\"Select the workspace\"",
+          "replace": "\"选择工作区\"",
+          "count": 1
+        },
+        {
+          "find": "\"Workspace is required\"",
+          "replace": "\"必须选择工作区\"",
+          "count": 1
+        },
+        {
+          "find": "\"Workspace not found. Please try again.\"",
+          "replace": "\"未找到工作区。请重试。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Workspace connected!\"",
+          "replace": "\"工作区已连接！\"",
+          "count": 1
+        },
+        {
+          "find": "\"Login to Workspace failed! Please try again.\"",
+          "replace": "\"登录工作区失败！请重试。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Select the region for the database in this new project\"",
+          "replace": "\"为新项目中的数据库选择区域\"",
+          "count": 1
+        },
+        {
+          "find": "\"Region is required\"",
+          "replace": "\"必须选择区域\"",
+          "count": 1
+        },
+        {
+          "find": "\"Choose a project\"",
+          "replace": "\"选择项目\"",
+          "count": 1
+        },
+        {
+          "find": "\"Create Project\"",
+          "replace": "\"创建项目\"",
+          "count": 2
+        },
+        {
+          "find": "\"Delete Project\"",
+          "replace": "\"删除项目\"",
+          "count": 1
+        },
+        {
+          "find": "\"No project selected\"",
+          "replace": "\"未选择项目\"",
+          "count": 1
+        },
+        {
+          "find": "\"Enter the name of the new project\"",
+          "replace": "\"输入新项目的名称\"",
+          "count": 1
+        },
+        {
+          "find": "\"Project name is required\"",
+          "replace": "\"必须填写项目名称\"",
+          "count": 1
+        },
+        {
+          "find": "\"Enter the name of the remote database\"",
+          "replace": "\"输入远程数据库的名称\"",
+          "count": 1
+        },
+        {
+          "find": "\"Name is required\"",
+          "replace": "\"必须填写名称\"",
+          "count": 1
+        },
+        {
+          "find": "\"Enter your Prisma Postgres database URL\"",
+          "replace": "\"输入 Prisma Postgres 数据库 URL\"",
+          "count": 1
+        },
+        {
+          "find": "\"A valid URL is required to launch Prisma Studio.\"",
+          "replace": "\"启动 Prisma Studio 需要有效的 URL。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Enter your `prisma dev` instance name\"",
+          "replace": "\"输入 `prisma dev` 实例名称\"",
+          "count": 1
+        },
+        {
+          "find": "\"Project created\"",
+          "replace": "\"项目已创建\"",
+          "count": 1
+        },
+        {
+          "find": "\"Project deleted\"",
+          "replace": "\"项目已删除\"",
+          "count": 1
+        },
+        {
+          "find": "\"Database created\"",
+          "replace": "\"数据库已创建\"",
+          "count": 1
+        },
+        {
+          "find": "\"Database deleted\"",
+          "replace": "\"数据库已删除\"",
+          "count": 1
+        },
+        {
+          "find": "\"Creating project with database...\"",
+          "replace": "\"正在创建项目及数据库...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Creating remote database...\"",
+          "replace": "\"正在创建远程数据库...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Deploying remote database...\"",
+          "replace": "\"正在部署远程数据库...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Deleting project...\"",
+          "replace": "\"正在删除项目...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Deleting database...\"",
+          "replace": "\"正在删除数据库...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Creating connection string...\"",
+          "replace": "\"正在创建连接字符串...\"",
+          "count": 4
+        },
+        {
+          "find": "\"Downloading data...\"",
+          "replace": "\"正在下载数据...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Resetting database...\"",
+          "replace": "\"正在重置数据库...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Starting Prisma Workspace login...\"",
+          "replace": "\"正在启动 Prisma 工作区登录...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Waiting for Prisma login to finish...\"",
+          "replace": "\"正在等待 Prisma 登录完成...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Login cancelled.\"",
+          "replace": "\"登录已取消。\"",
+          "count": 2
+        },
+        {
+          "find": "\"Login timed out. Please try again.\"",
+          "replace": "\"登录超时。请重试。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Session expired. Please sign in to continue.\"",
+          "replace": "\"会话已过期。请登录后继续。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Error creating project. Please try again.\"",
+          "replace": "\"创建项目出错。请重试。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Logging in to Prisma workspace...\"",
+          "replace": "\"正在登录 Prisma 工作区...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Create Connection String\"",
+          "replace": "\"创建连接字符串\"",
+          "count": 2
+        },
+        {
+          "find": "\"Create connection string\"",
+          "replace": "\"创建连接字符串\"",
+          "count": 2
+        },
+        {
+          "find": "\"Connection string\"",
+          "replace": "\"连接字符串\"",
+          "count": 1
+        },
+        {
+          "find": "\"Connection string created\"",
+          "replace": "\"连接字符串已创建\"",
+          "count": 1
+        },
+        {
+          "find": "\"Copy connection string\"",
+          "replace": "\"复制连接字符串\"",
+          "count": 1
+        },
+        {
+          "find": "\"Create Local Database\"",
+          "replace": "\"创建本地数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Delete Local Database\"",
+          "replace": "\"删除本地数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Deploy Local Database\"",
+          "replace": "\"部署本地数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Stop Local Database\"",
+          "replace": "\"停止本地数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Start Local Database\"",
+          "replace": "\"启动本地数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Get Connection String\"",
+          "replace": "\"获取连接字符串\"",
+          "count": 1
+        },
+        {
+          "find": "\"Create Remote Database\"",
+          "replace": "\"创建远程数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Delete Remote Database\"",
+          "replace": "\"删除远程数据库\"",
+          "count": 1
+        },
+        {
+          "find": "\"Deployment cancelled.\"",
+          "replace": "\"部署已取消。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Deployment was successful!\"",
+          "replace": "\"部署成功！\"",
+          "count": 1
+        },
+        {
+          "find": "\"Prisma Dev URL copied to your clipboard!\"",
+          "replace": "\"Prisma Dev URL 已复制到剪贴板！\"",
+          "count": 1
+        },
+        {
+          "find": "\"You need to login to Prisma to deploy your local Postgres DB.\"",
+          "replace": "\"需要登录 Prisma 才能部署本地 Postgres 数据库。\"",
+          "count": 1
+        },
+        {
+          "find": "\"You need to login to Prisma before you can create a remote database.\"",
+          "replace": "\"需要先登录 Prisma 才能创建远程数据库。\"",
+          "count": 1
+        },
+        {
+          "find": "\"To deploy your Prisma Dev database, you will need to stop the database first. Proceed?\"",
+          "replace": "\"要部署 Prisma Dev 数据库，需要先停止数据库。是否继续？\"",
+          "count": 1
+        },
+        {
+          "find": "\"Yes\"",
+          "replace": "\"是\"",
+          "count": 2
+        },
+        {
+          "find": "\"Sign in now\"",
+          "replace": "\"立即登录\"",
+          "count": 2
+        },
+        {
+          "find": "\"Delete\"",
+          "replace": "\"删除\"",
+          "count": 4
+        },
+        {
+          "find": "\"Cancel\"",
+          "replace": "\"取消\"",
+          "count": 4
+        },
+        {
+          "find": "`No locally stored connection string found for remote database ${r.name}.\n\nDo you want to create a new connection string?`",
+          "replace": "`未找到远程数据库 ${r.name} 的本地已存连接字符串。\n\n是否要创建新的连接字符串？`",
+          "count": 1
+        },
+        {
+          "find": "`To open Studio with this database a connection string is required but no locally stored connection string was found.\n\nDo you want to create a new connection string?`",
+          "replace": "`要使用此数据库打开 Studio 需要连接字符串，但未找到本地已存的连接字符串。\n\n是否要创建新的连接字符串？`",
+          "count": 1
+        },
+        {
+          "find": "`Connection string:\n${n}\n\nWe store this connection string securely in VS Code Secret Storage on this machine. We recommend you store it in another secure place with your application configuration, too.`",
+          "replace": "`连接字符串：\n${n}\n\n我们会将此连接字符串安全地存储在本机的 VS Code 机密存储中。我们建议你也在应用程序配置中另存一份到其他安全位置。`",
+          "count": 1
+        },
+        {
+          "find": "\"Do not ask me again\"",
+          "replace": "\"不再询问\"",
+          "count": 4
+        },
+        {
+          "find": "\"Pin this workspace to Prisma 6\"",
+          "replace": "\"将此工作区固定到 Prisma 6\"",
+          "count": 2
+        },
+        {
+          "find": "\"Unpin this workspace from Prisma 6\"",
+          "replace": "\"取消将此工作区固定到 Prisma 6\"",
+          "count": 2
+        },
+        {
+          "find": "\"Pinned workspace to Prisma 6.\"",
+          "replace": "\"已将工作区固定到 Prisma 6。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Unpinned workspace from Prisma 6.\"",
+          "replace": "\"已取消将工作区固定到 Prisma 6。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Your Prisma schema file contains a datasource URL, which is not supported in Prisma 7. If you intend to use Prisma 6, press the button below to pin the current workspace to Prisma 6. If you want to continue using Prisma 7, you can ignore this message.\"",
+          "replace": "\"你的 Prisma schema 文件包含 datasource URL，这在 Prisma 7 中不受支持。如果你想使用 Prisma 6，请按下方按钮将当前工作区固定到 Prisma 6。如果你想继续使用 Prisma 7，可以忽略此消息。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Your Prisma schema file is missing the datasource URL and the current workspace is pinned to Prisma 6. The datasource URL is required in Prisma 6, but no longer expected in Prisma 7. If you intend to use Prisma 7, press the button below to unpin the current workspace from Prisma 6. If you want to continue using Prisma 6, you can ignore this message.\"",
+          "replace": "\"你的 Prisma schema 文件缺少 datasource URL，且当前工作区已固定到 Prisma 6。Prisma 6 需要 datasource URL，而 Prisma 7 不再需要。如果你想使用 Prisma 7，请按下方按钮取消将当前工作区固定到 Prisma 6。如果你想继续使用 Prisma 6，可以忽略此消息。\"",
+          "count": 1
+        },
+        {
+          "find": "`The VS Code Color Theme '${e}' you are using unfortunately does not fully support syntax highlighting. We suggest you switch to '${r}' which does fully support it and will give you a better experience.`",
+          "replace": "`你正在使用的 VS Code 配色主题 '${e}' 遗憾的是不完全支持语法高亮。我们建议你切换到完全支持它的 '${r}'，以获得更好的体验。`",
+          "count": 1
+        },
+        {
+          "find": "\"You have both versions (Insider and Stable) of the Prisma VS Code extension enabled in your workspace. Please uninstall or disable one of them for a better experience.\"",
+          "replace": "\"你的工作区同时启用了 Prisma VS Code 扩展的两个版本（Insider 和 Stable）。请卸载或禁用其中一个以获得更好的体验。\"",
+          "count": 1
+        },
+        {
+          "find": "`Prisma Studio is not supported for the \"${A}\" protocol.`",
+          "replace": "`Prisma Studio 不支持 \"${A}\" 协议。`",
+          "count": 1
+        },
+        {
+          "find": "\"Prisma Generate\"",
+          "replace": "\"Prisma 生成\"",
+          "count": 1
+        },
+        {
+          "find": "\"Running Prisma Studio...\"",
+          "replace": "\"正在运行 Prisma Studio...\"",
+          "count": 1
+        },
+        {
+          "find": "\"Getting Prisma migrate status...\"",
+          "replace": "\"正在获取 Prisma migrate 状态...\"",
+          "count": 1
+        },
+        {
+          "find": "`Running \\`prisma migrate dev\\` with name ${r.input.name}...`",
+          "replace": "`正在以名称 ${r.input.name} 运行 \\`prisma migrate dev\\`...`",
+          "count": 1
+        },
+        {
+          "find": "`Project ${u.project.name} created successfully.`",
+          "replace": "`项目 ${u.project.name} 创建成功。`",
+          "count": 1
+        },
+        {
+          "find": "`You can now connect to the database via the connection string: ${u.database.connectionString}`",
+          "replace": "`你现在可以通过连接字符串连接到数据库：${u.database.connectionString}`",
+          "count": 1
+        },
+        {
+          "find": "\"Running prisma generate:\"",
+          "replace": "\"正在运行 prisma generate：\"",
+          "count": 1
+        },
+        {
+          "find": "tooltip:'Run \"prisma generate\"'",
+          "replace": "tooltip:'运行 \"prisma generate\"'",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

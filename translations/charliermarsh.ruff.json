@@ -1,0 +1,146 @@
+{
+  "id": "charliermarsh.ruff",
+  "displayName": "Ruff",
+  "testedVersion": "2026.102.0",
+  "notes": "Ruff 无 l10n / package.nls 资源（源码仅两处 vscode.l10n.t，无 bundle）；界面文案硬编码在 package.json 和 dist/extension.js。规则包用 manifestTexts 翻译清单显示字段，用精确片段替换翻译运行期提示（含“Python Environments”按钮文本与比较同步替换）。",
+  "manifestTexts": {
+    "A Visual Studio Code extension with support for the Ruff linter and formatter for Python.": "为 Python 提供 Ruff 代码检查器和格式化程序支持的 Visual Studio Code 扩展。",
+    "Whether to use the native language server, [`ruff-lsp`](https://github.com/astral-sh/ruff-lsp) or automatically decide between the two based on the Ruff version and extension settings.": "是使用原生语言服务器还是 [`ruff-lsp`](https://github.com/astral-sh/ruff-lsp)，或根据 Ruff 版本和扩展设置自动在两者之间决定。",
+    "**Deprecated**: Please remove this setting. The extension now always uses the native language server. Refer to the [migration guide](https://docs.astral.sh/ruff/editors/migration) for more information.": "**已弃用**：请移除此设置。扩展现在始终使用原生语言服务器。详情请参阅[迁移指南](https://docs.astral.sh/ruff/editors/migration)。",
+    "Deprecated: Please remove this setting. The extension now always uses the native language server.": "已弃用：请移除此设置。扩展现在始终使用原生语言服务器。",
+    "Configuration overrides for Ruff. See [the documentation](https://docs.astral.sh/ruff/editors/settings/#configuration) for more details.": "Ruff 的配置覆盖项。详情请参阅[文档](https://docs.astral.sh/ruff/editors/settings/#configuration)。",
+    "Path to a `ruff.toml` or `pyproject.toml` file to use for configuration.": "用于配置的 `ruff.toml` 或 `pyproject.toml` 文件路径。",
+    "Inline JSON configuration for Ruff settings (e.g., `{ \"line-length\": 100 }`). *Added in Ruff 0.9.8.*": "Ruff 设置的内联 JSON 配置（例如 `{ \"line-length\": 100 }`）。*添加于 Ruff 0.9.8。*",
+    "Enable [preview mode](https://docs.astral.sh/ruff/settings/#lint_preview) for the linter; enables unstable rules and fixes.": "为 linter 启用[预览模式](https://docs.astral.sh/ruff/settings/#lint_preview)；启用不稳定的规则和修复。",
+    "Set rule codes to enable. Use `ALL` to enable all rules. See [the documentation](https://docs.astral.sh/ruff/settings/#lint_select) for more details.": "设置要启用的规则代码。使用 `ALL` 启用所有规则。详情请参阅[文档](https://docs.astral.sh/ruff/settings/#lint_select)。",
+    "Enable additional rule codes on top of existing configuration, instead of overriding it. Use `ALL` to enable all rules.": "在现有配置之上启用额外规则代码，而不是覆盖现有配置。使用 `ALL` 启用所有规则。",
+    "Set rule codes to disable. See [the documentation](https://docs.astral.sh/ruff/settings/#lint_ignore) for more details.": "设置要禁用的规则代码。详情请参阅[文档](https://docs.astral.sh/ruff/settings/#lint_ignore)。",
+    "Whether to enable linting. Set to `false` to use Ruff exclusively as a formatter.": "是否启用代码检查。设为 `false` 可仅将 Ruff 用作格式化程序。",
+    "The backend to use for formatting.": "用于格式化的后端。",
+    "Use Ruff's built-in formatter.": "使用 Ruff 内置的格式化程序。",
+    "Use uv for formatting (requires uv >= 0.8.13)": "使用 uv 进行格式化（需要 uv >= 0.8.13）",
+    "Enable [preview mode](https://docs.astral.sh/ruff/settings/#format_preview) for the formatter; enables unstable formatting.": "为格式化程序启用[预览模式](https://docs.astral.sh/ruff/settings/#format_preview)；启用不稳定的格式化。",
+    "Path to a custom `ruff` executable, e.g., `[\"/path/to/ruff\"]`.": "自定义 `ruff` 可执行文件的路径，例如 `[\"/path/to/ruff\"]`。",
+    "Strategy for loading the `ruff` executable. `fromEnvironment` picks up Ruff from the environment, falling back to the bundled version if needed. `useBundled` uses the version bundled with the extension.": "加载 `ruff` 可执行文件的策略。`fromEnvironment` 从环境中获取 Ruff，必要时回退到捆绑版本。`useBundled` 使用扩展捆绑的版本。",
+    "Look for `ruff` using the configured interpreter, or in the active Python environment when the Python Environments or Python extension is available. Fall back to `PATH`, then the bundled version.": "使用配置的解释器或活动 Python 环境（如果安装了 Python Environments 或 Python 扩展）查找 `ruff`。依次回退到 `PATH` 和捆绑版本。",
+    "Always use the bundled version of `ruff`.": "始终使用捆绑的 `ruff` 版本。",
+    "Path to a Python executable or environment directory used to find the `ruff` executable. Python 3.8 or later is required. This setting works without the Python Environments or Python extension.": "用于查找 `ruff` 可执行文件的 Python 可执行文件或环境目录路径。需要 Python 3.8 或更高版本。此设置无需 Python Environments 或 Python 扩展即可工作。",
+    "Whether to enable the Ruff extension.": "是否启用 Ruff 扩展。",
+    "Whether to register Ruff as capable of handling `source.organizeImports` actions.": "是否将 Ruff 注册为能够处理 `source.organizeImports` 操作。",
+    "Whether to register Ruff as capable of handling `source.fixAll` actions.": "是否将 Ruff 注册为能够处理 `source.fixAll` 操作。",
+    "Enable the Quick Fix.": "启用快速修复。",
+    "Whether to display Quick Fix actions to autofix violations.": "是否显示用于自动修复违规的快速修复操作。",
+    "Whether to display Quick Fix actions to disable rules via `noqa` suppression comments.": "是否显示通过 `noqa` 抑制注释来禁用规则的快速修复操作。",
+    "Whether to show syntax error diagnostics.": "是否显示语法错误诊断。",
+    "Controls the log level of the language server.": "控制语言服务器的日志级别。",
+    "Path to the log file for the language server.": "语言服务器的日志文件路径。",
+    "Traces the communication between VS Code and the Ruff language server.": "跟踪 VS Code 与 Ruff 语言服务器之间的通信。",
+    "Set paths for the linter and formatter to ignore. See [the documentation](https://docs.astral.sh/ruff/settings/#lint_exclude) for more details.": "设置 linter 和格式化程序要忽略的路径。详情请参阅[文档](https://docs.astral.sh/ruff/settings/#lint_exclude)。",
+    "Set the [line length](https://docs.astral.sh/ruff/settings/#line-length) used by the formatter and linter. Must be greater than 0. Ruff 0.15.12 or older uses a maximum of 320.": "设置格式化程序和 linter 使用的[行长度](https://docs.astral.sh/ruff/settings/#line-length)。必须大于 0。Ruff 0.15.12 或更早版本最大为 320。",
+    "The default strategy - configuration set in the editor takes priority over configuration set in `.toml` files.": "默认策略：编辑器中的配置优先于 `.toml` 文件中的配置。",
+    "An alternative strategy - configuration set in `.toml` files takes priority over configuration set in the editor.": "替代策略：`.toml` 文件中的配置优先于编辑器中的配置。",
+    "An alternative strategy - configuration set in `.toml` files is ignored entirely.": "替代策略：完全忽略 `.toml` 文件中的配置。",
+    "The preferred method of resolving configuration in the editor with local configuration from `.toml` files.": "将编辑器配置与 `.toml` 文件中的本地配置结合解析的首选方式。",
+    "Fix all auto-fixable problems": "修复所有可自动修复的问题",
+    "Format document": "格式化文档",
+    "Format imports": "格式化导入",
+    "Print debug information": "打印调试信息",
+    "Restart Server": "重启服务器",
+    "Show client logs": "显示客户端日志",
+    "Show server logs": "显示服务器日志",
+    "Reset to bundled version": "重置为捆绑版本",
+    "Use from environment": "从环境使用",
+    "Use bundled version": "使用捆绑版本"
+  },
+  "l10nDir": "./l10n",
+  "l10nBundleZhCn": {
+    "Server failed to start.": "服务器启动失败。",
+    "Open logs": "打开日志"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "`Failed to print debug information. Please consider opening an issue at ${u} with steps to reproduce.`",
+          "replace": "`打印调试信息失败。请考虑在 ${u} 提交包含复现步骤的 issue。`",
+          "count": 1
+        },
+        {
+          "find": "`Failed to execute the command '${t}'. Please consider opening an issue at ${u} with steps to reproduce.`",
+          "replace": "`执行命令 '${t}' 失败。请考虑在 ${u} 提交包含复现步骤的 issue。`",
+          "count": 1
+        },
+        {
+          "find": "\"Unexpected error while trying to find the Ruff binary. See the logs for more details.\"",
+          "replace": "\"查找 Ruff 二进制文件时发生意外错误。详情请查看日志。\"",
+          "count": 1
+        },
+        {
+          "find": "`Ruff server requires Ruff ${(0,b.versionToString)(b.MINIMUM_NATIVE_SERVER_VERSION)}, but found ${(0,b.versionToString)(u)} at ${a} instead. Please upgrade Ruff or use the bundled executable by clearing '${t}.path' and setting '${t}.importStrategy' to 'useBundled'.`",
+          "replace": "`Ruff 服务器需要 Ruff ${(0,b.versionToString)(b.MINIMUM_NATIVE_SERVER_VERSION)}，但在 ${a} 处找到的是 ${(0,b.versionToString)(u)}。请升级 Ruff，或清空 '${t}.path' 并将 '${t}.importStrategy' 设为 'useBundled' 以使用捆绑的可执行文件。`",
+          "count": 1
+        },
+        {
+          "find": "\"Show Logs\"",
+          "replace": "\"查看日志\"",
+          "count": 2
+        },
+        {
+          "find": "\"ruff-lsp is no longer supported. The extension now uses Ruff's native language server. Please remove ruff.nativeServer from your settings. Refer to the [migration guide](https://docs.astral.sh/ruff/editors/migration/) for more information.\"",
+          "replace": "\"不再支持 ruff-lsp。扩展现在使用 Ruff 的原生语言服务器。请从设置中移除 ruff.nativeServer。详情请参阅[迁移指南](https://docs.astral.sh/ruff/editors/migration/)。\"",
+          "count": 1
+        },
+        {
+          "find": "`Inline configuration support was added in Ruff ${(0,l.versionToString)(l.INLINE_CONFIGURATION_VERSION)} (current version is ${(0,l.versionToString)(e)}). Please update your Ruff version to use this feature.`",
+          "replace": "`内联配置支持是在 Ruff ${(0,l.versionToString)(l.INLINE_CONFIGURATION_VERSION)} 中添加的（当前版本为 ${(0,l.versionToString)(e)}）。请更新 Ruff 版本以使用此功能。`",
+          "count": 1
+        },
+        {
+          "find": "`The following code actions in 'notebook.codeActionsOnSave' could lead to unexpected behavior: ${JSON.stringify(i)}. Consider using ${JSON.stringify(i.map(e=>`notebook.${e}`))} instead. For more information, refer to [this FAQ section](https://docs.astral.sh/ruff/faq/#source-code-actions-in-notebooks).`",
+          "replace": "`'notebook.codeActionsOnSave' 中的以下代码操作可能导致意外行为：${JSON.stringify(i)}。建议改用 ${JSON.stringify(i.map(e=>`notebook.${e}`))}。详情请参阅[此 FAQ 部分](https://docs.astral.sh/ruff/faq/#source-code-actions-in-notebooks)。`",
+          "count": 1
+        },
+        {
+          "find": "`The following code actions in 'notebook.codeActionsOnSave' will lead to unexpected behavior: ${JSON.stringify(r)}. Please use ${JSON.stringify(r.map(e=>`notebook.${e}`))} instead. For more information, refer to [this FAQ section](https://docs.astral.sh/ruff/faq/#source-code-actions-in-notebooks).`",
+          "replace": "`'notebook.codeActionsOnSave' 中的以下代码操作将导致意外行为：${JSON.stringify(r)}。请改用 ${JSON.stringify(r.map(e=>`notebook.${e}`))}。详情请参阅[此 FAQ 部分](https://docs.astral.sh/ruff/faq/#source-code-actions-in-notebooks)。`",
+          "count": 1
+        },
+        {
+          "find": "\"To enable or disable Ruff after changing the `enable` setting, you must restart VS Code.\"",
+          "replace": "\"更改 `enable` 设置后，必须重启 VS Code 才能启用或禁用 Ruff。\"",
+          "count": 1
+        },
+        {
+          "find": "c.window.showInformationMessage(t,\"Python Environments\",\"Python\").then(e=>{const t=\"Python Environments\"===e?l.PYTHON_ENVIRONMENTS_EXTENSION_ID:\"Python\"===e?l.PYTHON_EXTENSION_ID:void 0;",
+          "replace": "c.window.showInformationMessage(t,\"Python 环境\",\"Python\").then(e=>{const t=\"Python 环境\"===e?l.PYTHON_ENVIRONMENTS_EXTENSION_ID:\"Python\"===e?l.PYTHON_EXTENSION_ID:void 0;",
+          "count": 1
+        },
+        {
+          "find": "\"No Python environment extension is available. Ruff will use a configured, globally installed, or bundled executable. Install the Python Environments or Python extension to load a Ruff binary from the activated Python environment, then reload VS Code. [Learn more](https://github.com/astral-sh/ruff-vscode#requirements).\"",
+          "replace": "\"没有可用的 Python 环境扩展。Ruff 将使用配置的、全局安装的或捆绑的可执行文件。安装 Python Environments 或 Python 扩展以从激活的 Python 环境加载 Ruff 二进制文件，然后重新加载 VS Code。[了解更多](https://github.com/astral-sh/ruff-vscode#requirements)。\"",
+          "count": 1
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\"",
+          "count": 1
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\"",
+          "count": 1
+        },
+        {
+          "find": "\"Stopping server failed\"",
+          "replace": "\"停止服务器失败\"",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

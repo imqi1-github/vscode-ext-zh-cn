@@ -1,0 +1,371 @@
+{
+  "id": "github.vscode-github-actions",
+  "displayName": "GitHub Actions",
+  "testedVersion": "0.32.3",
+  "notes": "GitHub Actions 无 l10n / package.nls；清单显示字段用 manifestTexts，dist/extension-node.js 与 dist/extension-web.js 的视图树节点/空状态/登录与刷新通知/QuickPick 与 InputBox 提示/调试作业提示用精确片段替换。",
+  "manifestTexts": {
+    "GitHub Actions workflows and runs for github.com hosted repositories in VS Code": "在 VS Code 中查看 github.com 托管仓库的 GitHub Actions 工作流和运行记录",
+    "GitHub Actions": "GitHub Actions",
+    "Workflows to show in the status bar, identified by their paths": "要在状态栏中显示的工作流，用其路径标识",
+    "Auto-refresh pinned workflows. Note: this uses polling and counts against your GitHub API rate limit": "自动刷新固定的工作流。注意：这会使用轮询，并计入 GitHub API 速率限制",
+    "Time to wait between calls to update pinned workflows in seconds": "更新固定工作流之间的等待时间（秒）",
+    "The name of the repository's git remote that points to GitHub": "仓库中指向 GitHub 的 git 远程名称",
+    "If this is set to true, use the auth provider for the GitHub Enterprise URL configured in `github-enterprise.uri`": "如果设为 true，则为 `github-enterprise.uri` 中配置的 GitHub Enterprise URL 使用认证提供程序",
+    "Debug Running Job…": "调试运行中的作业…",
+    "Refresh": "刷新",
+    "Refresh current branch": "刷新当前分支",
+    "Open workflow run": "打开工作流运行记录",
+    "Open workflow": "打开工作流",
+    "Trigger workflow": "触发工作流",
+    "View job logs": "查看作业日志",
+    "View step logs": "查看步骤日志",
+    "Rerun workflow run": "重新运行工作流",
+    "Cancel workflow run": "取消工作流运行",
+    "Add new secret": "添加新机密",
+    "Copy secret name": "复制机密名称",
+    "Update secret": "更新机密",
+    "Delete secret": "删除机密",
+    "Add new variable": "添加新变量",
+    "Update variable": "更新变量",
+    "Delete variable": "删除变量",
+    "Copy variable name": "复制变量名称",
+    "Copy variable value": "复制变量值",
+    "Pin workflow": "固定工作流",
+    "Unpin workflow": "取消固定工作流",
+    "Sign in to GitHub": "登录到 GitHub",
+    "Current Branch": "当前分支",
+    "Workflows": "工作流",
+    "Settings": "设置",
+    "Sign in to GitHub to display runs, workflows, and configure Actions settings.\n[Sign in to GitHub](command:github-actions.sign-in)": "登录到 GitHub 以显示运行记录、工作流并配置 Actions 设置。\n[登录到 GitHub](command:github-actions.sign-in)",
+    "Unable to connect to the GitHub API, please check your internet connection.\n[Refresh](command:github-actions.explorer.refresh)": "无法连接到 GitHub API，请检查网络连接。\n[刷新](command:github-actions.explorer.refresh)",
+    "No GitHub repositories found. Please open a folder that contains a GitHub repository.": "未找到 GitHub 仓库。请打开包含 GitHub 仓库的文件夹。"
+  },
+  "files": {
+    "dist/extension-node.js": {
+      "edits": [
+        {
+          "find": "\"Sign in to GitHub to access your repositories and GitHub Actions workflows.\"",
+          "replace": "\"登录到 GitHub 以访问你的仓库和 GitHub Actions 工作流。\""
+        },
+        {
+          "find": "\"Unable to refresh, could not reach GitHub API\"",
+          "replace": "\"无法刷新，无法连接 GitHub API\"",
+          "count": 3
+        },
+        {
+          "find": "\"Repository Secrets\"",
+          "replace": "\"仓库机密\""
+        },
+        {
+          "find": "\"Repository Variables\"",
+          "replace": "\"仓库变量\""
+        },
+        {
+          "find": "\"Secrets\"",
+          "replace": "\"机密\"",
+          "count": 2
+        },
+        {
+          "find": "\"Variables\"",
+          "replace": "\"变量\"",
+          "count": 2
+        },
+        {
+          "find": "\"No repository secrets defined\"",
+          "replace": "\"未定义仓库机密\""
+        },
+        {
+          "find": "\"No repository variables defined\"",
+          "replace": "\"未定义仓库变量\""
+        },
+        {
+          "find": "\"No environment secrets defined\"",
+          "replace": "\"未定义环境机密\""
+        },
+        {
+          "find": "\"No environment variables defined\"",
+          "replace": "\"未定义环境变量\""
+        },
+        {
+          "find": "\"No organization secrets shared with this repository\"",
+          "replace": "\"没有与此仓库共享的组织机密\""
+        },
+        {
+          "find": "\"No organization variables shared with this repository\"",
+          "replace": "\"没有与此仓库共享的组织变量\""
+        },
+        {
+          "find": "placeHolder:\"Which event to trigger?\"",
+          "replace": "placeHolder:\"要触发哪个事件？\""
+        },
+        {
+          "find": "prompt:\"Enter `event_type` to dispatch to the repository\"",
+          "replace": "prompt:\"输入要发送到仓库的 `event_type`\""
+        },
+        {
+          "find": "prompt:\"Enter ref to trigger workflow on\"",
+          "replace": "prompt:\"输入要触发工作流的分支或 ref\""
+        },
+        {
+          "find": "prompt:\"Enter name for new secret\"",
+          "replace": "prompt:\"输入新机密的名称\""
+        },
+        {
+          "find": "prompt:\"Enter the new secret value\"",
+          "replace": "prompt:\"输入新的机密值\"",
+          "count": 2
+        },
+        {
+          "find": "prompt:\"Enter the new variable name\"",
+          "replace": "prompt:\"输入新的变量名称\""
+        },
+        {
+          "find": "prompt:\"Enter the new variable value\"",
+          "replace": "prompt:\"输入新的变量值\"",
+          "count": 2
+        },
+        {
+          "find": "placeHolder:\"Variable name\"",
+          "replace": "placeHolder:\"变量名称\""
+        },
+        {
+          "find": "\"A job URL is required\"",
+          "replace": "\"必须提供作业 URL\""
+        },
+        {
+          "find": "\"GitHub authentication is required to connect to the Actions job debugger. Please sign in and try again.\"",
+          "replace": "\"连接 Actions 作业调试器需要 GitHub 身份验证。请登录后重试。\""
+        },
+        {
+          "find": "\"Debugger is not available for this job. Make sure the job is running with debugging enabled.\"",
+          "replace": "\"此作业无法使用调试器。请确保作业已启用调试运行。\""
+        },
+        {
+          "find": "\"Permission denied. You may need to re-authenticate or check your access to this repository.\"",
+          "replace": "\"权限被拒绝。你可能需要重新验证身份或检查对此仓库的访问权限。\""
+        },
+        {
+          "find": "\"Failed to start the debug session. Check the GitHub Actions output for details.\"",
+          "replace": "\"启动调试会话失败。详情请查看 GitHub Actions 输出。\""
+        },
+        {
+          "find": "title:\"Connect to Actions Job Debugger\"",
+          "replace": "title:\"连接到 Actions 作业调试器\""
+        },
+        {
+          "find": "prompt:\"Paste the URL of the Actions job to debug\"",
+          "replace": "prompt:\"粘贴要调试的 Actions 作业 URL\""
+        },
+        {
+          "find": "showErrorMessage(`Input ${e} is required`)",
+          "replace": "showErrorMessage(`输入 ${e} 为必填项`)"
+        },
+        {
+          "find": "`Could not create workflow dispatch: ${e?.message}`",
+          "replace": "`无法创建工作流触发事件：${e?.message}`"
+        },
+        {
+          "find": "`Could not rerun workflow: '${e.message}'`",
+          "replace": "`无法重新运行工作流：'${e.message}'`"
+        },
+        {
+          "find": "`Could not cancel workflow: '${e.message}'`",
+          "replace": "`无法取消工作流：'${e.message}'`"
+        },
+        {
+          "find": "`Are you sure you want to delete ${r.name}?`",
+          "replace": "`确定要删除 ${r.name} 吗？`",
+          "count": 2
+        },
+        {
+          "find": "\"Deleting this secret cannot be undone and may impact workflows in this repository\"",
+          "replace": "\"删除此机密后无法撤销，并可能影响此仓库中的工作流\""
+        },
+        {
+          "find": "\"Deleting this variable cannot be undone and may impact workflows in this repository\"",
+          "replace": "\"删除此变量后无法撤销，并可能影响此仓库中的工作流\""
+        },
+        {
+          "find": "`Copied ${t.name}`",
+          "replace": "`已复制 ${t.name}`",
+          "count": 2
+        },
+        {
+          "find": "`Copied ${t.value}`",
+          "replace": "`已复制 ${t.value}`"
+        },
+        {
+          "find": "`Workflow ${t.path} not found in current workspace`",
+          "replace": "`当前工作区中未找到工作流 ${t.path}`"
+        },
+        {
+          "find": "\"GitHub Actions job debugging is only available in desktop VS Code.\"",
+          "replace": "\"GitHub Actions 作业调试仅在桌面版 VS Code 中可用。\""
+        }
+      ]
+    },
+    "dist/extension-web.js": {
+      "edits": [
+        {
+          "find": "\"Sign in to GitHub to access your repositories and GitHub Actions workflows.\"",
+          "replace": "\"登录到 GitHub 以访问你的仓库和 GitHub Actions 工作流。\""
+        },
+        {
+          "find": "\"Unable to refresh, could not reach GitHub API\"",
+          "replace": "\"无法刷新，无法连接 GitHub API\"",
+          "count": 3
+        },
+        {
+          "find": "\"Repository Secrets\"",
+          "replace": "\"仓库机密\""
+        },
+        {
+          "find": "\"Repository Variables\"",
+          "replace": "\"仓库变量\""
+        },
+        {
+          "find": "\"Secrets\"",
+          "replace": "\"机密\"",
+          "count": 2
+        },
+        {
+          "find": "\"Variables\"",
+          "replace": "\"变量\"",
+          "count": 2
+        },
+        {
+          "find": "\"No repository secrets defined\"",
+          "replace": "\"未定义仓库机密\""
+        },
+        {
+          "find": "\"No repository variables defined\"",
+          "replace": "\"未定义仓库变量\""
+        },
+        {
+          "find": "\"No environment secrets defined\"",
+          "replace": "\"未定义环境机密\""
+        },
+        {
+          "find": "\"No environment variables defined\"",
+          "replace": "\"未定义环境变量\""
+        },
+        {
+          "find": "\"No organization secrets shared with this repository\"",
+          "replace": "\"没有与此仓库共享的组织机密\""
+        },
+        {
+          "find": "\"No organization variables shared with this repository\"",
+          "replace": "\"没有与此仓库共享的组织变量\""
+        },
+        {
+          "find": "placeHolder:\"Which event to trigger?\"",
+          "replace": "placeHolder:\"要触发哪个事件？\""
+        },
+        {
+          "find": "prompt:\"Enter `event_type` to dispatch to the repository\"",
+          "replace": "prompt:\"输入要发送到仓库的 `event_type`\""
+        },
+        {
+          "find": "prompt:\"Enter ref to trigger workflow on\"",
+          "replace": "prompt:\"输入要触发工作流的分支或 ref\""
+        },
+        {
+          "find": "prompt:\"Enter name for new secret\"",
+          "replace": "prompt:\"输入新机密的名称\""
+        },
+        {
+          "find": "prompt:\"Enter the new secret value\"",
+          "replace": "prompt:\"输入新的机密值\"",
+          "count": 2
+        },
+        {
+          "find": "prompt:\"Enter the new variable name\"",
+          "replace": "prompt:\"输入新的变量名称\""
+        },
+        {
+          "find": "prompt:\"Enter the new variable value\"",
+          "replace": "prompt:\"输入新的变量值\"",
+          "count": 2
+        },
+        {
+          "find": "placeHolder:\"Variable name\"",
+          "replace": "placeHolder:\"变量名称\""
+        },
+        {
+          "find": "\"A job URL is required\"",
+          "replace": "\"必须提供作业 URL\""
+        },
+        {
+          "find": "\"GitHub authentication is required to connect to the Actions job debugger. Please sign in and try again.\"",
+          "replace": "\"连接 Actions 作业调试器需要 GitHub 身份验证。请登录后重试。\""
+        },
+        {
+          "find": "\"Debugger is not available for this job. Make sure the job is running with debugging enabled.\"",
+          "replace": "\"此作业无法使用调试器。请确保作业已启用调试运行。\""
+        },
+        {
+          "find": "\"Permission denied. You may need to re-authenticate or check your access to this repository.\"",
+          "replace": "\"权限被拒绝。你可能需要重新验证身份或检查对此仓库的访问权限。\""
+        },
+        {
+          "find": "\"Failed to start the debug session. Check the GitHub Actions output for details.\"",
+          "replace": "\"启动调试会话失败。详情请查看 GitHub Actions 输出。\""
+        },
+        {
+          "find": "title:\"Connect to Actions Job Debugger\"",
+          "replace": "title:\"连接到 Actions 作业调试器\""
+        },
+        {
+          "find": "prompt:\"Paste the URL of the Actions job to debug\"",
+          "replace": "prompt:\"粘贴要调试的 Actions 作业 URL\""
+        },
+        {
+          "find": "showErrorMessage(`Input ${e} is required`)",
+          "replace": "showErrorMessage(`输入 ${e} 为必填项`)"
+        },
+        {
+          "find": "`Could not create workflow dispatch: ${e?.message}`",
+          "replace": "`无法创建工作流触发事件：${e?.message}`"
+        },
+        {
+          "find": "`Could not rerun workflow: '${e.message}'`",
+          "replace": "`无法重新运行工作流：'${e.message}'`"
+        },
+        {
+          "find": "`Could not cancel workflow: '${e.message}'`",
+          "replace": "`无法取消工作流：'${e.message}'`"
+        },
+        {
+          "find": "`Are you sure you want to delete ${r.name}?`",
+          "replace": "`确定要删除 ${r.name} 吗？`",
+          "count": 2
+        },
+        {
+          "find": "\"Deleting this secret cannot be undone and may impact workflows in this repository\"",
+          "replace": "\"删除此机密后无法撤销，并可能影响此仓库中的工作流\""
+        },
+        {
+          "find": "\"Deleting this variable cannot be undone and may impact workflows in this repository\"",
+          "replace": "\"删除此变量后无法撤销，并可能影响此仓库中的工作流\""
+        },
+        {
+          "find": "`Copied ${t.name}`",
+          "replace": "`已复制 ${t.name}`",
+          "count": 2
+        },
+        {
+          "find": "`Copied ${t.value}`",
+          "replace": "`已复制 ${t.value}`"
+        },
+        {
+          "find": "`Workflow ${t.path} not found in current workspace`",
+          "replace": "`当前工作区中未找到工作流 ${t.path}`"
+        },
+        {
+          "find": "\"GitHub Actions job debugging is only available in desktop VS Code.\"",
+          "replace": "\"GitHub Actions 作业调试仅在桌面版 VS Code 中可用。\""
+        }
+      ]
+    }
+  }
+}

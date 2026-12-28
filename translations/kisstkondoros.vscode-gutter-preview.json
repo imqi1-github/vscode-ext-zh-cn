@@ -1,0 +1,68 @@
+{
+  "id": "kisstkondoros.vscode-gutter-preview",
+  "displayName": "Image preview",
+  "testedVersion": "0.32.2",
+  "notes": "Image preview 无 l10n / package.nls；清单显示字段用 manifestTexts，dist/extension.js 替换悬停预览链接（Reveal in Side Bar / Open Containing Folder）与内嵌 vscode-languageclient 的通用通知文案。",
+  "manifestTexts": {
+    "Shows image preview in the gutter and on hover": "在装订线和悬停时显示图片预览",
+    "Image Preview configuration": "图片预览配置",
+    "Additional folder to consider when resolving relative urls": "解析相对 URL 时要考虑的额外文件夹",
+    "Additional folders to consider when resolving relative urls": "解析相对 URL 时要考虑的额外文件夹",
+    "The maximum height of the image preview": "图片预览的最大高度",
+    "The maximum width of the image preview, if configured to > 0, it is used instead of the max height setting": "图片预览的最大宽度；若配置为大于 0，则用它代替最大高度设置",
+    "A flag which indicates whether the image preview should be shown on the gutter": "指示是否在装订线中显示图片预览的标志",
+    "A flag which indicates whether to underline recognized URLs": "指示是否给识别到的 URL 加下划线的标志",
+    "Specify path mapping to be computed relative to project root.": "指定相对于项目根目录计算的路径映射。",
+    "The default color to be used in svg previews": "SVG 预览中使用的默认颜色",
+    "A flag which indicates whether resources should be resolved from references": "指示是否从引用中解析资源的标志",
+    "Sometimes image URLs without extensions (such as `https://example.com/pic/640?fmt=jpeg`) are not detected. You can now specify regular expressions to detect these URLs. configured values (such as `/^http(s)*://example.com/pic/i`) will be parsed using [regex-parser](https://github.com/IonicaBizau/regex-parser.js) and ignored if they are illegal regular expression strings.": "有时不带扩展名的图片 URL（如 `https://example.com/pic/640?fmt=jpeg`）无法被检测到。现在可以指定正则表达式来检测这些 URL。配置的值（如 `/^http(s)*://example.com/pic/i`）将使用 [regex-parser](https://github.com/IonicaBizau/regex-parser.js) 解析，非法正则表达式字符串会被忽略。"
+  },
+  "files": {
+    "dist/extension.js": {
+      "edits": [
+        {
+          "find": "[Reveal in Side Bar]",
+          "replace": "[在侧边栏中显示]"
+        },
+        {
+          "find": "\"Reveal in Side Bar\"",
+          "replace": "\"在侧边栏中显示\""
+        },
+        {
+          "find": "[Open Containing Folder]",
+          "replace": "[打开所在文件夹]"
+        },
+        {
+          "find": "\"Open Containing Folder\"",
+          "replace": "\"打开所在文件夹\""
+        },
+        {
+          "find": "\"A request has failed. See the output for more information.\"",
+          "replace": "\"请求失败。请查看输出以了解更多信息。\""
+        },
+        {
+          "find": "\"Go to output\"",
+          "replace": "\"查看输出\""
+        },
+        {
+          "find": "\"Server initialization failed.\"",
+          "replace": "\"服务器初始化失败。\""
+        },
+        {
+          "find": "`Stopping server failed`",
+          "replace": "`停止服务器失败`",
+          "count": 2
+        },
+        {
+          "find": "`Client is not running`",
+          "replace": "`客户端未运行`",
+          "count": 3
+        },
+        {
+          "find": "{ title: \"Retry\", id: \"retry\" }",
+          "replace": "{ title: \"重试\", id: \"retry\" }"
+        }
+      ]
+    }
+  }
+}

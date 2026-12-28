@@ -1,0 +1,57 @@
+{
+  "id": "vincaslt.highlight-matching-tag",
+  "displayName": "Highlight Matching Tag",
+  "testedVersion": "0.11.0",
+  "notes": "Highlight Matching Tag 无 l10n / package.nls；清单显示字段用 manifestTexts，状态栏 tooltip 与“未找到匹配标签”提示用精确片段替换 out/src/extension.js 与 out/src/commands.js。",
+  "manifestTexts": {
+    "Highlights matching closing and opening tags": "高亮匹配的闭合标签和开始标签",
+    "Highlight matching tag configuration": "高亮匹配标签配置",
+    "Enables the highlighting and status bar": "启用高亮和状态栏",
+    "Enables showing tag's path in status bar": "启用在状态栏中显示标签路径",
+    "Enables showing highlighted tag pair in ruler section": "启用在标尺区域显示高亮的标签对",
+    "Should self-closing tags be highlighted": "是否高亮自闭合标签",
+    "Whether to highlight matching tag from inside the tag content": "是否从标签内容内部高亮匹配标签",
+    "Whether to highlight matching tag from the tag name": "是否从标签名高亮匹配标签",
+    "Whether to highlight matching tag from the tag attributes": "是否从标签属性高亮匹配标签",
+    "Don't use default HTML empty elements": "不使用默认的 HTML 空元素",
+    "Custom empty elements in addition to the default HTML empty elements": "在默认 HTML 空元素之外自定义的空元素",
+    "Decorations for opening and closing tags": "开始和结束标签的装饰",
+    "Opening Tag Styles. Also applies to closing tags if closing styles not provided": "开始标签样式。如果未提供结束标签样式，也同样应用于结束标签",
+    "Decoration for name part of tag": "标签名称部分的装饰",
+    "Background color": "背景颜色",
+    "Underline color": "下划线颜色",
+    "Surrounding border's color": "外边框颜色",
+    "Custom CSS rules for styling. Properties are camelCase CSS properties or dark/light object with those CSS properties.": "用于样式的自定义 CSS 规则。属性为驼峰式 CSS 属性，或包含这些 CSS 属性的 dark/light 对象。",
+    "Custom CSS rules for dark themes": "深色主题的自定义 CSS 规则",
+    "Custom CSS rule": "自定义 CSS 规则",
+    "Custom CSS rules for light themes": "浅色主题的自定义 CSS 规则",
+    "Decoration for left side of tag": "标签左侧的装饰",
+    "Decoration for right side of tag": "标签右侧的装饰",
+    "Decoration for the whole tag": "整个标签的装饰",
+    "Closing Tag Styles": "结束标签样式",
+    "Styles for text between opening and closing tags.": "开始和结束标签之间文本的样式。",
+    "Jump to matching tag": "跳转到匹配的标签",
+    "Highlight Matching Tag": "高亮匹配标签",
+    "Select contents of matching tag pair": "选中匹配标签对的内容",
+    "Select matching tag pair": "选中匹配的标签对"
+  },
+  "files": {
+    "out/src/extension.js": {
+      "edits": [
+        {
+          "find": "status.tooltip = 'Path to tag';",
+          "replace": "status.tooltip = '标签路径';"
+        }
+      ]
+    },
+    "out/src/commands.js": {
+      "edits": [
+        {
+          "find": "'No matching tag was found'",
+          "replace": "'未找到匹配的标签'",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

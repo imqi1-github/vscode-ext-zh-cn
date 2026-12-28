@@ -1,0 +1,434 @@
+{
+  "id": "dkruyt.fim-autocomplete",
+  "displayName": "FIM Autocomplete",
+  "testedVersion": "0.4.0",
+  "notes": "FIM Autocomplete 无 l10n / package.nls；清单显示字段用 manifestTexts，运行期通知/状态栏/快速选择/输出通道文案用精确片段替换。out/extension.js 约 19MB，规则只覆盖扩展自身 UI 字符串（不含第三方 LLM 客户端库）。",
+  "manifestTexts": {
+    "Standalone inline code autocomplete (fill-in-the-middle) for any LLM provider.": "适用于任何 LLM 提供商的独立行内代码自动补全（fill-in-the-middle）。",
+    "FIM Autocomplete": "FIM 自动补全",
+    "Enable inline autocomplete suggestions.": "启用行内自动补全建议。",
+    "Local models. Native FIM endpoint.": "本地模型。原生 FIM 端点。",
+    "LM Studio. Local models via an OpenAI-compatible server.": "LM Studio。通过 OpenAI 兼容服务器使用的本地模型。",
+    "Self-hosted vLLM server. Native FIM endpoint.": "自托管 vLLM 服务器。原生 FIM 端点。",
+    "Self-hosted llama.cpp server.": "自托管 llama.cpp 服务器。",
+    "Local Lemonade server with NPU/GPU acceleration.": "本地 Lemonade 服务器，支持 NPU/GPU 加速。",
+    "Mistral. Codestral is purpose-built for FIM. Native FIM endpoint.": "Mistral。Codestral 专为 FIM 打造。原生 FIM 端点。",
+    "DeepSeek. deepseek-coder has a native FIM endpoint.": "DeepSeek。deepseek-coder 具有原生 FIM 端点。",
+    "Inception. Mercury Coder, a diffusion code model. Native FIM endpoint.": "Inception。Mercury Coder，扩散式代码模型。原生 FIM 端点。",
+    "SiliconFlow. Hosted open models. Native FIM endpoint.": "SiliconFlow。托管开源模型。原生 FIM 端点。",
+    "Moonshot. Native FIM endpoint.": "Moonshot。原生 FIM 端点。",
+    "OpenAI, or any gateway speaking the OpenAI API - set apiBase. Native FIM endpoint.": "OpenAI 或任何兼容 OpenAI API 的网关 - 设置 apiBase。原生 FIM 端点。",
+    "Anthropic Claude.": "Anthropic Claude。",
+    "Ask Sage.": "Ask Sage。",
+    "Azure OpenAI.": "Azure OpenAI。",
+    "AWS Bedrock.": "AWS Bedrock。",
+    "AWS Bedrock, imported custom model.": "AWS Bedrock，导入的自定义模型。",
+    "Cerebras Inference.": "Cerebras Inference。",
+    "ClawRouter, a local router.": "ClawRouter，本地路由器。",
+    "Cloudflare Workers AI.": "Cloudflare Workers AI。",
+    "Cohere.": "Cohere。",
+    "CometAPI.": "CometAPI。",
+    "DeepInfra.": "DeepInfra。",
+    "Docker Model Runner, run locally.": "Docker Model Runner，本地运行。",
+    "Fireworks AI.": "Fireworks AI。",
+    "Flowise.": "Flowise。",
+    "Function Network.": "Function Network。",
+    "Google Gemini.": "Google Gemini。",
+    "Groq.": "Groq。",
+    "Hugging Face Inference API.": "Hugging Face Inference API。",
+    "Hugging Face Text Embeddings Inference. Embeddings only.": "Hugging Face Text Embeddings Inference。仅用于嵌入。",
+    "Hugging Face Text Generation Inference.": "Hugging Face Text Generation Inference。",
+    "Kindo.": "Kindo。",
+    "llamafile, run locally.": "llamafile，本地运行。",
+    "Llama Stack.": "Llama Stack。",
+    "MiMo, by Xiaomi.": "MiMo，小米出品。",
+    "MiniMax.": "MiniMax。",
+    "Msty, run locally.": "Msty，本地运行。",
+    "nCompass.": "nCompass。",
+    "Nebius AI Studio.": "Nebius AI Studio。",
+    "Nous Research.": "Nous Research。",
+    "Novita AI.": "Novita AI。",
+    "NVIDIA NIM.": "NVIDIA NIM。",
+    "OpenRouter.": "OpenRouter。",
+    "OVHcloud AI Endpoints.": "OVHcloud AI Endpoints。",
+    "Relace.": "Relace。",
+    "Replicate.": "Replicate。",
+    "AWS SageMaker.": "AWS SageMaker。",
+    "SambaNova.": "SambaNova。",
+    "Scaleway Generative APIs.": "Scaleway Generative APIs。",
+    "Tetrate Agent Router Service.": "Tetrate Agent Router Service。",
+    "Tensorix.": "Tensorix。",
+    "Text Generation WebUI.": "Text Generation WebUI。",
+    "Together AI.": "Together AI。",
+    "Venice AI.": "Venice AI。",
+    "Google Vertex AI.": "Google Vertex AI。",
+    "Voyage AI. Embeddings only.": "Voyage AI。仅用于嵌入。",
+    "IBM watsonx.": "IBM watsonx。",
+    "xAI Grok.": "xAI Grok。",
+    "Z.ai.": "Z.ai。",
+    "Testing only.": "仅用于测试。",
+    "Which LLM provider serves completions. Providers whose description says *Native FIM endpoint* have a real fill-in-the-middle API; the rest are prompted with the FIM template for the model and usually do worse.\n\nSet `#fim.model#` to go with it.": "由哪个 LLM 提供商提供补全。描述中标注 *原生 FIM 端点* 的提供商拥有真正的 fill-in-the-middle API；其余提供商会使用该模型的 FIM 模板进行提示，效果通常较差。\n\n结合 `#fim.model#` 一起设置。",
+    "Model name, exactly as `#fim.provider#` expects it - e.g. `qwen2.5-coder:1.5b`, `codestral-latest`, `deepseek-coder`.\n\nAutocomplete works best with a fill-in-the-middle code model. Run **FIM: Select Model** from the command palette to pick from the models your provider reports.": "模型名称，必须与 `#fim.provider#` 的期望完全一致 - 例如 `qwen2.5-coder:1.5b`、`codestral-latest`、`deepseek-coder`。\n\n自动补全最适合 fill-in-the-middle 代码模型。在命令面板中运行 **FIM: 选择模型**，从提供商报告的模型中选择。",
+    "Base URL of the API. Required for self-hosted providers, e.g. `http://localhost:11434` for Ollama. Leave blank to use the provider's own default.": "API 的基础 URL。自托管提供商必填，例如 Ollama 使用 `http://localhost:11434`。留空则使用提供商自己的默认值。",
+    "API key, if the provider needs one. Leave blank for local providers.\n\nStored in `settings.json` in plaintext and synced by Settings Sync. Machine-scoped, so it cannot be set from a checked-in `.vscode/settings.json`.": "API 密钥（如果提供商需要）。本地提供商请留空。\n\n以明文存储在 `settings.json` 中并随设置同步同步。该设置作用域为计算机，因此无法通过检入仓库的 `.vscode/settings.json` 设置。",
+    "Model context length in tokens. Leave unset to use the provider's default.": "模型上下文长度（token 数）。不设置则使用提供商的默认值。",
+    "Override the autodetected FIM prompt template with a Handlebars string using `{{{prefix}}}` and `{{{suffix}}}`. Leave blank to autodetect from the model name.": "使用包含 `{{{prefix}}}` 和 `{{{suffix}}}` 的 Handlebars 字符串覆盖自动检测的 FIM 提示模板。留空则根据模型名称自动检测。",
+    "Extra HTTP request options: `headers`, `proxy`, `timeout`, `verifySsl`. Edit in `settings.json`.": "额外的 HTTP 请求选项：`headers`、`proxy`、`timeout`、`verifySsl`。在 `settings.json` 中编辑。",
+    "Sampling options: `temperature`, `maxTokens`, `stop`, ... Edit in `settings.json`.": "采样选项：`temperature`、`maxTokens`、`stop` 等。在 `settings.json` 中编辑。",
+    "Milliseconds to wait after a keystroke before requesting a completion.": "按键后等待多少毫秒再请求补全。",
+    "Emergency brake on how long the model may keep generating, in milliseconds (the actual cap is 2.5x this). Measured from the first token, so a slow endpoint is not penalised for its response time. Lower it only if you see completions running on; too low truncates them mid-line.": "模型可继续生成的最长时间（毫秒）的紧急制动（实际上限是此值的 2.5 倍）。从第一个 token 开始计时，因此慢速端点不会因响应时间而受罚。仅在看到补全无限输出时调低；过低会在行中途截断。",
+    "Token budget for the whole prompt: the code around the cursor plus any context snippets. Automatically reduced when the model's context length cannot hold this much. Larger budgets give the model more to work with but cost latency.": "整个提示的 token 预算：光标周围的代码加上任何上下文片段。当模型上下文长度容纳不下时会自动缩减。更大的预算为模型提供更多信息，但会增加延迟。",
+    "Share of `#fim.maxPromptTokens#` spent on the code *before* the cursor. The rest is available for the code after it and for context snippets.": "`#fim.maxPromptTokens#` 中用于光标*之前*代码的比例。其余部分可用于光标之后的代码和上下文片段。",
+    "Ceiling on the share of `#fim.maxPromptTokens#` spent on the code *after* the cursor. Raise it when working in large files where the code below the cursor matters.": "`#fim.maxPromptTokens#` 中用于光标*之后*代码的比例上限。在处理大文件且光标下方代码很重要时调高此项。",
+    "Output tokens reserved for the completion itself. Ghost text needs far less than a chat reply; the reservation comes out of the space available for the prompt.": "为补全本身保留的输出 token。幽灵文本所需的量远少于聊天回复；保留量从提示可用空间中扣除。",
+    "Suppress suggestions scoring below this for structural soundness, novelty against the code below the cursor, and how well their identifiers are grounded in surrounding code. `0` shows everything. Turn on `#fim.debug#` to see the score for each completion before changing it.": "抑制结构健全性、相对于光标下方代码的新颖性以及标识符与周围代码的关联度评分低于此值的建议。`0` 显示全部。修改前可开启 `#fim.debug#` 查看每个补全的评分。",
+    "Whether completions may span multiple lines.": "补全是否可以跨越多行。",
+    "Reuse recent completions for matching prefixes.": "对匹配的前缀复用最近的补全。",
+    "Only draw context snippets from your workspace, not dependencies.": "仅从工作区（而非依赖项）中提取上下文片段。",
+    "Collect ranges you recently edited, for use as context.": "收集最近编辑过的范围作为上下文。",
+    "Include recently opened files as context.": "将最近打开的文件作为上下文。",
+    "Include compiler and linter errors near the cursor in the prompt, so the model can see what is currently broken. Costs a few tokens and usually pays for itself on missing imports.": "在提示中包含光标附近的编译器和 linter 错误，让模型看到当前哪里有问题。会消耗少量 token，但通常能在缺少导入时带来收益。",
+    "Include definitions of imported symbols as context.": "将已导入符号的定义作为上下文。",
+    "Post-process completions (trim, balance brackets, strip fences).": "对补全进行后处理（裁剪、平衡括号、去除围栏）。",
+    "Glob patterns where autocomplete is disabled.": "禁用自动补全的 glob 模式。",
+    "Pause autocomplete while on battery power.": "使用电池供电时暂停自动补全。",
+    "Include clipboard contents as context.": "将剪贴板内容作为上下文。",
+    "Include recently visited ranges as context.": "将最近访问过的范围作为上下文。",
+    "Include the collected recently-edited ranges in the prompt.": "在提示中包含收集到的最近编辑范围。",
+    "Use tree-sitter/LSP static analysis to gather types and signatures.": "使用 tree-sitter/LSP 静态分析收集类型和签名。",
+    "Record every completion to the **FIM Autocomplete** output channel: the prompt sent to the model, which context sources contributed, latency and cache hits. Useful for checking that cross-file context is actually reaching the model. Run **FIM: Show Logs** to open the channel.": "将每次补全记录到 **FIM 自动补全** 输出通道：发送给模型的提示、贡献了哪些上下文源、延迟和缓存命中。用于检查跨文件上下文是否确实传达到了模型。运行 **FIM: 显示日志** 打开通道。",
+    "Show a running tally on the **FIM** status bar item: completions shown / accepted / acceptance rate / share served from cache. Hover it for latency and completion length. The counts live in memory for this window only and are never sent anywhere; `#fim.debug#` is a separate setting and is not required. The full breakdown, including a per-model split, is available from **FIM: Show Completion Stats**.": "在 **FIM** 状态栏项上显示实时统计：已显示 / 已接受 / 接受率 / 缓存占比。悬停可查看延迟和补全长度。计数仅保存在当前窗口的内存中，从不发送到任何地方；`#fim.debug#` 是独立设置，不需要开启。完整明细（包括按模型拆分）可通过 **FIM: 显示完成统计** 查看。",
+    "Once the model has produced its first line, keep streaming for at most this many milliseconds before showing what we have. Bounds how long you wait for a long completion. Raise it if multi-line completions arrive truncated.": "模型生成第一行后，最长继续流式传输这么多毫秒就显示已有内容。限制等待长补全的时间。如果多行补全到达时被截断，可调高此项。",
+    "FIM": "FIM",
+    "Toggle Autocomplete": "切换自动补全",
+    "Force Autocomplete": "强制自动补全",
+    "Open Autocomplete Menu": "打开自动补全菜单",
+    "Open Tutorial": "打开教程",
+    "Select Model": "选择模型",
+    "Log Autocomplete Outcome": "记录自动补全结果",
+    "Start Local Ollama": "启动本地 Ollama",
+    "Start Local Lemonade": "启动本地 Lemonade",
+    "Install Model": "安装模型",
+    "Accept Next Word Of Suggestion": "接受建议的下一个单词",
+    "Accept Next Line Of Suggestion": "接受建议的下一行",
+    "Show Logs": "显示日志",
+    "Show Completion Stats": "显示完成统计"
+  },
+  "files": {
+    "out/extension.js": {
+      "edits": [
+        {
+          "find": "`Autocomplete is using ${desc.provider}/${desc.model}.`",
+          "replace": "`自动补全正在使用 ${desc.provider}/${desc.model}。`"
+        },
+        {
+          "find": "`\"${desc.model}\" doesn't look like a code model. Autocomplete works best with a fill-in-the-middle model such as qwen2.5-coder, codestral or deepseek-coder.`",
+          "replace": "`\"${desc.model}\" 看起来不是代码模型。自动补全最适合 qwen2.5-coder、codestral、deepseek-coder 等 fill-in-the-middle 模型。`"
+        },
+        {
+          "find": "\"Keep it\"",
+          "replace": "\"保留\""
+        },
+        {
+          "find": "\"Pick another\"",
+          "replace": "\"重新选择\"",
+          "count": 2
+        },
+        {
+          "find": "`Asking ${desc.provider} which models are available\\u2026`",
+          "replace": "`正在向 ${desc.provider} 询问可用的模型…`"
+        },
+        {
+          "find": "\"$(pencil) Enter a provider id manually\\u2026\"",
+          "replace": "\"$(pencil) 手动输入提供商 ID…\""
+        },
+        {
+          "find": "\"Any of the ~60 providers this extension supports.\"",
+          "replace": "\"本扩展支持的约 60 家提供商中的任意一家。\""
+        },
+        {
+          "find": "\"Autocomplete model \\u2014 1/3: provider\"",
+          "replace": "\"自动补全模型 — 1/3：提供商\"",
+          "count": 2
+        },
+        {
+          "find": "\"Providers marked FIM have a native fill-in-the-middle endpoint\"",
+          "replace": "\"标有 FIM 的提供商拥有原生 fill-in-the-middle 端点\""
+        },
+        {
+          "find": "\"Autocomplete model \\u2014 2/3: API base URL\"",
+          "replace": "\"自动补全模型 — 2/3：API 基础 URL\""
+        },
+        {
+          "find": "\"Leave blank to use the provider's default\"",
+          "replace": "\"留空使用提供商的默认值\""
+        },
+        {
+          "find": "\"Autocomplete model \\u2014 2/3: API key\"",
+          "replace": "\"自动补全模型 — 2/3：API 密钥\""
+        },
+        {
+          "find": "\"Leave blank if this provider doesn't need one\"",
+          "replace": "\"如果该提供商不需要，请留空\""
+        },
+        {
+          "find": "\"Autocomplete model \\u2014 3/3: model\"",
+          "replace": "\"自动补全模型 — 3/3：模型\"",
+          "count": 2
+        },
+        {
+          "find": "\"Models reported by the provider\"",
+          "replace": "\"提供商报告的模型\""
+        },
+        {
+          "find": "\"Suggested models for this provider\"",
+          "replace": "\"该提供商的建议模型\""
+        },
+        {
+          "find": "\"$(pencil) Enter a model name manually\\u2026\"",
+          "replace": "\"$(pencil) 手动输入模型名称…\""
+        },
+        {
+          "find": "\"Model name\"",
+          "replace": "\"模型名称\"",
+          "count": 1
+        },
+        {
+          "find": "`Could not list models for \"${desc.provider}\". Enter the model name as the provider expects it.`",
+          "replace": "`无法列出 \"${desc.provider}\" 的模型。请按提供商期望的名称输入模型名。`"
+        },
+        {
+          "find": "\"Model name is required\"",
+          "replace": "\"必须填写模型名称\""
+        },
+        {
+          "find": "\"Provider id\"",
+          "replace": "\"提供商 ID\"",
+          "count": 1
+        },
+        {
+          "find": "\"Provider id is required\"",
+          "replace": "\"必须填写提供商 ID\""
+        },
+        {
+          "find": "\"code model\"",
+          "replace": "\"代码模型\""
+        },
+        {
+          "find": "label: \"Local\",\n      kind: vscode10.QuickPickItemKind.Separator",
+          "replace": "label: \"本地\",\n      kind: vscode10.QuickPickItemKind.Separator"
+        },
+        {
+          "find": "\"Hosted\"",
+          "replace": "\"托管\""
+        },
+        {
+          "find": "\"Local models. Native FIM support.\"",
+          "replace": "\"本地模型。原生 FIM 支持。\""
+        },
+        {
+          "find": "\"Local models via an OpenAI-compatible server.\"",
+          "replace": "\"通过 OpenAI 兼容服务器使用的本地模型。\""
+        },
+        {
+          "find": "\"Self-hosted inference server. Native FIM support.\"",
+          "replace": "\"自托管推理服务器。原生 FIM 支持。\""
+        },
+        {
+          "find": "\"Local server with NPU/GPU acceleration.\"",
+          "replace": "\"带 NPU/GPU 加速的本地服务器。\""
+        },
+        {
+          "find": "\"Codestral is purpose-built for FIM.\"",
+          "replace": "\"Codestral 专为 FIM 打造。\""
+        },
+        {
+          "find": "\"deepseek-coder has native FIM support.\"",
+          "replace": "\"deepseek-coder 具有原生 FIM 支持。\""
+        },
+        {
+          "find": "\"Mercury Coder, a diffusion code model.\"",
+          "replace": "\"Mercury Coder，扩散式代码模型。\""
+        },
+        {
+          "find": "\"Hosted open models with FIM support.\"",
+          "replace": "\"支持 FIM 的托管开源模型。\""
+        },
+        {
+          "find": "\"Hosted models with FIM support.\"",
+          "replace": "\"支持 FIM 的托管模型。\""
+        },
+        {
+          "find": "\"Also any gateway speaking the OpenAI API \\u2014 set apiBase.\"",
+          "replace": "\"也可以是任何兼容 OpenAI API 的网关 — 请设置 apiBase。\""
+        },
+        {
+          "find": "\"FIM Autocomplete needs a model before it can suggest anything.\"",
+          "replace": "\"FIM 自动补全需要先配置模型才能给出建议。\""
+        },
+        {
+          "find": "\"Select model\"",
+          "replace": "\"选择模型\""
+        },
+        {
+          "find": "is now one setting per field \\u2014 ${EXTENSION_NAME}.provider, ${EXTENSION_NAME}.model, ${EXTENSION_NAME}.apiBase and ${EXTENSION_NAME}.apiKey \\u2014 so they can be edited in the Settings UI. Your model was moved across.",
+          "replace": "现在按字段拆分为独立设置 — ${EXTENSION_NAME}.provider、${EXTENSION_NAME}.model、${EXTENSION_NAME}.apiBase 和 ${EXTENSION_NAME}.apiKey — 因此可在设置界面中编辑。你的模型已自动迁移。"
+        },
+        {
+          "find": "\"Open Settings\"",
+          "replace": "\"打开设置\""
+        },
+        {
+          "find": "`Could not open the tutorial: ${message}`",
+          "replace": "`无法打开教程：${message}`"
+        },
+        {
+          "find": "\"Error activating the FIM Autocomplete extension.\"",
+          "replace": "\"激活 FIM 自动补全扩展时出错。\""
+        },
+        {
+          "find": "\"View Logs\"",
+          "replace": "\"查看日志\"",
+          "count": 2
+        },
+        {
+          "find": "\"Retry\"",
+          "replace": "\"重试\"",
+          "count": 2
+        },
+        {
+          "find": "\"Show logs\"",
+          "replace": "\"查看日志\"",
+          "count": 2
+        },
+        {
+          "find": "\"Autocomplete Error\"",
+          "replace": "\"自动补全错误\""
+        },
+        {
+          "find": "\"Setup Instructions\"",
+          "replace": "\"安装说明\"",
+          "count": 3
+        },
+        {
+          "find": "\"Start Lemonade\"",
+          "replace": "\"启动 Lemonade\"",
+          "count": 3
+        },
+        {
+          "find": "\"Download Ollama\"",
+          "replace": "\"下载 Ollama\"",
+          "count": 2
+        },
+        {
+          "find": "\"Start Ollama\"",
+          "replace": "\"启动 Ollama\"",
+          "count": 3
+        },
+        {
+          "find": "\"Install Model\"",
+          "replace": "\"安装模型\""
+        },
+        {
+          "find": "`Model \"${modelName}\" is not found in Ollama. You need to install it.`",
+          "replace": "`Ollama 中未找到模型 \"${modelName}\"，需要先安装。`"
+        },
+        {
+          "find": "`Installing model '${modelName}'`",
+          "replace": "`正在安装模型 '${modelName}'`"
+        },
+        {
+          "find": "`Failed to install '${modelName}': ${message}`",
+          "replace": "`安装 '${modelName}' 失败：${message}`"
+        },
+        {
+          "find": "\"Missing LLM Provider\"",
+          "replace": "\"缺少 LLM 提供商\""
+        },
+        {
+          "find": "`LLM provider '${llmProvider.providerName}' does not support installing models`",
+          "replace": "`LLM 提供商 '${llmProvider.providerName}' 不支持安装模型`"
+        },
+        {
+          "find": "\"Click to enable autocomplete\"",
+          "replace": "\"点击启用自动补全\""
+        },
+        {
+          "find": "\"Autocomplete is enabled\"",
+          "replace": "\"自动补全已启用\""
+        },
+        {
+          "find": "\"Autocomplete is paused\"",
+          "replace": "\"自动补全已暂停\""
+        },
+        {
+          "find": "\"$(circle-slash) Disable autocomplete\"",
+          "replace": "\"$(circle-slash) 禁用自动补全\"",
+          "count": 2
+        },
+        {
+          "find": "\"$(check) Enable autocomplete\"",
+          "replace": "\"$(check) 启用自动补全\"",
+          "count": 2
+        },
+        {
+          "find": "\"$(debug-pause) Pause autocomplete\"",
+          "replace": "\"$(debug-pause) 暂停自动补全\"",
+          "count": 2
+        },
+        {
+          "find": "\"$(server) Select model\\u2026\"",
+          "replace": "\"$(server) 选择模型…\""
+        },
+        {
+          "find": "\"$(gear) Open settings\"",
+          "replace": "\"$(gear) 打开设置\""
+        },
+        {
+          "find": "\"$(book) Open tutorial\"",
+          "replace": "\"$(book) 打开教程\""
+        },
+        {
+          "find": "\"No model configured yet\"",
+          "replace": "\"尚未配置模型\""
+        },
+        {
+          "find": "\"A file to try autocomplete in\"",
+          "replace": "\"用于试用自动补全的文件\""
+        },
+        {
+          "find": "\"All autocomplete options\"",
+          "replace": "\"所有自动补全选项\""
+        },
+        {
+          "find": "\"Autocomplete\"",
+          "replace": "\"自动补全\""
+        },
+        {
+          "find": "`Current: ${model.providerName}/${model.model}`",
+          "replace": "`当前：${model.providerName}/${model.model}`"
+        },
+        {
+          "find": "`Logging is off. Set \"${EXTENSION_NAME}.debug\": true in settings to record completions here.`",
+          "replace": "`日志记录已关闭。在设置中开启 \"${EXTENSION_NAME}.debug\": true 以在此记录补全。`"
+        },
+        {
+          "find": "\"No completions recorded yet this session. Numbers appear once suggestions have been shown and accepted or dismissed.\"",
+          "replace": "\"本次会话尚未记录任何补全。建议显示并被接受或忽略后才会出现统计数字。\""
+        },
+        {
+          "find": "\"by model\"",
+          "replace": "\"按模型\""
+        },
+        {
+          "find": "`--- completion stats (this session, last ${summary.shown}) ---`",
+          "replace": "`--- 补全统计（本次会话，最近 ${summary.shown} 条）---`"
+        },
+        {
+          "find": "\"Run FIM: Show Completion Stats for the full breakdown.\"",
+          "replace": "\"运行 FIM: 显示完成统计 查看完整明细。\""
+        }
+      ]
+    }
+  }
+}

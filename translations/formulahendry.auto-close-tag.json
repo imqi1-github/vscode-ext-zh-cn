@@ -1,0 +1,19 @@
+{
+  "id": "formulahendry.auto-close-tag",
+  "displayName": "Auto Close Tag",
+  "testedVersion": "0.5.15",
+  "notes": "Auto Close Tag 无 l10n / package.nls，源码无运行期通知/状态栏/通知文案，仅用 manifestTexts 翻译清单显示字段。",
+  "manifestTexts": {
+    "Automatically add HTML/XML close tag, same as Visual Studio IDE or Sublime Text": "自动添加 HTML/XML 闭合标签，与 Visual Studio IDE 或 Sublime Text 类似",
+    "Close Tag": "闭合标签",
+    "Auto Close Tag configuration": "自动闭合标签配置",
+    "Set the languages that the extension will be activated.  e.g. [\"html\",\"xml\",\"php\"]. Use [\"*\"] to activate for all languages.": "设置该扩展将激活的语言，例如 [\"html\",\"xml\",\"php\"]。使用 [\"*\"] 对所有语言激活。",
+    "Set the languages where the extension will be disabled.  e.g. [\"html\",\"xml\",\"php\"].": "设置该扩展将被禁用的语言，例如 [\"html\",\"xml\",\"php\"]。",
+    "Set the tag list that would not be auto closed.": "设置不会被自动闭合的标签列表。",
+    "Auto close tag when </ is typed, same as Sublime Text 3": "输入 </ 时自动闭合标签，与 Sublime Text 3 类似",
+    "Whether to insert close tag automatically": "是否自动插入闭合标签",
+    "Whether to close self-closing tag automatically": "是否自动闭合自闭合标签",
+    "Insert a space before the forward slash in a self-closing tag.": "在自闭合标签的斜杠前插入一个空格。",
+    "Enable both Visual Studio and Sublime Text mode": "同时启用 Visual Studio 和 Sublime Text 模式"
+  }
+}

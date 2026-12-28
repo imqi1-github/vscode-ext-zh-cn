@@ -1,0 +1,65 @@
+{
+  "id": "ms-toolsai.vscode-jupyter-cell-tags",
+  "displayName": "Jupyter Cell Tags",
+  "testedVersion": "0.1.9",
+  "notes": "Jupyter Cell Tags 无 l10n / package.nls；清单显示字段用 manifestTexts，单元格状态栏标签与输入框占位符用精确片段替换 out/extension-node.js 与 out/extension-web.js。",
+  "manifestTexts": {
+    "Jupyter Cell Tags support for VS Code": "VS Code 的 Jupyter 单元格标签支持",
+    "Remove Cell Tag": "移除单元格标签",
+    "Add Cell Tag": "添加单元格标签",
+    "Edit Cell Tags (JSON)": "编辑单元格标签（JSON）",
+    "Mark Cell as Parameters": "将单元格标记为参数",
+    "Cell Tags": "单元格标签",
+    "No tags found for the selected cell. Use the [Add Cell Tag](command:jupyter-cell-tags.addTag) command to add tags.": "所选单元格没有标签。使用[添加单元格标签](command:jupyter-cell-tags.addTag)命令来添加标签。"
+  },
+  "files": {
+    "out/extension-node.js": {
+      "edits": [
+        {
+          "find": "title: `Remove Tag ${tag}`",
+          "replace": "title: `移除标签 ${tag}`"
+        },
+        {
+          "find": "text: '$(plus) Tag',",
+          "replace": "text: '$(plus) 标签',"
+        },
+        {
+          "find": "tooltip: 'Add Tag',",
+          "replace": "tooltip: '添加标签',"
+        },
+        {
+          "find": "title: 'Add Tag',",
+          "replace": "title: '添加标签',"
+        },
+        {
+          "find": "placeHolder: 'Type to create a cell tag'",
+          "replace": "placeHolder: '输入以创建单元格标签'"
+        }
+      ]
+    },
+    "out/extension-web.js": {
+      "edits": [
+        {
+          "find": "title: `Remove Tag ${tag}`",
+          "replace": "title: `移除标签 ${tag}`"
+        },
+        {
+          "find": "text: '$(plus) Tag',",
+          "replace": "text: '$(plus) 标签',"
+        },
+        {
+          "find": "tooltip: 'Add Tag',",
+          "replace": "tooltip: '添加标签',"
+        },
+        {
+          "find": "title: 'Add Tag',",
+          "replace": "title: '添加标签',"
+        },
+        {
+          "find": "placeHolder: 'Type to create a cell tag'",
+          "replace": "placeHolder: '输入以创建单元格标签'"
+        }
+      ]
+    }
+  }
+}

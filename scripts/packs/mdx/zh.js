@@ -1,0 +1,22 @@
+'use strict';
+module.exports = [
+    'MDX 语言支持',
+    'MDX',
+    '在 MDX 语言服务器中启用 [directive](https://github.com/micromark/micromark-extension-directive) 语法扩展。',
+    '在 MDX 语言服务器中启用 [frontmatter](https://github.com/micromark/micromark-extension-frontmatter) 语法扩展。',
+    '在 MDX 语言服务器中启用 [GFM](https://github.com/micromark/micromark-extension-gfm) 语法扩展。',
+    '在 MDX 语言服务器中启用 [math](https://github.com/micromark/micromark-extension-math) 语法扩展。',
+    '为 MDX 文件启用实验性 IntelliSense 支持。',
+    '关闭跟踪。',
+    '仅跟踪消息。',
+    '紧凑消息跟踪。',
+    '详细消息跟踪。',
+    '在输出控制台中跟踪 MDX 语言服务器请求。',
+    '格式化为人类可读文本',
+    '格式化为原始 JSON',
+    '如何格式化跟踪到的 MDX 语言服务器请求。',
+    '切换删除',
+    '切换强调',
+    '切换行内代码',
+    '切换加粗',
+];

@@ -1,0 +1,13 @@
+[
+  "Visual Studio Code plugin that autocompletes npm modules in import statements",
+  "npm-intellisense",
+  "Scans devDependencies as well",
+  "Look for package.json inside nearest directory instead of workspace root",
+  "(experimental) Enables path intellisense in subfolders of modules",
+  "shows build in node modules like 'path' of 'fs'",
+  "For import command. Use import statements instead of require()",
+  "For import command. The type of quotes to use in the snippet",
+  "For import command. The linebreak used after the snippet",
+  "For import command. The declaration type used for require()",
+  "NPM Intellisense: Import module"
+]

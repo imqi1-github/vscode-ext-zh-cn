@@ -1,0 +1,80 @@
+{
+  "id": "wayou.vscode-todo-highlight",
+  "displayName": "TODO Highlight",
+  "testedVersion": "1.0.5",
+  "notes": "TODO Highlight 无 l10n / package.nls；清单显示字段用 manifestTexts，状态栏 tooltip/搜索结果与输出面板名称用精确片段替换 src/util.js、dist/web/extension.js。",
+  "manifestTexts": {
+    "highlight TODOs, FIXMEs, and any keywords, annotations...": "高亮 TODO、FIXME 以及任何关键字、注释……",
+    "Toggle highlight": "切换高亮",
+    "TODO-Highlight": "TODO-Highlight",
+    "List highlighted annotations": "列出高亮的注释",
+    "TODO Highlight": "TODO 高亮",
+    "Enable or disable the highlight": "启用或禁用高亮",
+    "Specify whether the keywords are case sensitive or not": "指定关键字是否区分大小写",
+    "If the file path within the output channel not clickable, set this to true to toggle the path patten between `<path>#<line>` and `<path>:<line>:<column>`": "如果输出通道中的文件路径不可点击，请设为 true，以在 `<path>#<line>` 和 `<path>:<line>:<column>` 之间切换路径格式",
+    "Customize keywords and colors. Any css color identifier is valid.": "自定义关键字和颜色。任何 CSS 颜色标识符均有效。",
+    "Custom text to be highlighted": "要高亮的自定义文本",
+    "The text color. Besides, you can play with all the string and boolean styling properties provied by VS Code API. See all available properties on VSCode doc DecorationRenderOptions section: https://code.visualstudio.com/docs/extensionAPI/vscode-api": "文本颜色。此外，你可以使用 VS Code API 提供的所有字符串和布尔样式属性。所有可用属性见 VS Code 文档 DecorationRenderOptions 部分：https://code.visualstudio.com/docs/extensionAPI/vscode-api",
+    "The text background color. See all available properties on VSCode doc DecorationRenderOptions section: https://code.visualstudio.com/docs/extensionAPI/vscode-api": "文本背景色。所有可用属性见 VS Code 文档 DecorationRenderOptions 部分：https://code.visualstudio.com/docs/extensionAPI/vscode-api",
+    "The color of the ruler mark on the scroll bar. Use rgba() and define transparent colors to play well with other decorations. See all available properties on VSCode doc DecorationRenderOptions section: https://code.visualstudio.com/docs/extensionAPI/vscode-api": "滚动条上标尺标记的颜色。使用 rgba() 并定义透明颜色以与其他装饰良好配合。所有可用属性见 VS Code 文档 DecorationRenderOptions 部分：https://code.visualstudio.com/docs/extensionAPI/vscode-api",
+    "Specify keywords via RegExp instead of `todohighlight.keywords` one by one. NOTE that if this presents, `todohighlight.keywords` will be ignored. And REMEMBER to escapse the back slash if there's any in your regexp (using \\\\ instead of single back slash)": "通过 RegExp 指定关键字，而不是逐个设置 `todohighlight.keywords`。注意：如果设置了此项，`todohighlight.keywords` 将被忽略。并且请记住转义正则表达式中的反斜杠（使用 \\\\ 而不是单个反斜杠）",
+    "Default style for all customized keywords": "所有自定义关键字的默认样式",
+    "The text color. See all available properties on VSCode doc DecorationRenderOptions section: https://code.visualstudio.com/docs/extensionAPI/vscode-api": "文本颜色。所有可用属性见 VS Code 文档 DecorationRenderOptions 部分：https://code.visualstudio.com/docs/extensionAPI/vscode-api",
+    "The color of the ruler mark on the scroll bar. See all available properties on VSCode doc DecorationRenderOptions section: https://code.visualstudio.com/docs/extensionAPI/vscode-api": "滚动条上标尺标记的颜色。所有可用属性见 VS Code 文档 DecorationRenderOptions 部分：https://code.visualstudio.com/docs/extensionAPI/vscode-api",
+    "Glob patterns that defines the files to search for. Only include files you need, DO NOT USE `{**/*.*}` for both permormance and avoiding binary files reason.": "定义要搜索的文件的 glob 模式。只包含需要的文件，出于性能和避免二进制文件的考虑，请勿使用 `{**/*.*}`。",
+    "A glob pattern that defines the files to search for. Only include files you need, DO NOT USE `**/*.*` for both performance and avoiding binary files reason": "定义要搜索的文件的 glob 模式。只包含需要的文件，出于性能和避免二进制文件的考虑，请勿使用 `**/*.*`",
+    "Glob pattern that defines files and folders to exclude while listing annotations.": "列出注释时要排除的文件和文件夹的 glob 模式。",
+    "A glob pattern that defines files and folders to exclude while listing annotations": "列出注释时要排除的文件和文件夹的 glob 模式",
+    "Max files for searching": "搜索的最大文件数"
+  },
+  "files": {
+    "src/util.js": {
+      "edits": [
+        {
+          "find": "'List annotations'",
+          "replace": "'列出注解'"
+        },
+        {
+          "find": "'No files found'",
+          "replace": "'未找到文件'"
+        },
+        {
+          "find": "'No results'",
+          "replace": "'没有结果'"
+        },
+        {
+          "find": "` Searching...`",
+          "replace": "` 正在搜索……`"
+        },
+        {
+          "find": "' result(s) found'",
+          "replace": "' 个结果'"
+        }
+      ]
+    },
+    "dist/web/extension.js": {
+      "edits": [
+        {
+          "find": "\"No results\"",
+          "replace": "\"没有结果\""
+        },
+        {
+          "find": "\"No files found\"",
+          "replace": "\"未找到文件\""
+        },
+        {
+          "find": "\"List annotations\"",
+          "replace": "\"列出注解\""
+        },
+        {
+          "find": "\" result(s) found\"",
+          "replace": "\" 个结果\""
+        },
+        {
+          "find": "\" Searching...\"",
+          "replace": "\" 正在搜索……\""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ms-toolsai.jupyter-renderers",
+  "displayName": "Jupyter Notebook Renderers",
+  "testedVersion": "1.3.2025062701",
+  "notes": "Jupyter Notebook Renderers 无 l10n / package.nls，采用 manifestTexts 翻译清单显示字段。",
+  "manifestTexts": {
+    "Renderers for Jupyter Notebooks (with plotly, vega, gif, png, svg, jpeg and other such outputs)": "Jupyter Notebook 渲染器（支持 plotly、vega、gif、png、svg、jpeg 等输出）",
+    "Jupyter Notebook Renderer": "Jupyter Notebook 渲染器",
+    "Jupyter Notebook Html/JavaScript Renderer": "Jupyter Notebook HTML/JavaScript 渲染器",
+    "Jupyter Vega Renderer": "Jupyter Vega 渲染器",
+    "Jupyter Markdown styles": "Jupyter Markdown 样式"
+  }
+}

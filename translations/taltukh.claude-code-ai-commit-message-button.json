@@ -1,0 +1,60 @@
+{
+  "id": "taltukh.claude-code-ai-commit-message-button",
+  "displayName": "Claude Code AI Commit Message Button",
+  "testedVersion": "0.0.7",
+  "notes": "Claude Code AI Commit Message Button 无 l10n / package.nls；清单显示字段用 manifestTexts，运行期通知/占位符/进度标题用精确片段替换 out/extension.js。",
+  "manifestTexts": {
+    "Generate AI-powered commit messages using Claude with a sparkles button in VS Code's Git panel": "使用 Claude 在 VS Code 的 Git 面板中通过闪烁按钮生成 AI 提交信息",
+    "Create Commit Message": "创建提交信息",
+    "Claude Code AI Commit Message Button": "Claude Code AI 提交信息按钮",
+    "Your Anthropic API Auth Token (optional - can also use ANTHROPIC_AUTH_TOKEN environment variable)": "你的 Anthropic API 认证令牌（可选，也可以使用 ANTHROPIC_AUTH_TOKEN 环境变量）",
+    "Base URL for Anthropic API (optional - can also use ANTHROPIC_BASE_URL environment variable)": "Anthropic API 的基础 URL（可选，也可以使用 ANTHROPIC_BASE_URL 环境变量）",
+    "Claude model to use for generating commit messages": "用于生成提交信息的 Claude 模型",
+    "Maximum tokens for AI response": "AI 响应的最大令牌数",
+    "Custom rules for commit message generation (e.g., 'Always include ticket number', 'Use present tense')": "生成提交信息的自定义规则（例如“始终包含工单编号”、“使用现在时”）",
+    "Commit message format style": "提交信息格式风格",
+    "Custom commit message template (used when commitFormat is 'custom')": "自定义提交信息模板（当 commitFormat 为 custom 时使用）"
+  },
+  "files": {
+    "out/extension.js": {
+      "edits": [
+        {
+          "find": "'Git extension not available'",
+          "replace": "'Git 扩展不可用'"
+        },
+        {
+          "find": "'No Git repository found'",
+          "replace": "'未找到 Git 仓库'"
+        },
+        {
+          "find": "placeHolder: 'Select repository'",
+          "replace": "placeHolder: '选择仓库'"
+        },
+        {
+          "find": "title: \"Generating commit message...\"",
+          "replace": "title: \"正在生成提交信息……\""
+        },
+        {
+          "find": "`Commit message set for ${targetRepo.rootUri.fsPath}!`",
+          "replace": "`已为 ${targetRepo.rootUri.fsPath} 设置提交信息！`"
+        },
+        {
+          "find": "`Error: ${error.message}`",
+          "replace": "`错误：${error.message}`"
+        },
+        {
+          "find": "'No changes found (staged or unstaged)'",
+          "replace": "'未发现更改（已暂存或未暂存）'"
+        },
+        {
+          "find": "'Unable to generate commit message'",
+          "replace": "'无法生成提交信息'"
+        },
+        {
+          "find": "`Failed to generate commit message: ${error.message}`",
+          "replace": "`生成提交信息失败：${error.message}`"
+        }
+      ]
+    }
+  }
+}
