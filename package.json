@@ -1,8 +1,8 @@
 {
   "name": "vscode-ext-zh-cn",
   "displayName": "VS Code 扩展汉化器",
-  "description": "通过补丁规则汉化第三方 VS Code 扩展：源码字符串替换、清单翻译、备份/还原与更新后自动重打",
-  "version": "0.1.0",
+  "description": "通过补丁规则汉化第三方 VS Code 扩展：源码字符串替换、清单翻译、备份/还原，手动一键应用",
+  "version": "0.1.1",
   "publisher": "imqi1",
   "license": "MIT",
   "icon": "res/icon.png",
