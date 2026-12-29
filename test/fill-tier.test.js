@@ -279,3 +279,41 @@ test('引擎：规则不产生改动的文件不影响“已汉化”判定', (t
     assert.equal(restorePack(dir, pack).ok, true);
     assert.equal(getPackStatus(dir, pack).applied, false);
 });
+
+test("引擎：problemMatchers / problemPatterns 的 name 是协议标识符，不翻译", (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "extzh-ident-"));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const pkg = {
+        name: "demo-ident",
+        publisher: "demo",
+        version: "1.0.0",
+        contributes: {
+            // category 用一个与标识符不同的值，避免它经正常途径进入待译清单而干扰断言
+            commands: [{ command: "demo.build", title: "Build", category: "Demo" }],
+            views: { explorer: [{ id: "demo.view", name: "Build" }] },
+            problemMatchers: [{ name: "rustc", owner: "rustc" }],
+            problemPatterns: [{ name: "rustc", regexp: ".*" }],
+        },
+    };
+    fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
+    // 规则包里特意带上这几个值的译文，引擎也必须忽略标识符字段
+    const pack = {
+        id: "demo.demo-ident",
+        testedVersion: "1.0.0",
+        manifestTexts: { Build: "构建", Demo: "演示", rustc: "不应出现的译文" },
+    };
+
+    const applied = applyPack(dir, pack);
+    assert.equal(applied.ok, true, JSON.stringify(applied.errors));
+    const out = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+    assert.equal(out.contributes.commands[0].title, "构建");
+    assert.equal(out.contributes.views.explorer[0].name, "构建");
+    assert.equal(out.contributes.problemMatchers[0].name, "rustc", "problemMatcher.name 被 tasks.json 以 $rustc 引用，不能翻译");
+    assert.equal(out.contributes.problemPatterns[0].name, "rustc");
+
+    // 清单采集工具也不应把它们收进待译清单
+    const { collectManifestStrings } = require("../scripts/lib/manifest-index");
+    const collected = collectManifestStrings(JSON.parse(fs.readFileSync(path.join(dir, "package.json.bak"), "utf8")));
+    assert.ok(collected.includes("Build"));
+    assert.equal(collected.includes("rustc"), false);
+});

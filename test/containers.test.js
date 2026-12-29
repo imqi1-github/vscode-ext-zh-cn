@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { loadPacks } = require('../lib/packs');
 const { applyPack, restorePack, getPackStatus } = require('../lib/engine');
+const { restorePristine } = require('./helpers');
 const { findInstalled } = require('../lib/locator');
 
 const CONTAINERS_ID = 'ms-azuretools.vscode-containers';
@@ -22,6 +23,7 @@ test('Container Tools 2.5.3 汉化规则包（官方 l10n/nls 资源注入）', 
     const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'containers-extzh-'));
     const extDir = path.join(tempRoot, 'containers');
     fs.cpSync(installed.dir, extDir, { recursive: true });
+    restorePristine(extDir, pack);
     try {
         const originalPkg = fs.readFileSync(path.join(extDir, 'package.json'));
         const originalNls = JSON.parse(fs.readFileSync(path.join(extDir, 'package.nls.json'), 'utf8'));

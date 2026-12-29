@@ -7,7 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { loadPacks } = require('../lib/packs');
-const { applyPack, restorePack, getPackStatus } = require('../lib/engine');
+const { applyPack, restorePack, getPackStatus, filesForPack, backupPathFor, markerPathFor } = require('../lib/engine');
 const { findInstalled } = require('../lib/locator');
 
 function existsMsg(id) {
@@ -24,6 +24,21 @@ function copyAndApply(t, id, expectFiles) {
     const extDir = path.join(tempRoot, id.replace(/[^a-z0-9]/gi, '_'));
     fs.cpSync(installed.dir, extDir, { recursive: true });
     t.after(() => fs.rmSync(tempRoot, { recursive: true, force: true }));
+
+    // 已安装的扩展可能已被本工具汉化（同目录下留有 .bak / .extzh-created）。
+    // 测试必须以原版为起点：只还原本规则包涉及的文件，不碰其他工具留下的备份。
+    for (const rel of filesForPack(pack, extDir)) {
+        const target = path.join(extDir, ...rel.split('/'));
+        const backup = backupPathFor(target);
+        const marker = markerPathFor(target);
+        if (fs.existsSync(backup)) {
+            fs.copyFileSync(backup, target);
+        }
+        if (fs.existsSync(marker)) {
+            fs.rmSync(marker);
+        }
+    }
+
     const before = {};
     for (const f of expectFiles) before[f] = fs.readFileSync(path.join(extDir, f));
 
@@ -130,7 +145,7 @@ test('Prisma 31.13.0 规则包', async (t) => {
     restoreAndVerify(ctx);
 });
 
-test('rust-analyzer 0.3.3162 规则包', async (t) => {
+test('rust-analyzer 0.3.3170 规则包', async (t) => {
     const ctx = copyAndApply(t, 'rust-lang.rust-analyzer', ['package.json', 'out/main.js']);
     if (!ctx) return;
     const pkg = JSON.parse(fs.readFileSync(path.join(ctx.extDir, 'package.json'), 'utf8'));
@@ -144,6 +159,15 @@ test('rust-analyzer 0.3.3162 规则包', async (t) => {
     }
     assert.equal(props['rust-analyzer.checkOnSave'] && props['rust-analyzer.checkOnSave'].markdownDescription, '保存时运行检查命令以获取诊断。');
     assert.equal(pkg.contributes.walkthroughs[0].title, '了解 rust-analyzer');
+    // 0.3.3170 新增的资源管理器视图
+    assert.ok(pkg.contributes.views.explorer.some((view) => view.name === 'Rust 依赖'));
+    // problemMatchers / problemPatterns 的 name 是 tasks.json 以 "$<name>" 引用的标识符，必须保持原样
+    for (const matcher of pkg.contributes.problemMatchers) {
+        assert.ok(['rustc', 'rustc-json', 'rust-panic', 'rustc-watch'].includes(matcher.name), `problemMatcher.name 被改动了：${matcher.name}`);
+    }
+    for (const pattern of pkg.contributes.problemPatterns) {
+        assert.ok(['rustc', 'rustc-json', 'rust-panic'].includes(pattern.name), `problemPattern.name 被改动了：${pattern.name}`);
+    }
     const js = fs.readFileSync(path.join(ctx.extDir, 'out/main.js'), 'utf8');
     assert.ok(js.includes('"查看输出"'));
     assert.ok(js.includes('"不再显示此提示"'));

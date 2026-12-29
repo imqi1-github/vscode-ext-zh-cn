@@ -69,16 +69,6 @@
     "configuration": {
       "title": "扩展汉化器",
       "properties": {
-        "extZh.autoApplyOnStartup": {
-          "type": "boolean",
-          "default": true,
-          "description": "VS Code 启动时自动应用尚未应用的规则包"
-        },
-        "extZh.autoApplyOnUpdate": {
-          "type": "boolean",
-          "default": true,
-          "description": "检测到扩展安装/更新后自动重新应用规则包"
-        },
         "extZh.showNotifications": {
           "type": "boolean",
           "default": true,

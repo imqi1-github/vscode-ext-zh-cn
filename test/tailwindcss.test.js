@@ -8,6 +8,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { loadPacks } = require('../lib/packs');
 const { applyPack, restorePack, getPackStatus } = require('../lib/engine');
+const { restorePristine } = require('./helpers');
 const { findInstalled } = require('../lib/locator');
 
 const TAILWIND_ID = 'bradlc.vscode-tailwindcss';
@@ -22,6 +23,7 @@ test('Tailwind CSS IntelliSense 0.16.0 汉化规则包', { skip }, () => {
     const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'tailwindcss-extzh-'));
     const extDir = path.join(tempRoot, 'tailwindcss');
     fs.cpSync(installed.dir, extDir, { recursive: true });
+    restorePristine(extDir, pack);
     try {
         const originalPkg = fs.readFileSync(path.join(extDir, 'package.json'));
         const originalExt = fs.readFileSync(path.join(extDir, 'dist', 'extension.js'));

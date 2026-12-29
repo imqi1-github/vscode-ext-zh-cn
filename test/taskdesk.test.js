@@ -9,6 +9,7 @@ const { spawnSync } = require('node:child_process');
 const { createRequire } = require('node:module');
 const { loadPacks } = require('../lib/packs');
 const { applyPack, restorePack, getPackStatus } = require('../lib/engine');
+const { restorePristine } = require('./helpers');
 const { findInstalled } = require('../lib/locator');
 
 const TASKDECK_ID = 'emanuelebartolesi.taskdeck';
@@ -188,6 +189,7 @@ test('TaskDesk 0.17.0 汉化规则包', { skip }, async (t) => {
     const extDir = path.join(tempRoot, 'taskdeck');
     fs.cpSync(installed.dir, extDir, { recursive: true });
     t.after(() => fs.rmSync(tempRoot, { recursive: true, force: true }));
+    restorePristine(extDir, pack);
     const originalPkg = fs.readFileSync(path.join(extDir, 'package.json'));
     const originalJs = fs.readFileSync(path.join(extDir, 'out', 'extension.js'));
 

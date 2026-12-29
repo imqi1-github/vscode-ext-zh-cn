@@ -7,6 +7,19 @@ const { applyPack, restorePack, getPackStatus } = require('./lib/engine');
 const locator = require('./lib/locator');
 
 let busy = false;
+let logChannel = null;
+
+/**
+ * 写入“扩展汉化器”输出通道。用来记录不弹窗告知的操作结果
+ * （例如手动应用时所有扩展都已是最新汉化），需要时可在“输出”面板查看。
+ */
+function log(message) {
+    if (!logChannel) {
+        logChannel = vscode.window.createOutputChannel('扩展汉化器');
+    }
+    const time = new Date().toLocaleTimeString();
+    logChannel.appendLine(`[${time}] ${message}`);
+}
 
 function resolveTarget(pack) {
     const extension = vscode.extensions.getExtension(pack.id);
@@ -41,6 +54,7 @@ async function applyAll(config, options = {}) {
         const results = [];
         await vscode.window.withProgress(
             {
+                // 手动应用时才显示；处理完成后自动消失
                 location: vscode.ProgressLocation.Notification,
                 title: '扩展汉化',
                 cancellable: false,
@@ -52,13 +66,6 @@ async function applyAll(config, options = {}) {
                     if (!target) {
                         results.push({ pack, skipped: true, reason: '未安装' });
                         continue;
-                    }
-                    if (options.silent && !options.force) {
-                        const status = getPackStatus(target.dir, pack);
-                        if (status.applied) {
-                            results.push({ pack, target, skipped: true, reason: '已汉化' });
-                            continue;
-                        }
                     }
                     progress.report({ message: `正在处理 ${name}…` });
                     if (options.force) {
@@ -193,7 +200,7 @@ async function activate(context) {
     context.subscriptions.push(vscode.commands.registerCommand('extZh.apply', async () => {
         let summary;
         try {
-            summary = await applyAll(config, { silent: false });
+            summary = await applyAll(config);
         } catch (error) {
             vscode.window.showErrorMessage(`应用扩展汉化失败：${error.message}`);
             console.error(error);
@@ -203,7 +210,7 @@ async function activate(context) {
             return;
         }
         if (summary.packs.length === 0) {
-            vscode.window.showWarningMessage('translations/ 下没有可用的汉化规则包。');
+            log('translations/ 下没有可用的汉化规则包。');
             return;
         }
         if (summary.failed.length > 0) {
@@ -231,16 +238,15 @@ async function activate(context) {
             const message = parts.length > 0
                 ? `没有需要应用的汉化（${parts.join('；')}）。`
                 : '没有可应用的汉化。';
-            if (config.get('showNotifications')) {
-                vscode.window.showInformationMessage(message);
-            }
+            // 没有任何变化时不弹窗，只记录到输出面板
+            log(message);
         }
     }));
 
     context.subscriptions.push(vscode.commands.registerCommand('extZh.reload', async () => {
         let summary;
         try {
-            summary = await applyAll(config, { silent: false, force: true });
+            summary = await applyAll(config, { force: true });
         } catch (error) {
             vscode.window.showErrorMessage(`重新应用扩展汉化失败：${error.message}`);
             console.error(error);
@@ -257,9 +263,9 @@ async function activate(context) {
             const names = summary.applied.map(({ pack, target }) => `${pack.displayName || pack.id} ${target.version}`);
             await offerReload(`已重新应用汉化：${names.join('、')}。需要重新加载窗口后生效。`);
         } else if (summary.packs.length === 0) {
-            vscode.window.showWarningMessage('translations/ 下没有可用的汉化规则包。');
+            log('translations/ 下没有可用的汉化规则包。');
         } else {
-            vscode.window.showInformationMessage('没有可重新应用的汉化（目标扩展未安装或未产生变化）。');
+            log('没有可重新应用的汉化（目标扩展未安装或未产生变化）。');
         }
     }));
 
@@ -282,8 +288,8 @@ async function activate(context) {
         if (summary.restored.length > 0) {
             const names = summary.restored.map(({ pack }) => pack.displayName || pack.id);
             await offerReload(`已还原为原版：${names.join('、')}。需要重新加载窗口后生效。`);
-        } else if (config.get('showNotifications')) {
-            vscode.window.showInformationMessage('没有可还原的备份文件（扩展可能尚未汉化）。');
+        } else {
+            log('没有可还原的备份文件（扩展可能尚未汉化）。');
         }
     }));
 
@@ -300,41 +306,8 @@ async function activate(context) {
         vscode.commands.executeCommand('workbench.action.openSettings', 'extZh');
     }));
 
-    vscode.extensions.onDidChange(() => {
-        if (!config.get('autoApplyOnUpdate')) {
-            return;
-        }
-        setTimeout(() => {
-            autoApplySilent(config);
-        }, 1000);
-    });
-
-    if (config.get('autoApplyOnStartup')) {
-        setTimeout(() => {
-            autoApplySilent(config);
-        }, 2000);
-    }
-}
-
-async function autoApplySilent(config) {
-    let summary;
-    try {
-        summary = await applyAll(config, { silent: true });
-    } catch (error) {
-        vscode.window.showErrorMessage(`自动应用扩展汉化失败：${error.message}`);
-        console.error(error);
-        return;
-    }
-    if (!summary) {
-        return;
-    }
-    if (summary.failed.length > 0) {
-        vscode.window.showErrorMessage(`自动应用扩展汉化失败：${errorText(summary.failed)}`);
-    }
-    if (summary.applied.length > 0) {
-        const names = summary.applied.map(({ pack, target }) => `${pack.displayName || pack.id} ${target.version}`);
-        await offerReload(`已自动应用扩展汉化：${names.join('、')}。重新加载窗口后生效。`);
-    }
+    // 不做任何自动汉化：扩展只在用户手动执行命令时应用或还原规则包。
+    // 扩展安装/更新后不会自动重新应用，需要时请手动执行“应用扩展汉化”。
 }
 
 function deactivate() {

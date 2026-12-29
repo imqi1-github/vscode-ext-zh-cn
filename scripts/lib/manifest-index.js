@@ -12,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { DISPLAY_FIELDS } = require('../../lib/engine');
+const { DISPLAY_FIELDS, IDENTIFIER_SECTIONS } = require('../../lib/engine');
 
 function collectManifestStrings(pkg) {
     const out = [];
@@ -27,10 +27,10 @@ function collectManifestStrings(pkg) {
     if (typeof pkg.description === 'string') {
         push(pkg.description);
     }
-    function walk(node) {
+    function walk(node, section = '') {
         if (Array.isArray(node)) {
             for (const item of node) {
-                walk(item);
+                walk(item, section);
             }
             return;
         }
@@ -45,15 +45,17 @@ function collectManifestStrings(pkg) {
                 continue;
             }
             if (typeof value === 'string') {
-                if (DISPLAY_FIELDS.has(key)) {
+                // problemMatchers / problemPatterns 的 name 是 tasks.json 引用的标识符，不采集
+                const isIdentifier = key === 'name' && IDENTIFIER_SECTIONS.has(section);
+                if (DISPLAY_FIELDS.has(key) && !isIdentifier) {
                     push(value);
                 }
                 continue;
             }
-            walk(value);
+            walk(value, key);
         }
     }
-    walk(pkg.contributes || {});
+    walk(pkg.contributes || {}, 'contributes');
     return out;
 }
 

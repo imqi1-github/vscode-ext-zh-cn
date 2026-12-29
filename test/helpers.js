@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { loadPacks } = require('../lib/packs');
-const { applyPack, restorePack, getPackStatus } = require('../lib/engine');
+const { applyPack, restorePack, getPackStatus, filesForPack, backupPathFor, markerPathFor } = require('../lib/engine');
 const { findInstalled } = require('../lib/locator');
 const { collectManifestStrings } = require('../scripts/lib/manifest-index');
 
@@ -27,6 +27,8 @@ function copyAndApply(t, id, expectFiles, options = {}) {
     const extDir = path.join(tempRoot, id.replace(/[^a-z0-9]/gi, '_'));
     fs.cpSync(installed.dir, extDir, { recursive: true });
     t.after(() => fs.rmSync(tempRoot, { recursive: true, force: true }));
+    restorePristine(extDir, pack);
+
     const before = {};
     for (const f of expectFiles) before[f] = fs.readFileSync(path.join(extDir, f));
 
@@ -58,6 +60,33 @@ function copyAndApply(t, id, expectFiles, options = {}) {
     return { pack, extDir, before, expectFiles, options };
 }
 
+/**
+ * 把“已安装扩展的副本”还原为英文原版，供测试作为起点。
+ *
+ * 已安装的扩展可能已被本工具汉化（同目录下留有 .bak / .extzh-created），
+ * 直接复制得到的是译文，“原版应为英文”与“还原后逐字节一致”的断言都会失败。
+ * 只还原本规则包涉及的文件：其他汉化工具也会在同目录留下 .bak，那些不属于本工具，不能动。
+ */
+function restorePristine(extDir, pack) {
+    for (const rel of filesForPack(pack, extDir)) {
+        const target = path.join(extDir, ...rel.split('/'));
+        const backup = backupPathFor(target);
+        const marker = markerPathFor(target);
+        if (fs.existsSync(marker)) {
+            // 引擎新建的文件：原版本不存在，连同标记一起删除
+            fs.rmSync(target, { force: true });
+            fs.rmSync(marker, { force: true });
+            continue;
+        }
+        if (fs.existsSync(backup)) {
+            fs.copyFileSync(backup, target);
+        }
+        // 原版的安装目录里不应有任何备份或标记，否则“试算不产生备份”之类的断言会失败
+        fs.rmSync(backup, { force: true });
+        fs.rmSync(marker, { force: true });
+    }
+}
+
 function restoreAndVerify(ctx) {
     if (!ctx) return;
     const restored = restorePack(ctx.extDir, ctx.pack);
@@ -68,4 +97,4 @@ function restoreAndVerify(ctx) {
     assert.equal(getPackStatus(ctx.extDir, ctx.pack).applied, false);
 }
 
-module.exports = { copyAndApply, restoreAndVerify };
+module.exports = { copyAndApply, restoreAndVerify, restorePristine };

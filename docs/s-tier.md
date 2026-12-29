@@ -8,7 +8,7 @@
 | 2 | ESLint | `dbaeumer.vscode-eslint` | 3.0.34 | `translations/dbaeumer.vscode-eslint.json` |
 | 3 | Ruff | `charliermarsh.ruff` | 2026.102.0 | `translations/charliermarsh.ruff.json` |
 | 4 | Prisma | `prisma.prisma` | 31.13.0 | `translations/prisma.prisma.json` |
-| 5 | rust-analyzer | `rust-lang.rust-analyzer` | 0.3.3162 | `translations/rust-lang.rust-analyzer.json` |
+| 5 | rust-analyzer | `rust-lang.rust-analyzer` | 0.3.3170 | `translations/rust-lang.rust-analyzer.json` |
 
 五个扩展均无 `l10n` / `package.nls` 资源（Ruff 源码里仅有 2 处 `vscode.l10n.t` 且无 bundle），因此全部采用 **manifestTexts + 精确片段替换** 的方式；引擎同步扩充了 `DISPLAY_FIELDS`（新增 `displayName`、`userDescription`、`deprecationMessage`、`markdownDeprecationMessage`、`altText`）。
 

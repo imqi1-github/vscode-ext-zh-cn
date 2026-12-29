@@ -1,5 +1,5 @@
 'use strict';
-// 生成 rust-lang.rust-analyzer 规则包（0.3.3162）。
+// 生成 rust-lang.rust-analyzer 规则包（0.3.3170）。
 // rust-analyzer 扩展无 l10n / package.nls；界面文案硬编码在 package.json 与 out/main.js。
 // manifest-zh.js 覆盖全部清单显示字段；out/main.js 精确替换覆盖扩展自身的运行期提示。
 // 注意：server/rust-analyzer.exe 的诊断/补全/悬停文案为 Rust 二进制内建，不在规则包范围。
@@ -113,7 +113,7 @@ add(
 const pack = {
     id: 'rust-lang.rust-analyzer',
     displayName: 'rust-analyzer',
-    testedVersion: '0.3.3162',
+    testedVersion: '0.3.3170',
     notes: 'rust-analyzer 扩展无 l10n / package.nls；界面文案硬编码在 package.json 与 out/main.js。规则包用 manifestTexts 翻译清单显示字段（命令、设置、walkthrough，约 450 条唯一文本），用精确片段替换翻译 out/main.js 运行期提示。server/rust-analyzer.exe 的诊断/悬停/CodeLens 文案为 Rust 二进制内建，不在本规则包范围。',
     manifestTexts: manifestZh,
     files: {
